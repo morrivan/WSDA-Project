@@ -1,0 +1,358 @@
+@import url("common.css");
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, var(--background) 0%, #e8ddd0 100%);
+  min-height: 100vh;
+  padding: 20px;
+  color: var(--text-dark);
+}
+
+/* Container principale */
+.distributor-container {
+  max-width: 800px;
+  margin: 0 auto;
+  background: var(--white);
+  border-radius: 16px;
+  box-shadow: 0 10px 40px var(--shadow);
+  overflow: hidden;
+}
+
+/* Header */
+.distributor-header {
+  background: linear-gradient(
+    135deg,
+    var(--primary-color) 0%,
+    var(--secondary-color) 100%
+  );
+  color: var(--white);
+  padding: 30px;
+  text-align: center;
+}
+
+.distributor-header h1 {
+  font-size: 28px;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.distributor-header .subtitle {
+  font-size: 14px;
+  opacity: 0.95;
+}
+
+.coffee-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 15px;
+}
+
+.coffee-icon svg,
+.coffee-icon img {
+  width: 64px;
+  height: 64px;
+  /* filter: brightness(0) invert(1); */
+}
+
+.coffee-icon svg .cls-1 {
+  fill: var(--white);
+}
+
+/* Sezione contenuto */
+.distributor-content {
+  padding: 40px 30px;
+}
+
+/* Info utente */
+.user-info {
+  /* background: linear-gradient(135deg, #f8f5f2 0%, #faf8f6 100%); */
+  background: var(--background);
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  padding: 25px;
+  margin-bottom: 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.info-item {
+  text-align: center;
+  flex: 1;
+}
+
+.info-item label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-light);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 8px;
+}
+
+.info-item .value {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--primary-color);
+}
+
+.info-item .username {
+  color: var(--text-dark);
+}
+
+.info-divider {
+  width: 2px;
+  height: 50px;
+  background: var(--border);
+  margin: 0 20px;
+}
+
+/* Sezione bevande */
+.beverages-section {
+  margin-bottom: 30px;
+}
+
+.beverages-section h2 {
+  font-size: 22px;
+  color: var(--text-dark);
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  border-bottom: 3px solid var(--primary-color);
+}
+
+.beverages-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.beverage-card {
+  background: var(--white);
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.beverage-card:hover {
+  border-color: var(--primary-color);
+  box-shadow: 0 4px 12px var(--shadow);
+  transform: translateY(-2px);
+}
+
+.beverage-card.selected {
+  border-color: var(--primary-color);
+  background: linear-gradient(135deg, #f8f5f2 0%, #faf8f6 100%);
+  box-shadow: 0 4px 12px var(--shadow);
+}
+
+.beverage-icon {
+  font-size: 40px;
+  margin-bottom: 10px;
+}
+
+.beverage-name {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-dark);
+  margin-bottom: 5px;
+}
+
+.beverage-price {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--secondary-color);
+}
+
+/* Sezione zucchero */
+.sugar-section {
+  background: linear-gradient(135deg, #f8f5f2 0%, #faf8f6 100%);
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  padding: 25px;
+  margin-bottom: 25px;
+}
+
+.sugar-section h3 {
+  font-size: 18px;
+  color: var(--text-dark);
+  margin-bottom: 15px;
+}
+
+.sugar-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+
+.sugar-btn {
+  width: 50px;
+  height: 50px;
+  border: 2px solid var(--primary-color);
+  background: var(--white);
+  color: var(--primary-color);
+  border-radius: 50%;
+  font-size: 24px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sugar-btn:hover {
+  background: var(--primary-color);
+  color: var(--white);
+  transform: scale(1.1);
+}
+
+.sugar-btn:active {
+  transform: scale(0.95);
+}
+
+.sugar-display {
+  min-width: 100px;
+  text-align: center;
+}
+
+.sugar-display .value {
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--primary-color);
+}
+
+.sugar-display .label {
+  font-size: 13px;
+  color: var(--text-light);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Pulsante acquisto */
+.purchase-section {
+  text-align: center;
+}
+
+.btn-purchase {
+  width: 100%;
+  padding: 18px;
+  background: linear-gradient(
+    135deg,
+    var(--primary-color) 0%,
+    var(--secondary-color) 100%
+  );
+  color: var(--white);
+  border: none;
+  border-radius: 12px;
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px var(--shadow);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.btn-purchase:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(111, 78, 55, 0.3);
+}
+
+.btn-purchase:active {
+  transform: translateY(0);
+}
+
+.btn-purchase:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Messaggi */
+.message {
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  font-size: 14px;
+  text-align: center;
+  display: none;
+}
+
+.message.show {
+  display: block;
+}
+
+.message.success {
+  background: #e8f5e9;
+  color: var(--success);
+  border: 1px solid var(--success);
+}
+
+.message.error {
+  background: #ffebee;
+  color: var(--error);
+  border: 1px solid var(--error);
+}
+
+.message.info {
+  background: #e3f2fd;
+  color: #1976d2;
+  border: 1px solid #1976d2;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .distributor-header h1 {
+    font-size: 24px;
+  }
+
+  .user-info {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .info-divider {
+    width: 100%;
+    height: 2px;
+    margin: 0;
+  }
+
+  .beverages-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .sugar-controls {
+    gap: 15px;
+  }
+
+  .sugar-display .value {
+    font-size: 28px;
+  }
+}
+
+@media (max-width: 480px) {
+  body {
+    padding: 10px;
+  }
+
+  .distributor-content {
+    padding: 25px 20px;
+  }
+
+  .beverages-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .beverage-card {
+    padding: 15px;
+  }
+}
