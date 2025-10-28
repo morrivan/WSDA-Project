@@ -1,0 +1,20 @@
+:root {
+  --primary-color: #6f4e37;
+  --primary-dark: #5a3d2b;
+  --secondary-color: #d2691e;
+  --background: #f5f1ed;
+  --white: #ffffff;
+  --text-dark: #2c2c2c;
+  --text-light: #666666;
+  --error: #d32f2f;
+  --success: #388e3c;
+  --border: #e0d5cc;
+  --shadow: rgba(111, 78, 55, 0.1);
+}
+
+/* === RESET E BASE === */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
