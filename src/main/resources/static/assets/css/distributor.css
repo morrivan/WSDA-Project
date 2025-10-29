@@ -27,16 +27,24 @@ body {
   );
   color: var(--white);
   padding: 30px;
-  text-align: center;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
-.distributor-header h1 {
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.header-title h1 {
   font-size: 28px;
-  margin-bottom: 8px;
+  margin-bottom: 4px;
   font-weight: 600;
 }
 
-.distributor-header .subtitle {
+.header-title .subtitle {
   font-size: 14px;
   opacity: 0.95;
 }
@@ -47,7 +55,6 @@ body {
   justify-content: center;
   width: 64px;
   height: 64px;
-  margin: 0 auto 15px;
 }
 
 .coffee-icon svg,
@@ -68,8 +75,8 @@ body {
 
 /* Info utente */
 .user-info {
-  /* background: linear-gradient(135deg, #f8f5f2 0%, #faf8f6 100%); */
-  background: var(--background);
+  background: linear-gradient(135deg, #f8f5f2 0%, #faf8f6 100%);
+  /* background: var(--background); */
   border: 2px solid var(--border);
   border-radius: 12px;
   padding: 25px;
