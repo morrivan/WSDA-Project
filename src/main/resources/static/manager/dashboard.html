@@ -1,10 +1,590 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="it">
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Gestore - Coffee System</title>
+    <link rel="stylesheet" href="../assets/css/manager.css">
 </head>
 <body>
+    <div class="manager-container">
+        <!-- Header -->
+        <div class="manager-header">
+            <div class="header-left">
+                <div class="crown-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512">
+                        <path fill="currentColor" d="M309 106c11.4-7 19-19.7 19-34c0-22.1-17.9-40-40-40s-40 17.9-40 40c0 14.4 7.6 27 19 34L209.7 220.6c-9.1 18.2-32.7 23.4-48.6 10.7L72 160c5-6.7 8-15 8-24c0-22.1-17.9-40-40-40S0 113.9 0 136s17.9 40 40 40c.2 0 .5 0 .7 0L86.4 427.4c5.5 30.4 32 52.6 63 52.6H426.6c30.9 0 57.4-22.1 63-52.6L535.3 176c.2 0 .5 0 .7 0c22.1 0 40-17.9 40-40s-17.9-40-40-40s-40 17.9-40 40c0 9 3 17.3 8 24l-89.1 71.3c-15.9 12.7-39.5 7.5-48.6-10.7L309 106z"/>
+                    </svg>
+                </div>
+                <div class="header-title">
+                    <h1>Coffee System</h1>
+                    <p>Pannello Gestore</p>
+                </div>
+            </div>
+            <button class="btn-logout" id="logoutBtn">Esci</button>
+        </div>
 
+        <!-- Navigation Tabs -->
+        <div class="nav-tabs">
+            <button class="nav-tab active" data-tab="overview">
+                <span class="tab-icon">📊</span>
+                <span>Overview</span>
+            </button>
+            <button class="nav-tab" data-tab="distributors">
+                <span class="tab-icon">☕</span>
+                <span>Distributori</span>
+            </button>
+            <button class="nav-tab" data-tab="technicians">
+                <span class="tab-icon">🔧</span>
+                <span>Tecnici</span>
+            </button>
+            <button class="nav-tab" data-tab="machines-status">
+                <span class="tab-icon">📈</span>
+                <span>Stato Macchine</span>
+            </button>
+        </div>
+
+        <!-- Contenuto principale -->
+        <div class="manager-content">
+            <!-- Messaggio -->
+            <div id="message" class="message"></div>
+
+            <!-- Tab: Overview -->
+            <div id="overview" class="tab-panel active">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">☕</div>
+                        <div class="stat-value" id="totalDistributors">8</div>
+                        <div class="stat-label">Distributori Totali</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">✅</div>
+                        <div class="stat-value" id="activeDistributors">6</div>
+                        <div class="stat-label">Distributori Attivi</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🔧</div>
+                        <div class="stat-value" id="totalTechnicians">5</div>
+                        <div class="stat-label">Tecnici Manutentori</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">💰</div>
+                        <div class="stat-value" id="totalRevenue">€ 2,847</div>
+                        <div class="stat-label">Incasso Oggi</div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h2>
+                        <span class="section-icon">📋</span>
+                        Riepilogo Sistema
+                    </h2>
+                    <p style="color: var(--text-light); line-height: 1.6;">
+                        Benvenuto nel pannello di gestione del Coffee System. 
+                        Da qui puoi gestire tutti i distributori automatici, aggiungere o rimuovere macchine,
+                        gestire i tecnici manutentori e monitorare lo stato di tutte le macchine in tempo reale.
+                        Utilizza i tab in alto per navigare tra le diverse sezioni.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Tab: Distributori -->
+            <div id="distributors" class="tab-panel">
+                <!-- Form aggiunta distributore -->
+                <div class="section">
+                    <h2>
+                        <span class="section-icon">➕</span>
+                        Aggiungi Nuovo Distributore
+                    </h2>
+                    <form id="addDistributorForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="distributorId">ID Distributore *</label>
+                                <input type="text" id="distributorId" placeholder="Es: D001" required maxlength="10">
+                            </div>
+                            <div class="form-group">
+                                <label for="distributorLocation">Ubicazione *</label>
+                                <input type="text" id="distributorLocation" placeholder="Es: Edificio A - Piano 2" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="distributorStatus">Stato Iniziale *</label>
+                                <select id="distributorStatus" required>
+                                    <option value="active">Attivo</option>
+                                    <option value="inactive">Inattivo</option>
+                                    <option value="maintenance">In Manutenzione</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="distributorTechnician">Tecnico Assegnato</label>
+                                <select id="distributorTechnician">
+                                    <option value="">Seleziona tecnico...</option>
+                                    <option value="T0042">Marco Ferretti (#T0042)</option>
+                                    <option value="T0015">Laura Bianchi (#T0015)</option>
+                                    <option value="T0028">Giuseppe Verdi (#T0028)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn-primary">
+                            ➕ Aggiungi Distributore
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Lista distributori -->
+                <div class="section">
+                    <h2>
+                        <span class="section-icon">📋</span>
+                        Lista Distributori
+                    </h2>
+                    <div class="machines-grid" id="distributorsGrid">
+                        <!-- Popolato dinamicamente -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab: Tecnici -->
+            <div id="technicians" class="tab-panel">
+                <!-- Form aggiunta tecnico -->
+                <div class="section">
+                    <h2>
+                        <span class="section-icon">➕</span>
+                        Aggiungi Nuovo Tecnico
+                    </h2>
+                    <form id="addTechnicianForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="technicianId">ID Tecnico *</label>
+                                <input type="text" id="technicianId" placeholder="Es: T0050" required maxlength="10">
+                            </div>
+                            <div class="form-group">
+                                <label for="technicianName">Nome Completo *</label>
+                                <input type="text" id="technicianName" placeholder="Es: Mario Rossi" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="technicianEmail">Email *</label>
+                                <input type="email" id="technicianEmail" placeholder="Es: mario.rossi@coffee.it" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="technicianPhone">Telefono</label>
+                                <input type="tel" id="technicianPhone" placeholder="Es: +39 333 1234567">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="technicianSpecialty">Specializzazione</label>
+                            <textarea id="technicianSpecialty" placeholder="Es: Riparazione sistemi elettronici, manutenzione ordinaria..."></textarea>
+                        </div>
+                        <button type="submit" class="btn-primary">
+                            ➕ Aggiungi Tecnico
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Lista tecnici -->
+                <div class="section">
+                    <h2>
+                        <span class="section-icon">📋</span>
+                        Lista Tecnici Manutentori
+                    </h2>
+                    <div class="table-container">
+                        <table id="techniciansTable">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Nome</th>
+                                    <th>Email</th>
+                                    <th>Telefono</th>
+                                    <th>Macchine Gestite</th>
+                                    <th>Azioni</th>
+                                </tr>
+                            </thead>
+                            <tbody id="techniciansTableBody">
+                                <!-- Popolato dinamicamente -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab: Stato Macchine -->
+            <div id="machines-status" class="tab-panel">
+                <div class="section">
+                    <h2>
+                        <span class="section-icon">📊</span>
+                        Stato di Tutte le Macchine
+                    </h2>
+                    <div class="table-container">
+                        <table id="machinesStatusTable">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Ubicazione</th>
+                                    <th>Stato</th>
+                                    <th>Caffè</th>
+                                    <th>Latte</th>
+                                    <th>Acqua</th>
+                                    <th>Guasti</th>
+                                    <th>Ultima Connessione</th>
+                                    <th>Azioni</th>
+                                </tr>
+                            </thead>
+                            <tbody id="machinesStatusTableBody">
+                                <!-- Popolato dinamicamente -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Dati fittizi
+        let distributors = [
+            { id: 'D001', location: 'Edificio A - Piano 2', status: 'active', technician: 'T0042', supplies: { coffee: 85, milk: 42, water: 92 }, faults: 0, lastConnection: '02/11/2025 10:30' },
+            { id: 'D042', location: 'Mensa Principale', status: 'active', technician: 'T0042', supplies: { coffee: 15, milk: 8, water: 67 }, faults: 2, lastConnection: '02/11/2025 10:45' },
+            { id: 'D123', location: 'Biblioteca - Ingresso', status: 'maintenance', technician: 'T0015', supplies: { coffee: 72, milk: 88, water: 45 }, faults: 1, lastConnection: '02/11/2025 08:15' },
+            { id: 'D087', location: 'Palestra - Atrio', status: 'active', technician: 'T0028', supplies: { coffee: 64, milk: 55, water: 78 }, faults: 0, lastConnection: '02/11/2025 10:50' },
+            { id: 'D156', location: 'Uffici - Piano 3', status: 'active', technician: 'T0042', supplies: { coffee: 91, milk: 76, water: 84 }, faults: 0, lastConnection: '02/11/2025 10:48' },
+            { id: 'D209', location: 'Laboratorio Informatica', status: 'inactive', technician: 'T0015', supplies: { coffee: 0, milk: 0, water: 0 }, faults: 0, lastConnection: '01/11/2025 18:20' },
+            { id: 'D315', location: 'Aula Magna', status: 'active', technician: 'T0028', supplies: { coffee: 48, milk: 62, water: 71 }, faults: 0, lastConnection: '02/11/2025 10:42' },
+            { id: 'D428', location: 'Sala Riunioni', status: 'active', technician: 'T0015', supplies: { coffee: 38, milk: 41, water: 89 }, faults: 0, lastConnection: '02/11/2025 10:38' }
+        ];
+
+        let technicians = [
+            { id: 'T0042', name: 'Marco Ferretti', email: 'marco.ferretti@coffee.it', phone: '+39 333 1234567', machines: 4, specialty: 'Riparazione sistemi elettronici' },
+            { id: 'T0015', name: 'Laura Bianchi', email: 'laura.bianchi@coffee.it', phone: '+39 345 7654321', machines: 3, specialty: 'Manutenzione ordinaria' },
+            { id: 'T0028', name: 'Giuseppe Verdi', email: 'giuseppe.verdi@coffee.it', phone: '+39 338 9876543', machines: 2, specialty: 'Riparazione pompe e valvole' },
+            { id: 'T0051', name: 'Anna Romano', email: 'anna.romano@coffee.it', phone: '+39 347 5551234', machines: 0, specialty: 'Diagnostica elettronica avanzata' },
+            { id: 'T0063', name: 'Paolo Esposito', email: 'paolo.esposito@coffee.it', phone: '+39 349 8887654', machines: 0, specialty: 'Manutenzione preventiva' }
+        ];
+
+        // Elementi DOM
+        const navTabs = document.querySelectorAll('.nav-tab');
+        const tabPanels = document.querySelectorAll('.tab-panel');
+        const messageDiv = document.getElementById('message');
+        const logoutBtn = document.getElementById('logoutBtn');
+
+        // Gestione tab navigation
+        navTabs.forEach(tab => {
+            tab.addEventListener('click', function() {
+                const targetTab = this.dataset.tab;
+                
+                // Rimuovi active da tutti i tab
+                navTabs.forEach(t => t.classList.remove('active'));
+                tabPanels.forEach(p => p.classList.remove('active'));
+                
+                // Aggiungi active al tab selezionato
+                this.classList.add('active');
+                document.getElementById(targetTab).classList.add('active');
+            });
+        });
+
+        // Form aggiunta distributore
+        document.getElementById('addDistributorForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const newDistributor = {
+                id: document.getElementById('distributorId').value.toUpperCase().trim(),
+                location: document.getElementById('distributorLocation').value.trim(),
+                status: document.getElementById('distributorStatus').value,
+                technician: document.getElementById('distributorTechnician').value,
+                supplies: { coffee: 100, milk: 100, water: 100 },
+                faults: 0,
+                lastConnection: new Date().toLocaleString('it-IT')
+            };
+
+            // Verifica duplicati
+            if (distributors.find(d => d.id === newDistributor.id)) {
+                showMessage(`Errore: Il distributore ${newDistributor.id} esiste già`, 'error');
+                return;
+            }
+
+            distributors.push(newDistributor);
+            renderDistributors();
+            updateStats();
+            renderMachinesStatus();
+            
+            showMessage(`Distributore ${newDistributor.id} aggiunto con successo!`, 'success');
+            this.reset();
+        });
+
+        // Form aggiunta tecnico
+        document.getElementById('addTechnicianForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const newTechnician = {
+                id: document.getElementById('technicianId').value.toUpperCase().trim(),
+                name: document.getElementById('technicianName').value.trim(),
+                email: document.getElementById('technicianEmail').value.trim(),
+                phone: document.getElementById('technicianPhone').value.trim(),
+                machines: 0,
+                specialty: document.getElementById('technicianSpecialty').value.trim()
+            };
+
+            // Verifica duplicati
+            if (technicians.find(t => t.id === newTechnician.id)) {
+                showMessage(`Errore: Il tecnico ${newTechnician.id} esiste già`, 'error');
+                return;
+            }
+
+            technicians.push(newTechnician);
+            renderTechnicians();
+            updateStats();
+            
+            showMessage(`Tecnico ${newTechnician.name} (${newTechnician.id}) aggiunto con successo!`, 'success');
+            this.reset();
+        });
+
+        // Render distributori
+        function renderDistributors() {
+            const grid = document.getElementById('distributorsGrid');
+            grid.innerHTML = '';
+
+            if (distributors.length === 0) {
+                grid.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-state-icon">☕</div>
+                        <div class="empty-state-text">Nessun distributore presente</div>
+                        <div class="empty-state-subtext">Aggiungi il tuo primo distributore utilizzando il form sopra</div>
+                    </div>
+                `;
+                return;
+            }
+
+            distributors.forEach(dist => {
+                const statusClass = dist.status === 'active' ? 'status-active' : 
+                                   dist.status === 'inactive' ? 'status-inactive' : 'status-maintenance';
+                const statusText = dist.status === 'active' ? 'Attivo' : 
+                                  dist.status === 'inactive' ? 'Inattivo' : 'Manutenzione';
+                
+                const card = document.createElement('div');
+                card.className = 'machine-card';
+                card.innerHTML = `
+                    <div class="machine-header">
+                        <div class="machine-id">${dist.id}</div>
+                        <span class="status-badge ${statusClass}">${statusText}</span>
+                    </div>
+                    <div class="machine-info">
+                        <div class="machine-info-item">
+                            <span class="machine-info-label">📍 Ubicazione:</span>
+                            <span class="machine-info-value">${dist.location}</span>
+                        </div>
+                        <div class="machine-info-item">
+                            <span class="machine-info-label">🔧 Tecnico:</span>
+                            <span class="machine-info-value">${dist.technician || 'Non assegnato'}</span>
+                        </div>
+                        <div class="machine-info-item">
+                            <span class="machine-info-label">⚠️ Guasti:</span>
+                            <span class="machine-info-value">${dist.faults}</span>
+                        </div>
+                    </div>
+                    <div class="machine-actions">
+                        <button class="btn-success btn-small" onclick="toggleDistributorStatus('${dist.id}')">
+                            ${dist.status === 'active' ? '⏸️ Disattiva' : '▶️ Attiva'}
+                        </button>
+                        <button class="btn-danger btn-small" onclick="removeDistributor('${dist.id}')">
+                            🗑️ Rimuovi
+                        </button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // Render tecnici
+        function renderTechnicians() {
+            const tbody = document.getElementById('techniciansTableBody');
+            tbody.innerHTML = '';
+
+            if (technicians.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="6" style="text-align: center; padding: 40px; color: var(--text-light);">
+                            Nessun tecnico presente. Aggiungi il tuo primo tecnico utilizzando il form sopra.
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            technicians.forEach(tech => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td><strong>${tech.id}</strong></td>
+                    <td>${tech.name}</td>
+                    <td>${tech.email}</td>
+                    <td>${tech.phone || '-'}</td>
+                    <td><strong>${tech.machines}</strong></td>
+                    <td>
+                        <div class="table-actions">
+                            <button class="btn-secondary btn-small" onclick="viewTechnicianDetails('${tech.id}')">
+                                👁️ Dettagli
+                            </button>
+                            <button class="btn-danger btn-small" onclick="removeTechnician('${tech.id}')">
+                                🗑️ Rimuovi
+                            </button>
+                        </div>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        // Render stato macchine
+        function renderMachinesStatus() {
+            const tbody = document.getElementById('machinesStatusTableBody');
+            tbody.innerHTML = '';
+
+            if (distributors.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="9" style="text-align: center; padding: 40px; color: var(--text-light);">
+                            Nessuna macchina da monitorare.
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            distributors.forEach(dist => {
+                const statusClass = dist.status === 'active' ? 'status-active' : 
+                                   dist.status === 'inactive' ? 'status-inactive' : 'status-maintenance';
+                const statusText = dist.status === 'active' ? 'Attivo' : 
+                                  dist.status === 'inactive' ? 'Inattivo' : 'Manutenzione';
+                
+                const getLevelColor = (level) => {
+                    if (level < 20) return 'color: var(--error); font-weight: 700;';
+                    if (level < 50) return 'color: #f57c00; font-weight: 700;';
+                    return 'color: var(--success); font-weight: 700;';
+                };
+
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td><strong>${dist.id}</strong></td>
+                    <td>${dist.location}</td>
+                    <td><span class="status-badge ${statusClass}">${statusText}</span></td>
+                    <td style="${getLevelColor(dist.supplies.coffee)}">${dist.supplies.coffee}%</td>
+                    <td style="${getLevelColor(dist.supplies.milk)}">${dist.supplies.milk}%</td>
+                    <td style="${getLevelColor(dist.supplies.water)}">${dist.supplies.water}%</td>
+                    <td><strong style="${dist.faults > 0 ? 'color: var(--error);' : ''}">${dist.faults}</strong></td>
+                    <td>${dist.lastConnection}</td>
+                    <td>
+                        <button class="btn-secondary btn-small" onclick="viewMachineFullStatus('${dist.id}')">
+                            📋 Stato Completo
+                        </button>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        // Aggiorna statistiche
+        function updateStats() {
+            document.getElementById('totalDistributors').textContent = distributors.length;
+            document.getElementById('activeDistributors').textContent = 
+                distributors.filter(d => d.status === 'active').length;
+            document.getElementById('totalTechnicians').textContent = technicians.length;
+        }
+
+        // Toggle stato distributore
+        window.toggleDistributorStatus = function(id) {
+            const dist = distributors.find(d => d.id === id);
+            if (dist) {
+                if (dist.status === 'active') {
+                    dist.status = 'inactive';
+                    showMessage(`Distributore ${id} disattivato`, 'info');
+                } else {
+                    dist.status = 'active';
+                    showMessage(`Distributore ${id} attivato`, 'success');
+                }
+                renderDistributors();
+                updateStats();
+                renderMachinesStatus();
+            }
+        };
+
+        // Rimuovi distributore
+        window.removeDistributor = function(id) {
+            if (confirm(`Sei sicuro di voler rimuovere il distributore ${id}?`)) {
+                distributors = distributors.filter(d => d.id !== id);
+                renderDistributors();
+                updateStats();
+                renderMachinesStatus();
+                showMessage(`Distributore ${id} rimosso con successo`, 'success');
+            }
+        };
+
+        // Rimuovi tecnico
+        window.removeTechnician = function(id) {
+            const tech = technicians.find(t => t.id === id);
+            if (tech && tech.machines > 0) {
+                if (!confirm(`Il tecnico ${tech.name} gestisce ${tech.machines} macchine. Vuoi comunque rimuoverlo?`)) {
+                    return;
+                }
+            } else if (!confirm(`Sei sicuro di voler rimuovere il tecnico ${tech.name}?`)) {
+                return;
+            }
+            
+            technicians = technicians.filter(t => t.id !== id);
+            renderTechnicians();
+            updateStats();
+            showMessage(`Tecnico ${tech.name} rimosso con successo`, 'success');
+        };
+
+        // Visualizza dettagli tecnico
+        window.viewTechnicianDetails = function(id) {
+            const tech = technicians.find(t => t.id === id);
+            if (tech) {
+                const details = `
+                    ID: ${tech.id}
+                    Nome: ${tech.name}
+                    Email: ${tech.email}
+                    Telefono: ${tech.phone || 'Non specificato'}
+                    Macchine gestite: ${tech.machines}
+                    Specializzazione: ${tech.specialty || 'Non specificata'}
+                `;
+                alert(details);
+            }
+        };
+
+        // Logout
+        logoutBtn.addEventListener('click', function() {
+            if (confirm('Sei sicuro di voler uscire?')) {
+                showMessage('Logout effettuato. Redirect alla pagina di login...', 'info');
+                setTimeout(() => {
+                    window.location.href = 'login.html';
+                }, 1500);
+            }
+        });
+
+        // Funzione per mostrare messaggi
+        function showMessage(text, type = 'info') {
+            messageDiv.textContent = text;
+            messageDiv.className = `message ${type} show`;
+            
+            setTimeout(() => {
+                messageDiv.classList.remove('show');
+            }, 5000);
+        }
+
+        // Validazione input ID (solo maiuscole e numeri)
+        document.getElementById('distributorId').addEventListener('input', function(e) {
+            this.value = this.value.toUpperCase().replace(/[^A-Z0-9]/g, '');
+        });
+
+        document.getElementById('technicianId').addEventListener('input', function(e) {
+            this.value = this.value.toUpperCase().replace(/[^A-Z0-9]/g, '');
+        });
+
+        // Inizializzazione
+        renderDistributors();
+        renderTechnicians();
+        renderMachinesStatus();
+        updateStats();
+    </script>
 </body>
 </html>
