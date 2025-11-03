@@ -84,14 +84,6 @@
                   required
                 />
               </div>
-              <div class="form-group">
-                <label for="model">Modello</label>
-                <select id="model">
-                  <option value="standard">Standard</option>
-                  <option value="premium">Premium</option>
-                  <option value="deluxe">Deluxe</option>
-                </select>
-              </div>
               <div class="action-buttons">
                 <button type="submit" class="btn-primary">
                   Aggiungi Distributore
@@ -110,7 +102,6 @@
               <tr>
                 <th>ID</th>
                 <th>Posizione</th>
-                <th>Modello</th>
                 <th>Stato</th>
                 <th>Attivazione</th>
                 <th>Azioni</th>
@@ -121,7 +112,6 @@
               <tr>
                 <td><strong>D001</strong></td>
                 <td>Edificio 19 - Piano Terra</td>
-                <td>Premium</td>
                 <td>
                   <span class="status-badge active">Attivo</span>
                 </td>
@@ -133,6 +123,7 @@
                 </td>
                 <td>
                   <div class="table-actions">
+                    <button class="btn-icon" title="Visualizza Stato" onclick="viewMachineStatus('D001')">👁️</button>
                     <button class="btn-icon" title="Modifica" onclick="editMachine('D001')">✏️</button>
                     <button class="btn-danger btn-icon" title="Elimina" onclick="deleteMachine('D001')">🗑️</button>
                   </div>
@@ -142,7 +133,6 @@
               <tr>
                 <td><strong>D002</strong></td>
                 <td>Edificio 19 - Primo Piano</td>
-                <td>Standard</td>
                 <td>
                   <span class="status-badge active">Attivo</span>
                 </td>
@@ -154,6 +144,7 @@
                 </td>
                 <td>
                   <div class="table-actions">
+                    <button class="btn-icon" title="Visualizza Stato" onclick="viewMachineStatus('D002')">👁️</button>
                     <button class="btn-icon" title="Modifica" onclick="editMachine('D002')">✏️</button>
                     <button class="btn-danger btn-icon" title="Elimina" onclick="deleteMachine('D002')">🗑️</button>
                   </div>
@@ -163,7 +154,6 @@
               <tr>
                 <td><strong>D003</strong></td>
                 <td>Edificio 8 - Piano Terra</td>
-                <td>Deluxe</td>
                 <td>
                   <span class="status-badge inactive">Disattivo</span>
                 </td>
@@ -175,6 +165,7 @@
                 </td>
                 <td>
                   <div class="table-actions">
+                    <button class="btn-icon" title="Visualizza Stato" onclick="viewMachineStatus('D003')">👁️</button>
                     <button class="btn-icon" title="Modifica" onclick="editMachine('D003')">✏️</button>
                     <button class="btn-danger btn-icon" title="Elimina" onclick="deleteMachine('D003')">🗑️</button>
                   </div>
@@ -184,7 +175,6 @@
               <tr>
                 <td><strong>D004</strong></td>
                 <td>Edificio 7 - Primo Piano</td>
-                <td>Standard</td>
                 <td>
                   <span class="status-badge active">Attivo</span>
                 </td>
@@ -196,6 +186,7 @@
                 </td>
                 <td>
                   <div class="table-actions">
+                    <button class="btn-icon" title="Visualizza Stato" onclick="viewMachineStatus('D004')">👁️</button>
                     <button class="btn-icon" title="Modifica" onclick="editMachine('D004')">✏️</button>
                     <button class="btn-danger btn-icon" title="Elimina" onclick="deleteMachine('D004')">🗑️</button>
                   </div>
@@ -205,7 +196,6 @@
               <tr>
                 <td><strong>D005</strong></td>
                 <td>Edificio 12 - Piano Terra</td>
-                <td>Premium</td>
                 <td>
                   <span class="status-badge active">Attivo</span>
                 </td>
@@ -217,6 +207,7 @@
                 </td>
                 <td>
                   <div class="table-actions">
+                    <button class="btn-icon" title="Visualizza Stato" onclick="viewMachineStatus('D005')">👁️</button>
                     <button class="btn-icon" title="Modifica" onclick="editMachine('D005')">✏️</button>
                     <button class="btn-danger btn-icon" title="Elimina" onclick="deleteMachine('D005')">🗑️</button>
                   </div>

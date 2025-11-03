@@ -36,7 +36,6 @@ if (addMachineForm) {
 
     const machineId = document.getElementById("machineId").value.trim();
     const location = document.getElementById("location").value.trim();
-    const model = document.getElementById("model").value;
 
     if (!machineId || !location) {
       showMessage("Compila tutti i campi obbligatori", "error");
@@ -44,7 +43,7 @@ if (addMachineForm) {
     }
 
     // In futuro, qui ci sarà la chiamata API
-    console.log("Aggiunta distributore:", { machineId, location, model });
+    console.log("Aggiunta distributore:", { machineId, location });
 
     showMessage(
       `Distributore ${machineId} aggiunto con successo!`,
@@ -95,6 +94,13 @@ function editMachine(machineId) {
   console.log("Modifica distributore:", machineId);
   // In futuro, qui si aprirà un modal o si naviga a una pagina di modifica
   showMessage(`Modifica distributore ${machineId} (funzione da implementare)`, "success");
+}
+
+// Visualizza stato completo distributore
+function viewMachineStatus(machineId) {
+  console.log("Visualizza stato distributore:", machineId);
+  // In futuro, qui si aprirà un modal o si naviga a una pagina di dettaglio
+  showMessage(`Visualizzazione stato distributore ${machineId} (funzione da implementare)`, "success");
 }
 
 // Elimina distributore
