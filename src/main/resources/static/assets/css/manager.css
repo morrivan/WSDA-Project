@@ -209,7 +209,7 @@ body {
 
 /* Sezioni */
 .section {
-  margin-bottom: 40px;
+  margin-bottom: 25px;
 }
 
 .section h2 {
@@ -591,10 +591,37 @@ body {
   padding: 5px;
   border-radius: 4px;
   transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .btn-icon:hover {
   background: rgba(111, 78, 55, 0.1);
+}
+
+/* Stile per le icone SVG nei pulsanti */
+.btn-icon img {
+  width: 22px;
+  height: 22px;
+  filter: opacity(0.7);
+  transition: all 0.2s ease;
+}
+
+.btn-icon:hover img {
+  filter: opacity(1);
+}
+
+/* Icona delete con colore rosso */
+/* ! Da AI: trattandosi di un svg salvato su file: non si può modificare il colore con
+fill, serve quindi modificarlo tramite delle trasformazioni di colore tramite la
+proprietà filter */
+.btn-danger.btn-icon img {
+  filter: brightness(0) saturate(100%) invert(27%) sepia(93%) saturate(4447%) hue-rotate(347deg) brightness(91%) contrast(88%);
+}
+
+.btn-danger.btn-icon:hover img {
+  filter: brightness(0) saturate(100%) invert(13%) sepia(92%) saturate(6943%) hue-rotate(357deg) brightness(91%) contrast(95%);
 }
 
 /* Switch toggle */
