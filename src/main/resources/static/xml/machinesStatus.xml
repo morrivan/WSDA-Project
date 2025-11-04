@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<coffeeMachines xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                xsi:noNamespaceSchemaLocation="coffee_machines_schema.xsd">
+    
+    <machine id="D001">
+        <location>Edificio 19 - Piano Terra</location>
+        <status>Attivo</status>
+        <lastConnection>03/11/2025 09:15</lastConnection>
+        <dispensedToday>23</dispensedToday>
+        <supplies>
+            <supply>
+                <name>Caffè</name>
+                <icon>☕</icon>
+                <level>85</level>
+            </supply>
+            <supply>
+                <name>Latte</name>
+                <icon>🥛</icon>
+                <level>42</level>
+            </supply>
+            <supply>
+                <name>Zucchero</name>
+                <icon>🍬</icon>
+                <level>40</level>
+            </supply>
+            <supply>
+                <name>Acqua</name>
+                <icon>💧</icon>
+                <level>60</level>
+            </supply>
+            <supply>
+                <name>Cioccolato</name>
+                <icon>🍫</icon>
+                <level>55</level>
+            </supply>
+            <supply>
+                <name>Bicchieri</name>
+                <icon>🥤</icon>
+                <level>90</level>
+            </supply>
+            <supply>
+                <name>Bicchieri</name>
+                <icon>🥤</icon>
+                <level>90</level>
+            </supply>
+        </supplies>
+    </machine>
+    
+    <machine id="D002">
+        <location>Edificio 19 - Primo Piano</location>
+        <status>Attivo</status>
+        <lastConnection>03/11/2025 08:42</lastConnection>
+        <dispensedToday>18</dispensedToday>
+        <supplies>
+            <supply>
+                <name>Caffè</name>
+                <icon>☕</icon>
+                <level>20</level>
+            </supply>
+            <supply>
+                <name>Latte</name>
+                <icon>🥛</icon>
+                <level>80</level>
+            </supply>
+            <supply>
+                <name>Zucchero</name>
+                <icon>🍬</icon>
+                <level>55</level>
+            </supply>
+            <supply>
+                <name>Acqua</name>
+                <icon>💧</icon>
+                <level>75</level>
+            </supply>
+            <supply>
+                <name>Cioccolato</name>
+                <icon>🍫</icon>
+                <level>55</level>
+            </supply>
+            <supply>
+                <name>Bicchieri</name>
+                <icon>🥤</icon>
+                <level>65</level>
+            </supply>
+        </supplies>
+        <faults>
+            <fault>
+                <type>Livello Critico</type>
+                <description>Livello caffè sotto la soglia minima (15%)</description>
+                <timestamp>03/11/2025 07:30</timestamp>
+            </fault>
+        </faults>
+    </machine>
+    
+    <machine id="D003">
+        <location>Edificio 8 - Piano Terra</location>
+        <status>Disattivo</status>
+        <lastConnection>02/11/2025 16:30</lastConnection>
+        <dispensedToday>0</dispensedToday>
+        <supplies>
+            <supply>
+                <name>Caffè</name>
+                <icon>☕</icon>
+                <level>0</level>
+            </supply>
+            <supply>
+                <name>Latte</name>
+                <icon>🥛</icon>
+                <level>88</level>
+            </supply>
+            <supply>
+                <name>Zucchero</name>
+                <icon>🍬</icon>
+                <level>30</level>
+            </supply>
+            <supply>
+                <name>Acqua</name>
+                <icon>💧</icon>
+                <level>45</level>
+            </supply>
+            <supply>
+                <name>Cioccolato</name>
+                <icon>🍫</icon>
+                <level>78</level>
+            </supply>
+            <supply>
+                <name>Bicchieri</name>
+                <icon>🥤</icon>
+                <level>20</level>
+            </supply>
+        </supplies>
+        <faults>
+            <fault>
+                <type>Errore Sistema</type>
+                <description>Errore nella pompa dell'acqua - Richiesta sostituzione</description>
+                <timestamp>02/11/2025 03:50</timestamp>
+            </fault>
+            <fault>
+                <type>Livello Critico</type>
+                <description>Livello caffè sotto la soglia minima (15%)</description>
+                <timestamp>02/11/2025 03:50</timestamp>
+            </fault>
+        </faults>
+    </machine>
+
+</coffeeMachines>

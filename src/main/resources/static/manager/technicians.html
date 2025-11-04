@@ -4,12 +4,13 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Gestione Addetti Manutenzione - Coffee System</title>
+    <link rel="icon" type="image/x-icon" href="/assets/icons/favicon.png"/>
     <link rel="stylesheet" href="../assets/css/manager.css" />
   </head>
   <body>
     <div class="manager-container">
       <!-- Header -->
-      <div class="manager-header">
+      <div class="manager-header border-top">
         <div class="header-left">
           <div class="coffee-icon">
             <svg
@@ -123,90 +124,123 @@
         <!-- Lista addetti -->
         <div class="section">
           <h2>Addetti Manutenzione Esistenti</h2>
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th>ID</th>
-                <th>Nome</th>
-                <th>Email</th>
-                <th>Telefono</th>
-                <th>Data Registrazione</th>
-                <th>Azioni</th>
-              </tr>
-            </thead>
-            <tbody id="techniciansTableBody">
-              <!-- Row 1 -->
-              <tr>
-                <td><strong>T001</strong></td>
-                <td>Marco Verdi</td>
-                <td>marco.verdi@example.com</td>
-                <td>+39 333 1234567</td>
-                <td>15/09/2024</td>
-                <td>
-                  <div class="table-actions">
-                    <button class="btn-icon" title="Modifica">✏️</button>
-                    <button class="btn-danger btn-icon" title="Elimina">🗑️</button>
-                  </div>
-                </td>
-              </tr>
-              <!-- Row 2 -->
-              <tr>
-                <td><strong>T002</strong></td>
-                <td>Anna Neri</td>
-                <td>anna.neri@example.com</td>
-                <td>+39 340 9876543</td>
-                <td>22/09/2024</td>
-                <td>
-                  <div class="table-actions">
-                    <button class="btn-icon" title="Modifica" >✏️</button>
-                    <button class="btn-danger btn-icon" title="Elimina">🗑️</button>
-                  </div>
-                </td>
-              </tr>
-              <!-- Row 3 -->
-              <tr>
-                <td><strong>T003</strong></td>
-                <td>Paolo Gialli</td>
-                <td>paolo.gialli@example.com</td>
-                <td>+39 347 5554321</td>
-                <td>03/10/2024</td>
-                <td>
-                  <div class="table-actions">
-                    <button class="btn-icon" title="Modifica">✏️</button>
-                    <button class="btn-danger btn-icon" title="Elimina">🗑️</button>
-                  </div>
-                </td>
-              </tr>
-              <!-- Row 4 -->
-              <tr>
-                <td><strong>T004</strong></td>
-                <td>Lucia Blu</td>
-                <td>lucia.blu@example.com</td>
-                <td>+39 328 1112233</td>
-                <td>18/10/2024</td>
-                <td>
-                  <div class="table-actions">
-                    <button class="btn-icon" title="Modifica">✏️</button>
-                    <button class="btn-danger btn-icon" title="Elimina" >🗑️</button>
-                  </div>
-                </td>
-              </tr>
-              <!-- Row 5 -->
-              <tr>
-                <td><strong>T005</strong></td>
-                <td>Giuseppe Rosa</td>
-                <td>giuseppe.rosa@example.com</td>
-                <td>+39 366 7778899</td>
-                <td>25/10/2024</td>
-                <td>
-                  <div class="table-actions">
-                    <button class="btn-icon" title="Modifica">✏️</button>
-                    <button class="btn-danger btn-icon" title="Elimina">🗑️</button>
-                  </div>
-                </td>
-              </tr>
-            </tbody>
-          </table>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Nome</th>
+                  <th>Email</th>
+                  <th>Telefono</th>
+                  <th>Macchine Gestite</th>
+                  <th>Data Registrazione</th>
+                  <th>Azioni</th>
+                </tr>
+              </thead>
+              <tbody id="techniciansTableBody">
+                <!-- Row 1 -->
+                <tr>
+                  <td><strong>T001</strong></td>
+                  <td>Marco Verdi</td>
+                  <td>marco.verdi@example.com</td>
+                  <td>+39 333 1234567</td>
+                  <td>8</td>
+                  <td>15/09/2024</td>
+                  <td>
+                    <div class="table-actions">
+                      <button class="btn-icon" title="Visualizza Stato">
+                        👁️
+                      </button>
+                      <button class="btn-icon" title="Modifica">✏️</button>
+                      <button class="btn-danger btn-icon" title="Elimina">
+                        🗑️
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+                <!-- Row 2 -->
+                <tr>
+                  <td><strong>T002</strong></td>
+                  <td>Anna Neri</td>
+                  <td>anna.neri@example.com</td>
+                  <td>+39 340 9876543</td>
+                  <td>5</td>
+                  <td>22/09/2024</td>
+                  <td>
+                    <div class="table-actions">
+                      <button class="btn-icon" title="Visualizza Stato">
+                        👁️
+                      </button>
+                      <button class="btn-icon" title="Modifica">✏️</button>
+                      <button class="btn-danger btn-icon" title="Elimina">
+                        🗑️
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+                <!-- Row 3 -->
+                <tr>
+                  <td><strong>T003</strong></td>
+                  <td>Paolo Gialli</td>
+                  <td>paolo.gialli@example.com</td>
+                  <td>+39 347 5554321</td>
+                  <td>7</td>
+                  <td>03/10/2024</td>
+                  <td>
+                    <div class="table-actions">
+                      <button class="btn-icon" title="Visualizza Stato">
+                        👁️
+                      </button>
+                      <button class="btn-icon" title="Modifica">✏️</button>
+                      <button class="btn-danger btn-icon" title="Elimina">
+                        🗑️
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+                <!-- Row 4 -->
+                <tr>
+                  <td><strong>T004</strong></td>
+                  <td>Lucia Blu</td>
+                  <td>lucia.blu@example.com</td>
+                  <td>+39 328 1112233</td>
+                  <td>4</td>
+                  <td>18/10/2024</td>
+                  <td>
+                    <div class="table-actions">
+                      <button class="btn-icon" title="Visualizza Stato">
+                        👁️
+                      </button>
+                      <button class="btn-icon" title="Modifica">✏️</button>
+                      <button class="btn-danger btn-icon" title="Elimina">
+                        🗑️
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+                <!-- Row 5 -->
+                <tr>
+                  <td><strong>T005</strong></td>
+                  <td>Giuseppe Rosa</td>
+                  <td>giuseppe.rosa@example.com</td>
+                  <td>+39 366 7778899</td>
+                  <td>6</td>
+                  <td>25/10/2024</td>
+                  <td>
+                    <div class="table-actions">
+                      <button class="btn-icon" title="Visualizza Stato">
+                        👁️
+                      </button>
+                      <button class="btn-icon" title="Modifica">✏️</button>
+                      <button class="btn-danger btn-icon" title="Elimina">
+                        🗑️
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
         </div>
       </div>
     </div>

@@ -15,7 +15,8 @@ body {
   background: var(--white);
   border-radius: 16px;
   box-shadow: 0 10px 40px var(--shadow);
-  overflow: hidden;
+  /* overflow: hidden; */
+  overflow: visible;
 }
 
 /* Header */
@@ -30,6 +31,10 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
+}
+
+.border-top {
+    border-radius: 16px 16px 0px 0px;
 }
 
 .header-left {
@@ -695,4 +700,10 @@ input:checked + .slider:before {
   .data-table td {
     padding: 10px;
   }
+}
+
+.table-responsive {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch; /* Smooth scroll su iOS */
+  margin-top: 20px;
 }
