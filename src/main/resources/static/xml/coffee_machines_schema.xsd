@@ -27,7 +27,7 @@
     <xs:simpleType name="StatusType">
         <xs:restriction base="xs:string">
             <xs:enumeration value="Attivo"/>
-            <xs:enumeration value="Disattivo"/>
+            <xs:enumeration value="Disattivato"/>
             <xs:enumeration value="In Manutenzione"/>
         </xs:restriction>
     </xs:simpleType>

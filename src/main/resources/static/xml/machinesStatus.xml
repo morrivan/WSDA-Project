@@ -38,11 +38,6 @@
                 <icon>🥤</icon>
                 <level>90</level>
             </supply>
-            <supply>
-                <name>Bicchieri</name>
-                <icon>🥤</icon>
-                <level>90</level>
-            </supply>
         </supplies>
     </machine>
     
@@ -94,7 +89,7 @@
     
     <machine id="D003">
         <location>Edificio 8 - Piano Terra</location>
-        <status>Disattivo</status>
+        <status>Disattivato</status>
         <lastConnection>02/11/2025 16:30</lastConnection>
         <dispensedToday>0</dispensedToday>
         <supplies>

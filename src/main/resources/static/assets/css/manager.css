@@ -16,7 +16,6 @@ body {
   border-radius: 16px;
   box-shadow: 0 10px 40px var(--shadow);
   overflow: hidden;
-  /* overflow: visible; */
 }
 
 /* Header */
@@ -33,7 +32,7 @@ body {
   align-items: center;
 }
 
-.border-tops {
+.border-top {
     border-radius: 16px 16px 0px 0px;
 }
 
