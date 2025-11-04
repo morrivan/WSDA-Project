@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+    
+    <!-- Elemento radice -->
+    <xs:element name="coffeeMachines">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="machine" type="MachineType" minOccurs="0" maxOccurs="unbounded"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    
+    <!-- Tipo Machine -->
+    <xs:complexType name="MachineType">
+        <xs:sequence>
+            <xs:element name="location" type="xs:string"/>
+            <xs:element name="status" type="StatusType"/>
+            <xs:element name="lastConnection" type="xs:string"/>
+            <xs:element name="dispensedToday" type="xs:nonNegativeInteger"/>
+            <xs:element name="supplies" type="SuppliesType"/>
+            <xs:element name="faults" type="FaultsType" minOccurs="0"/>
+        </xs:sequence>
+        <xs:attribute name="id" type="xs:string" use="required"/>
+    </xs:complexType>
+    
+    <!-- Tipo Status -->
+    <xs:simpleType name="StatusType">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="Attivo"/>
+            <xs:enumeration value="Disattivato"/>
+            <xs:enumeration value="In Manutenzione"/>
+        </xs:restriction>
+    </xs:simpleType>
+    
+    <!-- Tipo Supplies -->
+    <xs:complexType name="SuppliesType">
+        <xs:sequence>
+            <xs:element name="supply" type="SupplyType" minOccurs="1" maxOccurs="unbounded"/>
+        </xs:sequence>
+    </xs:complexType>
+    
+    <!-- Tipo Supply -->
+    <xs:complexType name="SupplyType">
+        <xs:sequence>
+            <xs:element name="name" type="xs:string"/>
+            <xs:element name="icon" type="xs:string"/>
+            <xs:element name="level">
+                <xs:simpleType>
+                    <xs:restriction base="xs:integer">
+                        <xs:minInclusive value="0"/>
+                        <xs:maxInclusive value="100"/>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:element>
+        </xs:sequence>
+    </xs:complexType>
+    
+    <!-- Tipo Faults (opzionale) -->
+    <xs:complexType name="FaultsType">
+        <xs:sequence>
+            <xs:element name="fault" type="FaultType" minOccurs="0" maxOccurs="unbounded"/>
+        </xs:sequence>
+    </xs:complexType>
+    
+    <!-- Tipo Fault -->
+    <xs:complexType name="FaultType">
+        <xs:sequence>
+            <xs:element name="type" type="xs:string"/>
+            <xs:element name="description" type="xs:string"/>
+            <xs:element name="timestamp" type="xs:string"/>
+        </xs:sequence>
+    </xs:complexType>
+    
+</xs:schema>
