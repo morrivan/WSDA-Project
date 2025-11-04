@@ -150,7 +150,7 @@ body {
 
 @keyframes slideDown {
   from {
-    opacity: 0;
+    opacity: 0.5;
     transform: translateY(-10px);
   }
   to {
@@ -187,7 +187,7 @@ body {
 }
 
 .info-item .value {
-  font-size: 20px;
+  font-size: 24px;
   font-weight: 600;
   color: var(--text-dark);
 }
@@ -220,6 +220,8 @@ body {
 /* Griglia statistiche */
 .stats-grid {
   display: grid;
+  /* Crea colonne responsive: minimo 240px, massimo 1fr (spazio disponibile).
+     auto-fit adatta automaticamente il numero di colonne in base alla larghezza dello schermo */
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
   gap: 20px;
   margin-bottom: 20px;

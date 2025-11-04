@@ -102,6 +102,8 @@
               <tr>
                 <th>ID</th>
                 <th>Posizione</th>
+                <th>Ultimo Accesso</th>
+                <th>Erogazioni Oggi</th>
                 <th>Stato</th>
                 <th>Attivazione</th>
                 <th>Azioni</th>
@@ -112,20 +114,22 @@
               <tr>
                 <td><strong>D001</strong></td>
                 <td>Edificio 19 - Piano Terra</td>
+                <td>03/11/2025 09:15</td>
+                <td>23</td>
                 <td>
                   <span class="status-badge active">Attivo</span>
                 </td>
                 <td>
                   <label class="switch">
-                    <input type="checkbox" checked onchange="toggleMachine('D001', this.checked)" />
+                    <input type="checkbox" checked />
                     <span class="slider"></span>
                   </label>
                 </td>
                 <td>
                   <div class="table-actions">
-                    <button class="btn-icon" title="Visualizza Stato" onclick="viewMachineStatus('D001')">👁️</button>
-                    <button class="btn-icon" title="Modifica" onclick="editMachine('D001')">✏️</button>
-                    <button class="btn-danger btn-icon" title="Elimina" onclick="deleteMachine('D001')">🗑️</button>
+                    <button class="btn-icon" title="Visualizza Stato">👁️</button>
+                    <button class="btn-icon" title="Modifica">✏️</button>
+                    <button class="btn-danger btn-icon" title="Elimina">🗑️</button>
                   </div>
                 </td>
               </tr>
@@ -133,20 +137,22 @@
               <tr>
                 <td><strong>D002</strong></td>
                 <td>Edificio 19 - Primo Piano</td>
+                <td>03/11/2025 08:42</td>
+                <td>18</td>
                 <td>
                   <span class="status-badge active">Attivo</span>
                 </td>
                 <td>
                   <label class="switch">
-                    <input type="checkbox" checked onchange="toggleMachine('D002', this.checked)" />
+                    <input type="checkbox" checked />
                     <span class="slider"></span>
                   </label>
                 </td>
                 <td>
                   <div class="table-actions">
-                    <button class="btn-icon" title="Visualizza Stato" onclick="viewMachineStatus('D002')">👁️</button>
-                    <button class="btn-icon" title="Modifica" onclick="editMachine('D002')">✏️</button>
-                    <button class="btn-danger btn-icon" title="Elimina" onclick="deleteMachine('D002')">🗑️</button>
+                    <button class="btn-icon" title="Visualizza Stato">👁️</button>
+                    <button class="btn-icon" title="Modifica" >✏️</button>
+                    <button class="btn-danger btn-icon" title="Elimina">🗑️</button>
                   </div>
                 </td>
               </tr>
@@ -154,20 +160,22 @@
               <tr>
                 <td><strong>D003</strong></td>
                 <td>Edificio 8 - Piano Terra</td>
+                <td>02/11/2025 16:30</td>
+                <td>0</td>
                 <td>
                   <span class="status-badge inactive">Disattivo</span>
                 </td>
                 <td>
                   <label class="switch">
-                    <input type="checkbox" onchange="toggleMachine('D003', this.checked)" />
+                    <input type="checkbox" />
                     <span class="slider"></span>
                   </label>
                 </td>
                 <td>
                   <div class="table-actions">
-                    <button class="btn-icon" title="Visualizza Stato" onclick="viewMachineStatus('D003')">👁️</button>
-                    <button class="btn-icon" title="Modifica" onclick="editMachine('D003')">✏️</button>
-                    <button class="btn-danger btn-icon" title="Elimina" onclick="deleteMachine('D003')">🗑️</button>
+                    <button class="btn-icon" title="Visualizza Stato" >👁️</button>
+                    <button class="btn-icon" title="Modifica">✏️</button>
+                    <button class="btn-danger btn-icon" title="Elimina">🗑️</button>
                   </div>
                 </td>
               </tr>
@@ -175,41 +183,46 @@
               <tr>
                 <td><strong>D004</strong></td>
                 <td>Edificio 7 - Primo Piano</td>
+                <td>03/11/2025 09:05</td>
+                <td>31</td>
                 <td>
                   <span class="status-badge active">Attivo</span>
                 </td>
                 <td>
                   <label class="switch">
-                    <input type="checkbox" checked onchange="toggleMachine('D004', this.checked)" />
+                    <input type="checkbox" checked/>
                     <span class="slider"></span>
                   </label>
                 </td>
                 <td>
                   <div class="table-actions">
-                    <button class="btn-icon" title="Visualizza Stato" onclick="viewMachineStatus('D004')">👁️</button>
-                    <button class="btn-icon" title="Modifica" onclick="editMachine('D004')">✏️</button>
-                    <button class="btn-danger btn-icon" title="Elimina" onclick="deleteMachine('D004')">🗑️</button>
+                    <button class="btn-icon" title="Visualizza Stato">👁️</button>
+                    <button class="btn-icon" title="Modifica" >✏️</button>
+                    <button class="btn-danger btn-icon" title="Elimina">🗑️</button>
                   </div>
                 </td>
               </tr>
               <!-- Row 5 -->
+                            <!-- Row 5 -->
               <tr>
                 <td><strong>D005</strong></td>
                 <td>Edificio 12 - Piano Terra</td>
+                <td>03/11/2025 09:20</td>
+                <td>27</td>
                 <td>
                   <span class="status-badge active">Attivo</span>
                 </td>
                 <td>
                   <label class="switch">
-                    <input type="checkbox" checked onchange="toggleMachine('D005', this.checked)" />
+                    <input type="checkbox" checked />
                     <span class="slider"></span>
                   </label>
                 </td>
                 <td>
                   <div class="table-actions">
-                    <button class="btn-icon" title="Visualizza Stato" onclick="viewMachineStatus('D005')">👁️</button>
-                    <button class="btn-icon" title="Modifica" onclick="editMachine('D005')">✏️</button>
-                    <button class="btn-danger btn-icon" title="Elimina" onclick="deleteMachine('D005')">🗑️</button>
+                    <button class="btn-icon" title="Visualizza Stato">👁️</button>
+                    <button class="btn-icon" title="Modifica">✏️</button>
+                    <button class="btn-danger btn-icon" title="Elimina">🗑️</button>
                   </div>
                 </td>
               </tr>
@@ -218,7 +231,5 @@
         </div>
       </div>
     </div>
-
-    <script src="../assets/js/dashboard_manager.js"></script>
   </body>
 </html>
