@@ -15,8 +15,8 @@ body {
   background: var(--white);
   border-radius: 16px;
   box-shadow: 0 10px 40px var(--shadow);
-  /* overflow: hidden; */
-  overflow: visible;
+  overflow: hidden;
+  /* overflow: visible; */
 }
 
 /* Header */
@@ -33,7 +33,7 @@ body {
   align-items: center;
 }
 
-.border-top {
+.border-tops {
     border-radius: 16px 16px 0px 0px;
 }
 
@@ -555,7 +555,7 @@ body {
 .data-table {
   width: 100%;
   border-collapse: collapse;
-  margin-top: 20px;
+  /* margin-top: 20px; */
 }
 
 .data-table th,
