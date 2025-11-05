@@ -5,7 +5,7 @@
     <machine id="D001">
         <location>Edificio 19 - Piano Terra</location>
         <status>Attivo</status>
-        <lastConnection>03/11/2025 09:15</lastConnection>
+        <lastConnection>2025-11-03T09:15:00</lastConnection>
         <dispensedToday>23</dispensedToday>
         <supplies>
             <supply>
@@ -44,7 +44,7 @@
     <machine id="D002">
         <location>Edificio 19 - Primo Piano</location>
         <status>Attivo</status>
-        <lastConnection>03/11/2025 08:42</lastConnection>
+        <lastConnection>2025-11-03T08:42:00</lastConnection>
         <dispensedToday>18</dispensedToday>
         <supplies>
             <supply>
@@ -82,7 +82,7 @@
             <fault>
                 <type>Livello Critico</type>
                 <description>Livello caffè sotto la soglia minima (15%)</description>
-                <timestamp>03/11/2025 07:30</timestamp>
+                <timestamp>2025-11-03T07:30:00</timestamp>
             </fault>
         </faults>
     </machine>
@@ -90,7 +90,7 @@
     <machine id="D003">
         <location>Edificio 8 - Piano Terra</location>
         <status>Disattivato</status>
-        <lastConnection>02/11/2025 16:30</lastConnection>
+        <lastConnection>2025-11-02T16:30:00</lastConnection>
         <dispensedToday>0</dispensedToday>
         <supplies>
             <supply>
@@ -128,12 +128,12 @@
             <fault>
                 <type>Errore Sistema</type>
                 <description>Errore nella pompa dell'acqua - Richiesta sostituzione</description>
-                <timestamp>02/11/2025 03:50</timestamp>
+                <timestamp>2025-11-02T03:50:00</timestamp>
             </fault>
             <fault>
                 <type>Livello Critico</type>
                 <description>Livello caffè sotto la soglia minima (15%)</description>
-                <timestamp>02/11/2025 03:50</timestamp>
+                <timestamp>2025-11-01T21:10:00</timestamp>
             </fault>
         </faults>
     </machine>
