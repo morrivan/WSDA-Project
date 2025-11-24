@@ -6,6 +6,11 @@
     <title>Schermo Distributore - Coffee cApp UniPa</title>
     <link rel="icon" type="image/x-icon" href="/assets/icons/favicon.png"/>
     <link rel="stylesheet" href="/assets/css/distributor.css" />
+    <script src="/assets/js/jquery-3.7.1.min.js"></script>
+    <!-- <script src="/assets/js/dashboard_distributore.js"></script> -->
+    <!-- <script src="new_distributor.js"></script>
+    <script src="dashboard.js"></script> -->
+    <script src="distributor_dashboard.js"></script>
   </head>
   <body>
     <div class="distributor-container">
@@ -42,7 +47,6 @@
       <div class="distributor-content">
         <div id="message" class="message"></div>
 
-        <!-- ! Informazione fittizie -->
         <div class="user-info">
           <div class="info-item">
             <label>ID Distributore</label>
@@ -51,12 +55,14 @@
           <div class="info-divider"></div>
           <div class="info-item">
             <label>Utente Connesso</label>
-            <div class="value username" id="username">Mario Rossi</div>
+            <!-- ! Modificato tramite javascript -->
+            <div class="value username" id="username">---</div>
           </div>
           <div class="info-divider"></div>
           <div class="info-item">
             <label>Credito Disponibile</label>
-            <div class="value" id="credit">€ 15.50</div>
+            <!-- ! Modificato tramite javascript -->
+            <div class="value" id="credit">---</div>
           </div>
         </div>
 
@@ -68,7 +74,7 @@
             <div
               class="beverage-card"
               data-beverage="espresso"
-              data-price="0.80"
+              data-price="0.60"
             >
               <div class="beverage-icon">☕</div>
               <div class="beverage-name">Espresso</div>
@@ -77,7 +83,7 @@
             <div
               class="beverage-card"
               data-beverage="cappuccino"
-              data-price="1.20"
+              data-price="0.8"
             >
               <div class="beverage-icon">☕</div>
               <div class="beverage-name">Cappuccino</div>
@@ -86,13 +92,13 @@
             <div
               class="beverage-card"
               data-beverage="caffe-latte"
-              data-price="1.50"
+              data-price="0.8"
             >
               <div class="beverage-icon">🥛</div>
               <div class="beverage-name">Caffè Latte</div>
               <div class="beverage-price">€ 0.80</div>
             </div>
-            <div class="beverage-card" data-beverage="te" data-price="1.00">
+            <div class="beverage-card" data-beverage="te" data-price="0.6">
               <div class="beverage-icon">🍵</div>
               <div class="beverage-name">Tè</div>
               <div class="beverage-price">€ 0.60</div>
@@ -100,13 +106,13 @@
             <div
               class="beverage-card"
               data-beverage="cioccolata"
-              data-price="1.50"
+              data-price="0.8"
             >
               <div class="beverage-icon">🍫</div>
               <div class="beverage-name">Cioccolata</div>
               <div class="beverage-price">€ 0.80</div>
             </div>
-            <div class="beverage-card" data-beverage="orzo" data-price="0.90">
+            <div class="beverage-card" data-beverage="orzo" data-price="0.70">
               <div class="beverage-icon">🌾</div>
               <div class="beverage-name">Orzo</div>
               <div class="beverage-price">€ 0.70</div>

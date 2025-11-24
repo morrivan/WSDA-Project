@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<response success='true'>
+  <user>
+    <name>Mario</name>
+    <surname>Rossi</surname>
+    <credito>15.50</credito>
+  </user>
+</response>
+
+<!-- Se invece non è presente nessun utente -->
+<!-- <response success='false'>
+  <message>Nessun utente connesso</message>
+</response> -->
