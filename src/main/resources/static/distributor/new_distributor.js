@@ -6,7 +6,7 @@ function loadUserData() {
     type: "GET",
     dataType: "xml",
     success: function (xml) {
-      const $response = $(xml).find("response");
+      const $response = $(xml).find("user_response");
       const success = $response.attr("success") === "true";
 
       if (!success) {

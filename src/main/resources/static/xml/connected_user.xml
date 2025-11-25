@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<response success='true'>
+<user_response success='true'>
   <user id="CA8127">
     <name>Enrico</name>
     <surname>Lagranti</surname>
     <credito>15.50</credito>
   </user>
-</response>
+</user_response>
 
 <!-- Se invece non è presente nessun utente -->
 <!-- <response success='false'>
