@@ -43,7 +43,8 @@ function loadUserData() {
     type: "GET",
     dataType: "xml",
     success: function (xml) {
-      const $response = $(xml).find("response");
+      // Gestione namespace per userResponse
+      const $response = $(xml).find("userResponse");
       const success = $response.attr("success") === "true";
 
       if (!success) {

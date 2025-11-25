@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" 
+           xmlns:usr="http://www.coffeesystem.unipa.it/users"
+           targetNamespace="http://www.coffeesystem.unipa.it/users"
+           elementFormDefault="qualified">
+    
+    <!-- Elemento radice per risposta utente -->
+    <xs:element name="userResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="message" type="xs:string" minOccurs="0"/>
+                <xs:element name="user" type="usr:UserType" minOccurs="0"/>
+            </xs:sequence>
+            <xs:attribute name="success" type="xs:boolean" use="required"/>
+        </xs:complexType>
+    </xs:element>
+    
+    <!-- Tipo User -->
+    <xs:complexType name="UserType">
+        <xs:sequence>
+            <xs:element name="name" type="xs:string"/>
+            <xs:element name="surname" type="xs:string"/>
+            <xs:element name="credito" type="xs:decimal"/>
+        </xs:sequence>
+        <xs:attribute name="id" type="xs:string" use="required"/>
+    </xs:complexType>
+    
+</xs:schema>

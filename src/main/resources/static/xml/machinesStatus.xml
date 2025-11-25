@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<coffeeMachines xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-                xsi:noNamespaceSchemaLocation="coffee_machines_schema.xsd">
-    
+<machinesResponse success="true">
+    <machines>
     <machine id="D001">
         <location>Edificio 19 - Piano Terra</location>
         <status>Attivo</status>
@@ -137,5 +136,5 @@
             </fault>
         </faults>
     </machine>
-
-</coffeeMachines>
+    </machines>
+</machinesResponse>

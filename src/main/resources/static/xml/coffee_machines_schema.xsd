@@ -1,12 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" 
+           xmlns:cm="http://www.coffeesystem.unipa.it/machines"
+           targetNamespace="http://www.coffeesystem.unipa.it/machines"
+           elementFormDefault="qualified">
     
-    <!-- Elemento radice -->
-    <xs:element name="coffeeMachines">
+    <!-- Elemento radice per risposta macchine del caffè -->
+    <xs:element name="machinesResponse">
         <xs:complexType>
             <xs:sequence>
-                <xs:element name="machine" type="MachineType" minOccurs="0" maxOccurs="unbounded"/>
+                <xs:element name="message" type="xs:string" minOccurs="0"/>
+                <xs:element name="machines" minOccurs="0">
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name="machine" type="cm:MachineType" minOccurs="0" maxOccurs="unbounded"/>
+                        </xs:sequence>
+                    </xs:complexType>
+                </xs:element>
             </xs:sequence>
+            <xs:attribute name="success" type="xs:boolean" use="required"/>
         </xs:complexType>
     </xs:element>
     
@@ -14,11 +25,11 @@
     <xs:complexType name="MachineType">
         <xs:sequence>
             <xs:element name="location" type="xs:string"/>
-            <xs:element name="status" type="StatusType"/>
+            <xs:element name="status" type="cm:StatusType"/>
             <xs:element name="lastConnection" type="xs:dateTime"/>
             <xs:element name="dispensedToday" type="xs:nonNegativeInteger"/>
-            <xs:element name="supplies" type="SuppliesType"/>
-            <xs:element name="faults" type="FaultsType" minOccurs="0"/>
+            <xs:element name="supplies" type="cm:SuppliesType"/>
+            <xs:element name="faults" type="cm:FaultsType" minOccurs="0"/>
         </xs:sequence>
         <xs:attribute name="id" type="xs:string" use="required"/>
     </xs:complexType>
@@ -36,7 +47,7 @@
     <!-- Tipo Supplies -->
     <xs:complexType name="SuppliesType">
         <xs:sequence>
-            <xs:element name="supply" type="SupplyType" minOccurs="1" maxOccurs="unbounded"/>
+            <xs:element name="supply" type="cm:SupplyType" minOccurs="1" maxOccurs="unbounded"/>
         </xs:sequence>
     </xs:complexType>
     
@@ -59,7 +70,7 @@
     <!-- Tipo Faults (opzionale) -->
     <xs:complexType name="FaultsType">
         <xs:sequence>
-            <xs:element name="fault" type="FaultType" minOccurs="0" maxOccurs="unbounded"/>
+            <xs:element name="fault" type="cm:FaultType" minOccurs="0" maxOccurs="unbounded"/>
         </xs:sequence>
     </xs:complexType>
     

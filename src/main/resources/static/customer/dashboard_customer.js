@@ -9,16 +9,20 @@ $(function () {
     type: "GET",
     dataType: "xml",
     success: function (xml) {
-      const $response = $(xml).find("user_response");
+      // Gestione namespace per userResponse
+      console.log("pino")
+      const $response = $(xml).find("userResponse");
+      console.log($response.attr("success"))
       const success = $response.attr("success") === "true";
 
       if (!success) {
         const message = $response.find("message").text();
         console.log(message || "Errore: Nessun utente trovato");
+        return;
       }
 
       const $user = $response.find("user");
-      const id = $user.attr("id")
+      const id = $user.attr("id");
       const nome = $user.find("name").text();
       const cognome = $user.find("surname").text();
       const credito = $user.find("credito").text();
