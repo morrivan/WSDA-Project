@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<tech_response success="true">
+  <technicians>
+    <tech id="T001">
+      <nome>Marco</nome>
+      <cognome>Verdi</cognome>
+      <email>marco.verdi@example.com</email>
+      <n_telefono>+39 3331234567</n_telefono>
+      <data_registrazione>2024-09-15T00:00:00</data_registrazione>
+    </tech>
+    <tech id="T002">
+      <nome>Anna</nome>
+      <cognome>Neri</cognome>
+      <email>anna.neri@example.com</email>
+      <n_telefono>+39 3409876543</n_telefono>
+      <data_registrazione>2024-09-22T00:00:00</data_registrazione>
+    </tech>
+    <tech id="T003">
+      <nome>Paolo</nome>
+      <cognome>Gialli</cognome>
+      <email>paolo.gialli@example.com</email>
+      <n_telefono>+39 3475554321</n_telefono>
+      <data_registrazione>2024-10-03T00:00:00</data_registrazione>
+    </tech>
+    <tech id="T004">
+      <nome>Lucia</nome>
+      <cognome>Blu</cognome>
+      <email>lucia.blu@example.com</email>
+      <n_telefono>+39 3281112233</n_telefono>
+      <data_registrazione>2024-10-18T00:00:00</data_registrazione>
+    </tech>
+    <tech id="T005">
+      <nome>Giuseppe</nome>
+      <cognome>Rosa</cognome>
+      <email>giuseppe.rosa@example.com</email>
+      <n_telefono>+39 3667778899</n_telefono>
+      <data_registrazione>2024-10-24T00:00:00</data_registrazione>
+    </tech>
+    <tech id="T006">
+      <nome>Marco</nome>
+      <cognome>Bianchi</cognome>
+      <email>marco.bianchi@example.com</email>
+      <n_telefono>+39 3370183912</n_telefono>
+      <data_registrazione>2025-03-10T00:00:00</data_registrazione>
+    </tech>
+  </technicians>
+</tech_response>

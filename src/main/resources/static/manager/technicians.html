@@ -6,6 +6,8 @@
     <title>Gestione Addetti Manutenzione - Coffee System</title>
     <link rel="icon" type="image/x-icon" href="/assets/icons/favicon.png"/>
     <link rel="stylesheet" href="/assets/css/manager.css" />
+    <script src="/assets/js/jquery-3.7.1.min.js"></script>
+    <script src="/manager/technicians.js"></script>
   </head>
   <body>
     <div class="manager-container">
@@ -77,11 +79,20 @@
                 />
               </div>
               <div class="form-group">
-                <label for="techName">Nome Completo *</label>
+                <label for="techName">Nome *</label>
                 <input
                   type="text"
                   id="techName"
-                  placeholder="Es: Marco Verdi"
+                  placeholder="Es: Marco"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label for="techSurname">Cognome *</label>
+                <input
+                  type="text"
+                  id="techSurname"
+                  placeholder="Es: Verdi"
                   required
                 />
               </div>
@@ -132,122 +143,12 @@
                   <th>Nome</th>
                   <th>Email</th>
                   <th>Telefono</th>
-                  <th>Macchine Gestite</th>
                   <th>Data Registrazione</th>
                   <th>Azioni</th>
                 </tr>
               </thead>
               <tbody id="techniciansTableBody">
-                <!-- Row 1 -->
-                <tr>
-                  <td><strong>T001</strong></td>
-                  <td>Marco Verdi</td>
-                  <td>marco.verdi@example.com</td>
-                  <td>+39 333 1234567</td>
-                  <td>8</td>
-                  <td>15/09/2024</td>
-                  <td>
-                    <div class="table-actions">
-                      <button class="btn-icon" title="Visualizza Stato">
-                        <img src="../assets/icons/view.svg" alt="View" />
-                      </button>
-                      <button class="btn-icon" title="Modifica">
-                        <img src="../assets/icons/edit.svg" alt="Edit" />
-                      </button>
-                      <button class="btn-danger btn-icon" title="Elimina">
-                        <img src="../assets/icons/delete.svg" alt="Delete" />
-                      </button>
-                    </div>
-                  </td>
-                </tr>
-                <!-- Row 2 -->
-                <tr>
-                  <td><strong>T002</strong></td>
-                  <td>Anna Neri</td>
-                  <td>anna.neri@example.com</td>
-                  <td>+39 340 9876543</td>
-                  <td>5</td>
-                  <td>22/09/2024</td>
-                  <td>
-                    <div class="table-actions">
-                      <button class="btn-icon" title="Visualizza Stato">
-                        <img src="../assets/icons/view.svg" alt="View" />
-                      </button>
-                      <button class="btn-icon" title="Modifica">
-                        <img src="../assets/icons/edit.svg" alt="Edit" />
-                      </button>
-                      <button class="btn-danger btn-icon" title="Elimina">
-                        <img src="../assets/icons/delete.svg" alt="Delete" />
-                      </button>
-                    </div>
-                  </td>
-                </tr>
-                <!-- Row 3 -->
-                <tr>
-                  <td><strong>T003</strong></td>
-                  <td>Paolo Gialli</td>
-                  <td>paolo.gialli@example.com</td>
-                  <td>+39 347 5554321</td>
-                  <td>7</td>
-                  <td>03/10/2024</td>
-                  <td>
-                    <div class="table-actions">
-                      <button class="btn-icon" title="Visualizza Stato">
-                        <img src="../assets/icons/view.svg" alt="View" />
-                      </button>
-                      <button class="btn-icon" title="Modifica">
-                        <img src="../assets/icons/edit.svg" alt="Edit" />
-                      </button>
-                      <button class="btn-danger btn-icon" title="Elimina">
-                        <img src="../assets/icons/delete.svg" alt="Delete" />
-                      </button>
-                    </div>
-                  </td>
-                </tr>
-                <!-- Row 4 -->
-                <tr>
-                  <td><strong>T004</strong></td>
-                  <td>Lucia Blu</td>
-                  <td>lucia.blu@example.com</td>
-                  <td>+39 328 1112233</td>
-                  <td>4</td>
-                  <td>18/10/2024</td>
-                  <td>
-                    <div class="table-actions">
-                      <button class="btn-icon" title="Visualizza Stato">
-                        <img src="../assets/icons/view.svg" alt="View" />
-                      </button>
-                      <button class="btn-icon" title="Modifica">
-                        <img src="../assets/icons/edit.svg" alt="Edit" />
-                      </button>
-                      <button class="btn-danger btn-icon" title="Elimina">
-                        <img src="../assets/icons/delete.svg" alt="Delete" />
-                      </button>
-                    </div>
-                  </td>
-                </tr>
-                <!-- Row 5 -->
-                <tr>
-                  <td><strong>T005</strong></td>
-                  <td>Giuseppe Rosa</td>
-                  <td>giuseppe.rosa@example.com</td>
-                  <td>+39 366 7778899</td>
-                  <td>6</td>
-                  <td>25/10/2024</td>
-                  <td>
-                    <div class="table-actions">
-                      <button class="btn-icon" title="Visualizza Stato">
-                        <img src="../assets/icons/view.svg" alt="View" />
-                      </button>
-                      <button class="btn-icon" title="Modifica">
-                        <img src="../assets/icons/edit.svg" alt="Edit" />
-                      </button>
-                      <button class="btn-danger btn-icon" title="Elimina">
-                        <img src="../assets/icons/delete.svg" alt="Delete" />
-                      </button>
-                    </div>
-                  </td>
-                </tr>
+                <!-- I dati verranno caricati dinamicamente tramite AJAX -->
               </tbody>
             </table>
           </div>
