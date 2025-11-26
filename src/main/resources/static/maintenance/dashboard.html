@@ -72,15 +72,15 @@
             <!-- <span class="section-icon">🔍</span> -->
             Cerca Distributore
           </h2>
-          <div class="search-form">
+          <form class="search-form" id="searchForm">
             <input
               type="text"
               id="searchInput"
               placeholder="Inserisci ID distributore (es: D001, D042, D123...)"
               maxlength="10"
             />
-            <button class="btn-search" id="searchBtn">Carica Stato</button>
-          </div>
+            <button class="btn-search" id="searchBtn" type="submit">Carica Stato</button>
+          </form>
         </div>
 
         <!-- Sezione stato distributore (nascosta inizialmente) -->
@@ -90,9 +90,7 @@
               <span class="section-icon">📊</span>
               Stato Distributore
             </span>
-            <span class="distributor-id-badge" id="currentDistributorId"
-              >#DA1234</span
-            >
+            <span class="distributor-id-badge" id="currentDistributorId">-</span>
           </h2>
 
           <!-- Info generali -->
@@ -100,24 +98,22 @@
             <div class="info-card">
               <div class="info-card-icon">📍</div>
               <div class="info-card-label">Ubicazione</div>
-              <div class="info-card-value" id="location">Edificio 6 - Terzo Piano</div>
+              <div class="info-card-value" id="location">-</div>
             </div>
             <div class="info-card">
               <div class="info-card-icon">⚡</div>
               <div class="info-card-label">Stato</div>
-              <div class="info-card-value status-active" id="machineStatus">
-                Attivo
-              </div>
+              <div class="info-card-value" id="machineStatus">-</div>
             </div>
             <div class="info-card">
               <div class="info-card-icon">🔌</div>
               <div class="info-card-label">Ultima Connessione</div>
-              <div class="info-card-value" id="lastConnection">29/10/2025 12:03</div>
+              <div class="info-card-value" id="lastConnection">-</div>
             </div>
             <div class="info-card">
               <div class="info-card-icon">☕</div>
               <div class="info-card-label">Erogazioni Oggi</div>
-              <div class="info-card-value" id="dispensedToday">15</div>
+              <div class="info-card-value" id="dispensedToday">-</div>
             </div>
           </div>
 
@@ -125,98 +121,7 @@
           <div class="supplies-section">
             <h3>📦 Livelli Forniture</h3>
             <div id="suppliesContainer">
-              <!-- ! Dinamicamente popolato via JS -->
-              <!-- primo elemento -->
-              <div class="supply-item">
-                <div class="supply-header">
-                  <div class="supply-name">
-                    <span>☕</span>
-                    <span>Caffè</span>
-                  </div>
-                  <div class="supply-percentage low">10%</div>
-                </div>
-                <div class="progress-bar">
-                  <div class="progress-fill low" style="width: 10%"></div>
-                </div>
-              </div>
-              <!-- secondo elemento -->
-              <div class="supply-item">
-                <div class="supply-header">
-                  <div class="supply-name">
-                    <span>🥛</span>
-                    <span>Latte</span>
-                  </div>
-                  <div class="supply-percentage medium">30%</div>
-                </div>
-                <div class="progress-bar">
-                  <div class="progress-fill medium" style="width: 30%"></div>
-                </div>
-              </div>
-              <!-- terzo elemento -->
-              <div class="supply-item">
-                <div class="supply-header">
-                  <div class="supply-name">
-                    <span>🍬</span>
-                    <span>Zucchero</span>
-                  </div>
-                  <div class="supply-percentage high">60%</div>
-                </div>
-                <div class="progress-bar">
-                  <div class="progress-fill high" style="width: 60%"></div>
-                </div>
-              </div>
-              <!-- quarto elemento -->
-              <div class="supply-item">
-                <div class="supply-header">
-                  <div class="supply-name">
-                    <span>💧</span>
-                    <span>Acqua</span>
-                  </div>
-                  <div class="supply-percentage high">50%</div>
-                </div>
-                <div class="progress-bar">
-                  <div class="progress-fill high" style="width: 50%"></div>
-                </div>
-              </div>
-              <!-- quinto elemento -->
-              <div class="supply-item">
-                <div class="supply-header">
-                  <div class="supply-name">
-                    <span>🍫</span>
-                    <span>Cioccolato</span>
-                  </div>
-                  <div class="supply-percentage medium">40%</div>
-                </div>
-                <div class="progress-bar">
-                  <div class="progress-fill medium" style="width: 40%"></div>
-                </div>
-              </div>
-              <!-- sesto elemento -->
-              <div class="supply-item">
-                <div class="supply-header">
-                  <div class="supply-name">
-                    <span>🌾</span>
-                    <span>Orzo</span>
-                  </div>
-                  <div class="supply-percentage low">5%</div>
-                </div>
-                <div class="progress-bar">
-                  <div class="progress-fill low" style="width: 5%"></div>
-                </div>
-              </div>
-              <!-- settimo elemento -->
-              <div class="supply-item">
-                <div class="supply-header">
-                  <div class="supply-name">
-                    <span>🥤</span>
-                    <span>Bicchieri</span>
-                  </div>
-                  <div class="supply-percentage high">100%</div>
-                </div>
-                <div class="progress-bar">
-                  <div class="progress-fill high" style="width: 100%"></div>
-                </div>
-              </div>
+              <!-- Dinamicamente popolato via JS -->
             </div>
           </div>
 
@@ -226,40 +131,7 @@
               <span>⚠️ Stato Guasti</span>
             </h3>
             <div id="faultsContainer">
-              <!-- ! Dinamicamente popolato via JS -->
-               <!-- Primo elemento -->
-              <div class="fault-item">
-                <div class="fault-icon">⚠️</div>
-                <div class="fault-content">
-                  <div class="fault-type">Livello Critico</div>
-                  <div class="fault-description">Livello caffè sotto la soglia minima (15%)</div>
-                  <div class="fault-timestamp">
-                    Rilevato: 28/10/2025 13:20
-                  </div>
-                </div>
-              </div>
-              <!-- Secondo elemento -->
-              <div class="fault-item">
-                <div class="fault-icon">⚠️</div>
-                <div class="fault-content">
-                  <div class="fault-type">Livello Critico</div>
-                  <div class="fault-description">Livello orzo sotto la soglia minima (15%)</div>
-                  <div class="fault-timestamp">
-                    Rilevato: 28/10/2025 15:20
-                  </div>
-                </div>
-              </div>
-              <!-- Terzo elemento -->
-               <div class="fault-item">
-                <div class="fault-icon">⚠️</div>
-                <div class="fault-content">
-                  <div class="fault-type">Errore Sistema</div>
-                  <div class="fault-description">Errore nella pompa dell'acqua - Richiesta sostituzione</div>
-                  <div class="fault-timestamp">
-                    Rilevato: 28/10/2025 18:45
-                  </div>
-                </div>
-              </div>
+              <!-- Dinamicamente popolato via JS -->
             </div>
           </div>
 

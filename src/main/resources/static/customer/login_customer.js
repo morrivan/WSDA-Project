@@ -4,6 +4,6 @@ $(function() {
         e.preventDefault(); // Previene il submit standard del form
         
         window.location.href = '/customer/dashboard.html';
-        console.log($('input#email').val())
+        // console.log($('input#email').val())
     });
 });

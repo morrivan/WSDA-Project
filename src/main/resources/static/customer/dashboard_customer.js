@@ -10,7 +10,6 @@ $(function () {
     dataType: "xml",
     success: function (xml) {
       // Gestione namespace per userResponse
-      console.log("pino")
       const $response = $(xml).find("userResponse");
       console.log($response.attr("success"))
       const success = $response.attr("success") === "true";
