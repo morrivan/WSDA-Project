@@ -6,6 +6,8 @@
     <title>Gestione Distributori - Coffee System</title>
     <link rel="icon" type="image/x-icon" href="/assets/icons/favicon.png"/>
     <link rel="stylesheet" href="/assets/css/manager.css" />
+    <script src="/assets/js/jquery-3.7.1.min.js"></script>
+    <script src="/manager/machines.js"></script>
   </head>
   <body>
     <div class="manager-container">
@@ -112,151 +114,7 @@
                 </tr>
               </thead>
               <tbody id="machinesTableBody">
-                <!-- Row 1 -->
-                <tr>
-                  <td><strong>D001</strong></td>
-                  <td>Edificio 19 - Piano Terra</td>
-                  <td>03/11/2025 09:15</td>
-                  <td>23</td>
-                  <td>
-                    <span class="status-badge active">Attivo</span>
-                  </td>
-                  <td>
-                    <label class="switch">
-                      <input type="checkbox" checked />
-                      <span class="slider"></span>
-                    </label>
-                  </td>
-                  <td>
-                    <div class="table-actions">
-                      <button class="btn-icon" title="Visualizza Stato">
-                        <img src="../assets/icons/view.svg" alt="View" />
-                      </button>
-                      <button class="btn-icon" title="Modifica">
-                        <img src="../assets/icons/edit.svg" alt="Edit" />
-                      </button>
-                      <button class="btn-danger btn-icon" title="Elimina">
-                        <img src="../assets/icons/delete.svg" alt="Delete" />
-                      </button>
-                    </div>
-                  </td>
-                </tr>
-                <!-- Row 2 -->
-                <tr>
-                  <td><strong>D002</strong></td>
-                  <td>Edificio 19 - Primo Piano</td>
-                  <td>03/11/2025 08:42</td>
-                  <td>18</td>
-                  <td>
-                    <span class="status-badge active">Attivo</span>
-                  </td>
-                  <td>
-                    <label class="switch">
-                      <input type="checkbox" checked />
-                      <span class="slider"></span>
-                    </label>
-                  </td>
-                  <td>
-                    <div class="table-actions">
-                      <button class="btn-icon" title="Visualizza Stato">
-                        <img src="../assets/icons/view.svg" alt="View" />
-                      </button>
-                      <button class="btn-icon" title="Modifica">
-                        <img src="../assets/icons/edit.svg" alt="Edit" />
-                      </button>
-                      <button class="btn-danger btn-icon" title="Elimina">
-                        <img src="../assets/icons/delete.svg" alt="Delete" />
-                      </button>
-                    </div>
-                  </td>
-                </tr>
-                <!-- Row 3 -->
-                <tr>
-                  <td><strong>D003</strong></td>
-                  <td>Edificio 8 - Piano Terra</td>
-                  <td>02/11/2025 16:30</td>
-                  <td>0</td>
-                  <td>
-                    <span class="status-badge inactive">Disattivato</span>
-                  </td>
-                  <td>
-                    <label class="switch">
-                      <input type="checkbox" />
-                      <span class="slider"></span>
-                    </label>
-                  </td>
-                  <td>
-                    <div class="table-actions">
-                      <button class="btn-icon" title="Visualizza Stato">
-                        <img src="../assets/icons/view.svg" alt="View" />
-                      </button>
-                      <button class="btn-icon" title="Modifica">
-                        <img src="../assets/icons/edit.svg" alt="Edit" />
-                      </button>
-                      <button class="btn-danger btn-icon" title="Elimina">
-                        <img src="../assets/icons/delete.svg" alt="Delete" />
-                      </button>
-                    </div>
-                  </td>
-                </tr>
-                <!-- Row 4 -->
-                <tr>
-                  <td><strong>D004</strong></td>
-                  <td>Edificio 7 - Primo Piano</td>
-                  <td>03/11/2025 09:05</td>
-                  <td>31</td>
-                  <td>
-                    <span class="status-badge active">Attivo</span>
-                  </td>
-                  <td>
-                    <label class="switch">
-                      <input type="checkbox" checked />
-                      <span class="slider"></span>
-                    </label>
-                  </td>
-                  <td>
-                    <div class="table-actions">
-                      <button class="btn-icon" title="Visualizza Stato">
-                        <img src="../assets/icons/view.svg" alt="View" />
-                      </button>
-                      <button class="btn-icon" title="Modifica">
-                        <img src="../assets/icons/edit.svg" alt="Edit" />
-                      </button>
-                      <button class="btn-danger btn-icon" title="Elimina">
-                        <img src="../assets/icons/delete.svg" alt="Delete" />
-                      </button>
-                    </div>
-                  </td>
-                </tr>
-                <!-- Row 5 -->
-                <tr>
-                  <td><strong>D005</strong></td>
-                  <td>Edificio 12 - Piano Terra</td>
-                  <td>03/11/2025 09:20</td>
-                  <td>27</td>
-                  <td>
-                    <span class="status-badge active">Attivo</span>
-                  </td>
-                  <td>
-                    <label class="switch">
-                      <input type="checkbox" checked />
-                      <span class="slider"></span>
-                    </label>
-                  </td>
-                  <td>
-                    <div class="table-actions">
-                      <button class="btn-icon" title="Visualizza Stato">
-                        <img src="../assets/icons/view.svg" alt="View" />
-                      </button>
-                      <button class="btn-icon" title="Modifica">
-                        <img src="../assets/icons/edit.svg" alt="Edit" />
-                      </button>
-                      <button class="btn-danger btn-icon" title="Elimina">
-                        <img src="../assets/icons/delete.svg" alt="Delete" />
-                      </button>
-                    </div>
-                  </td>
-                </tr>
+                <!-- I dati verranno caricati dinamicamente tramite AJAX -->
               </tbody>
             </table>
           </div>

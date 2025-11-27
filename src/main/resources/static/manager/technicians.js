@@ -53,7 +53,7 @@ $(function () {
                     const nome = $(this).find("nome").text();
                     const cognome = $(this).find("cognome").text();
                     const email = $(this).find("email").first().text(); // Prende il primo elemento email
-                    const telefono = $(this).find("n_telefono").text() || $(this).find("email").last().text(); // Fallback per errori nel XML
+                    const telefono = $(this).find("n_telefono").text();
                     const dataRegistrazione = $(this).find("data_registrazione").text();
                     
                     // Formatta la data
@@ -118,19 +118,16 @@ $(function () {
     
     // Funzione per aggiungere event handlers ai pulsanti
     function attachButtonHandlers() {
-        // Visualizza stato
         $(".btn-view").off("click").on("click", function() {
             const techId = $(this).data("tech-id");
             viewTechnician(techId);
         });
         
-        // Modifica
         $(".btn-edit").off("click").on("click", function() {
             const techId = $(this).data("tech-id");
             editTechnician(techId);
         });
         
-        // Elimina
         $(".btn-delete").off("click").on("click", function() {
             const techId = $(this).data("tech-id");
             deleteTechnician(techId);
