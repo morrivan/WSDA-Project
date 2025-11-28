@@ -9,9 +9,68 @@ $(function () {
   // Intervallo di polling per verificare l'utente connesso (ogni 5 secondi)
   const POLLING_INTERVAL = 5000;
 
+  // Carica le bevande all'avvio
+  loadBeverages();
+
   // Inizializza il polling
   setTimeout(checkConnectedUser,2000)
   setInterval(checkConnectedUser, POLLING_INTERVAL);
+
+  // Funzione per caricare le bevande dal file XML
+  function loadBeverages() {
+    $.ajax({
+      url: "/xml/beverages.xml",
+      type: "GET",
+      dataType: "xml",
+      success: function (xml) {
+        parseBeveragesData(xml);
+      },
+      error: function (xhr, status, error) {
+        console.error("Errore nel caricamento delle bevande:", error);
+        $("#beveragesGrid").html(
+          '<div class="loading-beverages error">Errore nel caricamento delle bevande</div>'
+        );
+      },
+    });
+  }
+
+  // Funzione per parsare i dati XML delle bevande
+  function parseBeveragesData(xml) {
+    const $xml = $(xml);
+    const success = $xml.find("beveragesResponse").attr("success");
+
+    if (success === "true") {
+      const $beverages = $xml.find("beverage");
+      const $grid = $("#beveragesGrid");
+
+      // Svuota il container
+      $grid.empty();
+
+      // Crea una card per ogni bevanda
+      $beverages.each(function () {
+        const id = $(this).attr("id");
+        const name = $(this).find("name").text();
+        const icon = $(this).find("icon").text();
+        const price = parseFloat($(this).find("price").text());
+
+        const beverageCard = `
+          <div class="beverage-card" data-beverage="${id}" data-price="${price.toFixed(2)}">
+            <div class="beverage-icon">${icon}</div>
+            <div class="beverage-name">${name}</div>
+            <div class="beverage-price">€ ${price.toFixed(2)}</div>
+          </div>
+        `;
+
+        $grid.append(beverageCard);
+      });
+
+      console.log(`Caricate ${$beverages.length} bevande`);
+    } else {
+      $("#beveragesGrid").html(
+        '<div class="loading-beverages error">Nessuna bevanda disponibile</div>'
+      );
+    }
+  }
 
   // Funzione per interrogare l'XML dell'utente connesso
   function checkConnectedUser() {
@@ -141,8 +200,8 @@ $(function () {
     resetSelection();
   }
 
-  // Gestione selezione bevanda
-  $(".beverage-card").on("click", function () {
+  // Gestione selezione bevanda (event delegation per elementi caricati dinamicamente)
+  $("#beveragesGrid").on("click", ".beverage-card", function () {
     if (!currentUser) {
       showMessage("⚠️ Nessun utente connesso. Avvicina la tessera al lettore.", "error", 3000);
       return;

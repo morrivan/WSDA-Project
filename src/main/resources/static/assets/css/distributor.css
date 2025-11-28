@@ -138,6 +138,19 @@ body {
   margin-bottom: 25px;
 }
 
+/* Messaggio di caricamento bevande */
+.loading-beverages {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--text-light);
+  font-size: 16px;
+}
+
+.loading-beverages.error {
+  color: var(--error);
+}
+
 .beverage-card {
   background: var(--white);
   border: 2px solid var(--border);

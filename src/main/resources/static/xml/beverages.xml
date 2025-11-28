@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beveragesResponse success="true">
+  <beverages>
+    <beverage id="espresso">
+      <name>Espresso</name>
+      <icon>☕</icon>
+      <price>0.60</price>
+    </beverage>
+    <beverage id="cappuccino">
+      <name>Cappuccino</name>
+      <icon>☕</icon>
+      <price>0.80</price>
+    </beverage>
+    <beverage id="caffe-latte">
+      <name>Caffè Latte</name>
+      <icon>🥛</icon>
+      <price>0.80</price>
+    </beverage>
+    <beverage id="te">
+      <name>Tè</name>
+      <icon>🍵</icon>
+      <price>0.60</price>
+    </beverage>
+    <beverage id="cioccolata">
+      <name>Cioccolata</name>
+      <icon>🍫</icon>
+      <price>0.80</price>
+    </beverage>
+    <beverage id="orzo">
+      <name>Orzo</name>
+      <icon>🌾</icon>
+      <price>0.70</price>
+    </beverage>
+  </beverages>
+</beveragesResponse>

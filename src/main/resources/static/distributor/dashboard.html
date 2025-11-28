@@ -65,55 +65,10 @@
 
         <div class="beverages-section">
           <h2>Seleziona la tua bevanda</h2>
-          <!-- !: BEVANDE FITTIZIE. Saranno successivamente fetchate da un database -->
-          <div class="beverages-grid">
-            <!-- ? Capire a che servono data-beverage e data-price -->
-            <div
-              class="beverage-card"
-              data-beverage="espresso"
-              data-price="0.60"
-            >
-              <div class="beverage-icon">☕</div>
-              <div class="beverage-name">Espresso</div>
-              <div class="beverage-price">€ 0.60</div>
-            </div>
-            <div
-              class="beverage-card"
-              data-beverage="cappuccino"
-              data-price="0.8"
-            >
-              <div class="beverage-icon">☕</div>
-              <div class="beverage-name">Cappuccino</div>
-              <div class="beverage-price">€ 0.80</div>
-            </div>
-            <div
-              class="beverage-card"
-              data-beverage="caffe-latte"
-              data-price="0.8"
-            >
-              <div class="beverage-icon">🥛</div>
-              <div class="beverage-name">Caffè Latte</div>
-              <div class="beverage-price">€ 0.80</div>
-            </div>
-            <div class="beverage-card" data-beverage="te" data-price="0.6">
-              <div class="beverage-icon">🍵</div>
-              <div class="beverage-name">Tè</div>
-              <div class="beverage-price">€ 0.60</div>
-            </div>
-            <div
-              class="beverage-card"
-              data-beverage="cioccolata"
-              data-price="0.8"
-            >
-              <div class="beverage-icon">🍫</div>
-              <div class="beverage-name">Cioccolata</div>
-              <div class="beverage-price">€ 0.80</div>
-            </div>
-            <div class="beverage-card" data-beverage="orzo" data-price="0.70">
-              <div class="beverage-icon">🌾</div>
-              <div class="beverage-name">Orzo</div>
-              <div class="beverage-price">€ 0.70</div>
-            </div>
+          <!-- Bevande caricate dinamicamente da XML -->
+          <div class="beverages-grid" id="beveragesGrid">
+            <!-- Le bevande verranno caricate tramite AJAX -->
+            <div class="loading-beverages">Caricamento bevande...</div>
           </div>
         </div>
 
