@@ -5,3 +5,4 @@ Project for the subject of "Web System Design and Architecture 2025/26", Univers
 ## TODOS:
 - fare in modo che lo stato delle macchinette, nella sezione dei guasti/errore, ogni errore abbia il proprio id.
 - aggiungere footer con nome, cognome, email, unipa ecc..
+- aggiungere il tempo di erogazione per ogni prodotto. Servirà per la barra di carimento dell'erogazione del prodotto

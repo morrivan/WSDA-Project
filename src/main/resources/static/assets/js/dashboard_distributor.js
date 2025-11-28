@@ -5,6 +5,7 @@ $(function () {
   let selectedBeverage = null;
   let selectedPrice = 0;
   let sugarAmount = 0;
+  let isDispensing = false; // Flag per indicare se l'erogazione è in corso
 
   // Intervallo di polling per verificare l'utente connesso (ogni 5 secondi)
   const POLLING_INTERVAL = 5000;
@@ -149,13 +150,64 @@ $(function () {
     }
   }
 
+  // Funzione per mostrare la barra di caricamento dell'erogazione
+  function showDispensingProgress(durationMs, onComplete) {
+    const $progress = $("#dispensing-progress");
+    const $fill = $("#progressBarFill");
+    const $time = $("#progressTime");
+    
+    // Mostra la barra
+    $progress.removeClass("hidden");
+    $fill.css("width", "0%");
+    
+    // Scroll verso la barra
+    $("html, body").animate(
+      {
+        scrollTop: $progress.offset().top - 20,
+      },
+      300
+    );
+    
+    const startTime = Date.now();
+    const totalSeconds = Math.ceil(durationMs / 1000);
+    
+    // Aggiorna la barra ogni 100ms
+    const intervalId = setInterval(function() {
+      const elapsed = Date.now() - startTime;
+      const progress = Math.min((elapsed / durationMs) * 100, 100);
+      const remainingSeconds = Math.max(0, Math.ceil((durationMs - elapsed) / 1000));
+      
+      $fill.css("width", progress + "%");
+      $time.text(remainingSeconds + "s rimanenti");
+      
+      if (elapsed >= durationMs) {
+        clearInterval(intervalId);
+        $time.text("Completato!");
+        
+        // Nascondi la barra dopo un breve ritardo
+        setTimeout(function() {
+          $progress.addClass("hidden");
+          $fill.css("width", "0%");
+          
+          // Esegui il callback se fornito
+          if (typeof onComplete === "function") {
+            onComplete();
+          }
+        }, 500);
+      }
+    }, 100);
+  }
+
   function showUserConnected(user, credit) {
     $("#username").text(user.name + " " + user.surname);
     $("#credit").text("€ " + credit.toFixed(2));
 
-    $(".beverages-section").removeClass("disabled");
-    $(".sugar-section").removeClass("disabled");
-    $(".purchase-section").removeClass("disabled");
+    // Non riabilitare le sezioni se l'erogazione è in corso
+    if (!isDispensing) {
+      $(".beverages-section").removeClass("disabled");
+      $(".sugar-section").removeClass("disabled");
+      $(".purchase-section").removeClass("disabled");
+    }
 
     $("#message").removeClass("show error").addClass("hidden");
     console.log(`Utente connesso: ${user.name} ${user.surname}. Credito disponibile: ${credit}`)
@@ -247,21 +299,42 @@ $(function () {
     currentCredit = currentCredit - selectedPrice;
 
     const beverageName = $(".beverage-card.selected .beverage-name").text();
+    // TODO: prendere questo dato dal file xml dei prodotti
+    const dispensingTime = 8000; // Tempo di erogazione in millisecondi (3 secondi)
 
-    showDispensingMessage(
-      "<strong>" + beverageName + "</strong> in erogazione con " + sugarAmount + " cucchiaini di zucchero. " +
-        "Credito diminuito di <strong>€ " + selectedPrice.toFixed(2) + "</strong>.",
-      4000
-    );
+    // Disabilita il pulsante durante l'erogazione
+    $("#purchaseBtn").prop("disabled", true).text("Erogazione in corso...");
 
-    $("#credit").text("€ " + currentCredit.toFixed(2));
+    // Imposta il flag di erogazione in corso
+    isDispensing = true;
 
-    $("#credit").addClass("credit-updated");
-    setTimeout(function () {
-      $("#credit").removeClass("credit-updated");
-    }, 1000);
+    // Disabilita la selezione dei prodotti e dello zucchero durante l'erogazione
+    $(".beverages-section").addClass("disabled");
+    $(".sugar-section").addClass("disabled");
 
-    resetSelection();
+    // Mostra la barra di caricamento
+    showDispensingProgress(dispensingTime, function() {
+      // Callback eseguito al completamento dell'erogazione
+      showDispensingMessage(
+        "<strong>" + beverageName + "</strong> erogato con " + sugarAmount + " cucchiaini di zucchero. " +
+          "Credito diminuito di <strong>€ " + selectedPrice.toFixed(2) + "</strong>.",
+        4000
+      );
+
+      $("#credit").text("€ " + currentCredit.toFixed(2));
+
+      $("#credit").addClass("credit-updated");
+      setTimeout(function () {
+        $("#credit").removeClass("credit-updated");
+      }, 1000);
+
+      // Riabilita la selezione dei prodotti e dello zucchero
+      isDispensing = false;
+      $(".beverages-section").removeClass("disabled");
+      $(".sugar-section").removeClass("disabled");
+
+      resetSelection();
+    });
   });
 
   function resetSelection() {
