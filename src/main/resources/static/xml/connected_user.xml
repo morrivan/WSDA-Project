@@ -5,7 +5,7 @@
               xsi:schemaLocation="http://www.coffeesystem.unipa.it/users user_schema.xsd">
   <user id="CA8127">
     <name>Enrico</name>
-    <surname>Lagranti</surname>
+    <surname>Trapani</surname>
     <credito>15.50</credito>
   </user>
 </userResponse>

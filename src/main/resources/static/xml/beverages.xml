@@ -1,35 +1,48 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<beveragesResponse success="true">
-  <beverages>
-    <beverage id="espresso">
-      <name>Espresso</name>
-      <icon>☕</icon>
-      <price>0.60</price>
-    </beverage>
-    <beverage id="cappuccino">
-      <name>Cappuccino</name>
-      <icon>☕</icon>
-      <price>0.80</price>
-    </beverage>
-    <beverage id="caffe-latte">
-      <name>Caffè Latte</name>
-      <icon>🥛</icon>
-      <price>0.80</price>
-    </beverage>
-    <beverage id="te">
-      <name>Tè</name>
-      <icon>🍵</icon>
-      <price>0.60</price>
-    </beverage>
-    <beverage id="cioccolata">
-      <name>Cioccolata</name>
-      <icon>🍫</icon>
-      <price>0.80</price>
-    </beverage>
-    <beverage id="orzo">
-      <name>Orzo</name>
-      <icon>🌾</icon>
-      <price>0.70</price>
-    </beverage>
-  </beverages>
+<beveragesResponse success="true"
+                   xmlns="http://www.coffeesystem.unipa.it/beverages"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.coffeesystem.unipa.it/beverages beverages_schema.xsd">
+    <beverages>
+        <beverage id="caffe-espresso">
+            <name>Caffè Espresso</name>
+            <icon>☕</icon>
+            <price>0.40</price>
+        </beverage>
+        <beverage id="caffe-lungo">
+            <name>Caffè Lungo</name>
+            <icon>☕</icon>
+            <price>0.40</price>
+        </beverage>
+        <beverage id="cappuccino">
+            <name>Cappuccino</name>
+            <icon>☕</icon>
+            <price>0.60</price>
+        </beverage>
+        <beverage id="latte">
+            <name>Latte</name>
+            <icon>🥛</icon>
+            <price>0.40</price>
+        </beverage>
+        <beverage id="caffe-latte">
+            <name>Caffè Latte</name>
+            <icon>🥛</icon>
+            <price>0.60</price>
+        </beverage>
+        <beverage id="caffe-macchiato">
+            <name>Caffè Macchiato</name>
+            <icon>☕</icon>
+            <price>0.60</price>
+        </beverage>
+        <beverage id="cioccolata">
+            <name>Cioccolata</name>
+            <icon>🍫</icon>
+            <price>0.50</price>
+        </beverage>
+        <beverage id="caffe-cioccolato">
+            <name>Caffè con Cioccolato</name>
+            <icon>🍫</icon>
+            <price>0.60</price>
+        </beverage>
+    </beverages>
 </beveragesResponse>
