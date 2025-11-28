@@ -11,7 +11,6 @@
   </head>
   <body>
     <div class="maintenance-container">
-      <!-- Header -->
       <div class="maintenance-header">
         <div class="header-left">
           <div class="coffee-icon">
@@ -43,12 +42,9 @@
         <button class="btn-logout" id="logoutBtn">Esci</button>
       </div>
 
-      <!-- Contenuto principale -->
       <div class="maintenance-content">
-        <!-- Messaggio -->
         <div id="message" class="message"></div>
 
-        <!-- Info tecnico -->
         <div class="tech-info">
           <div class="info-item">
             <label>ID Tecnico</label>
@@ -66,10 +62,8 @@
           </div>
         </div>
 
-        <!-- Sezione ricerca distributore -->
         <div class="search-section">
           <h2>
-            <!-- <span class="section-icon">🔍</span> -->
             Cerca Distributore
           </h2>
           <form class="search-form" id="searchForm">
@@ -83,7 +77,6 @@
           </form>
         </div>
 
-        <!-- Sezione stato distributore (nascosta inizialmente) -->
         <div class="status-section" id="statusSection">
           <h2>
             <span>
@@ -93,7 +86,6 @@
             <span class="distributor-id-badge" id="currentDistributorId">-</span>
           </h2>
 
-          <!-- Info generali -->
           <div class="general-info">
             <div class="info-card">
               <div class="info-card-icon">📍</div>
@@ -117,25 +109,22 @@
             </div>
           </div>
 
-          <!-- Livelli forniture -->
           <div class="supplies-section">
             <h3>📦 Livelli Forniture</h3>
             <div id="suppliesContainer">
-              <!-- Dinamicamente popolato via JS -->
+              <!-- dinamicamente popolato via JS -->
             </div>
           </div>
 
-          <!-- Guasti -->
           <div class="faults-section">
             <h3>
               <span>⚠️ Stato Guasti</span>
             </h3>
             <div id="faultsContainer">
-              <!-- Dinamicamente popolato via JS -->
+              <!-- dinamicamente popolato via JS -->
             </div>
           </div>
 
-          <!-- Pulsanti azione -->
           <div class="action-buttons">
             <button class="btn-action" id="exportBtn">📄 Esporta Report</button>
             <button class="btn-action" id="maintenanceBtn">

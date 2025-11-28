@@ -25,7 +25,7 @@ $(function () {
     // Funzione per caricare tutte le macchine dal file XML
     function loadAllMachines() {
         $.ajax({
-            url: "/xml/machinesStatus.xml",
+            url: "/xml/machines_status.xml",
             type: "GET",
             dataType: "xml",
             success: function(xml) {
@@ -99,7 +99,7 @@ $(function () {
                 showMessage("Errore nel caricamento del file XML: " + error, "error");
                 $("#machinesList").html(`
                     <div style="text-align: center; padding: 3rem; color: #d32f2f;">
-                        <p style="font-size: 1.2rem;">⚠️ Errore nel caricamento dei dati</p>
+                        <p style="font-size: 1.2rem;">Errore nel caricamento dei dati</p>
                     </div>
                 `);
             }

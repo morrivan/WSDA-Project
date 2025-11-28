@@ -6,6 +6,7 @@
   <user id="CA8127">
     <name>Enrico</name>
     <surname>Trapani</surname>
+    <email>enrico.trapani@example.com</email>
     <credito>15.50</credito>
   </user>
 </userResponse>

@@ -11,7 +11,6 @@
   </head>
   <body>
     <div class="manager-container">
-      <!-- Header -->
       <div class="manager-header border-top">
         <div class="header-left">
           <div class="coffee-icon">
@@ -43,31 +42,25 @@
         <button class="btn-logout" id="logoutBtn">Esci</button>
       </div>
 
-      <!-- Navigazione -->
       <nav class="manager-nav">
         <a href="dashboard.html" class="nav-item">
-          <span class="nav-icon">📊</span>
           Dashboard
         </a>
         <a href="machines.html" class="nav-item active">
-          <span class="nav-icon">☕</span>
           Distributori
         </a>
         <a href="technicians.html" class="nav-item">
-          <span class="nav-icon">🔧</span>
           Addetti Manutenzione
         </a>
       </nav>
 
-      <!-- Contenuto principale -->
       <div class="manager-content">
         <div id="message" class="message"></div>
 
-        <!-- Sezione aggiunta distributore -->
         <div class="section">
           <h2>Aggiungi Nuovo Distributore</h2>
           <div class="form-section">
-            <form id="addMachineForm" onsubmit="return false">
+            <form id="addMachineForm">
               <div class="form-group">
                 <label for="machineId">ID Distributore *</label>
                 <input
@@ -97,7 +90,6 @@
           </div>
         </div>
 
-        <!-- Lista distributori -->
         <div class="section">
           <h2>Distributori Esistenti</h2>
           <div class="table-responsive">
@@ -114,7 +106,7 @@
                 </tr>
               </thead>
               <tbody id="machinesTableBody">
-                <!-- I dati verranno caricati dinamicamente tramite AJAX -->
+                <!-- caricati dinamicamente tramite ajax -->
               </tbody>
             </table>
           </div>

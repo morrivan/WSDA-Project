@@ -16,7 +16,7 @@ $(function () {
     // Funzione per caricare le macchine dal file XML
     function loadMachines() {
         $.ajax({
-            url: "/xml/machinesStatus.xml",
+            url: "/xml/machines_status.xml",
             type: "GET",
             dataType: "xml",
             success: function(xml) {

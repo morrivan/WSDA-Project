@@ -20,6 +20,7 @@
         <xs:sequence>
             <xs:element name="name" type="xs:string"/>
             <xs:element name="surname" type="xs:string"/>
+            <xs:element name="email" type="xs:string"/>
             <xs:element name="credito" type="xs:decimal"/>
         </xs:sequence>
         <xs:attribute name="id" type="xs:string" use="required"/>
