@@ -7,11 +7,12 @@ $(function () {
   let sugarAmount = 0;
   let isDispensing = false; // Flag per indicare se l'erogazione è in corso
 
-  // Intervallo di polling per verificare l'utente connesso (ogni 5 secondi)
+  // Intervallo di polling per verificare l'utente connesso (ogni 15 secondi)
   const POLLING_INTERVAL = 15000;
 
   loadBeverages();
 
+  // simula un tempo di attesa prima che si collega un utente
   setTimeout(checkConnectedUser,2000)
   setInterval(checkConnectedUser, POLLING_INTERVAL);
 
