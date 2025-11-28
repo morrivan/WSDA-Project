@@ -3,7 +3,6 @@ $(function () {
   let connectedDistributor = null;
   let selectedAmount = null;
 
-  // Funzione helper per mostrare messaggi nel div #message
   function showMessage(text, type = "info", duration = 0) {
     $("#message")
       .removeClass("show success error info")
@@ -32,7 +31,6 @@ $(function () {
     type: "GET",
     dataType: "xml",
     success: function (xml) {
-      // Gestione namespace per userResponse
       const $response = $(xml).find("userResponse");
       console.log($response.attr("success"))
       const success = $response.attr("success") === "true";
@@ -79,7 +77,7 @@ $(function () {
 
       connectedDistributor = distributorId;
       
-      showMessage(`✅ Connesso al distributore <strong>${distributorId}</strong>`, "success", 4000);
+      showMessage(`Connesso al distributore <strong>${distributorId}</strong>`, "success", 4000);
       
       updateConnectionStatus(true, distributorId);
       
@@ -104,7 +102,6 @@ $(function () {
     }
   });
 
-  // Funzione per aggiornare lo stato della connessione nell'UI
   function updateConnectionStatus(isConnected, distributorId = null) {
     if (isConnected) {
       $("#statusIndicator").addClass("connected");
@@ -122,7 +119,6 @@ $(function () {
     }
   }
 
-  // Gestione selezione opzioni di ricarica
   $(".recharge-option").on("click", function() {
     $(".recharge-option").removeClass("selected");
     
@@ -135,7 +131,6 @@ $(function () {
     updateRechargeButton(selectedAmount);
   });
 
-  // Gestione input importo personalizzato
   $("#customAmount").on("input", function() {
     const customValue = parseFloat($(this).val());
     
@@ -151,7 +146,6 @@ $(function () {
     }
   });
 
-  // Funzione per aggiornare il pulsante di ricarica
   function updateRechargeButton(amount) {
     if (amount && amount > 0) {
       $("#rechargeBtn").prop("disabled", false);
@@ -162,23 +156,18 @@ $(function () {
     }
   }
 
-  // Gestione ricarica credito
   $("#rechargeBtn").on("click", function() {
     if (selectedAmount && selectedAmount > 0 && userData) {
-      // Aggiorna il credito dell'utente
       userData.credito += selectedAmount;
       
-      // Mostra messaggio di conferma ricarica
       showMessage(
         `Ricarica di <strong>€${selectedAmount.toFixed(2)}</strong> eseguita correttamente!`,
         "success",
         4000
       );
       
-      // Aggiorna la visualizzazione del credito
       $("#credit").text(`€${userData.credito.toFixed(2)}`);
       
-      // Resetta la selezione
       $(".recharge-option").removeClass("selected");
       $("#customAmount").val("");
       selectedAmount = null;
@@ -189,9 +178,7 @@ $(function () {
     }
   });
 
-  // Gestione logout
   $("#logoutBtn").on("click", function() {
-    // Reindirizza alla pagina di login
     window.location.href = "/customer/login.html";
   });
 

@@ -2,27 +2,21 @@ $(function () {
     // Variabile globale per memorizzare tutte le macchine
     let allMachines = [];
     
-    // Carica tutte le macchine al caricamento della pagina
     loadAllMachines();
     
-    // Event handler per il pulsante di logout
     $("#logoutBtn").on("click", function() {
-        window.location.href = "../../manager/login.html";
+        window.location.href = "/manager/login.html";
     });
     
-    // Event handler per il form di ricerca
     $("#searchForm").on("submit", function(e) {
         e.preventDefault();
-        console.log("bumma")
         performSearch();
     });
     
-    // Event handler per il pulsante reset
     $("#resetBtn").on("click", function() {
         resetSearch();
     });
     
-    // Funzione per caricare tutte le macchine dal file XML
     function loadAllMachines() {
         $.ajax({
             url: "/xml/machines_status.xml",
@@ -38,10 +32,8 @@ $(function () {
                     return;
                 }
                 
-                // Svuota l'array
                 allMachines = [];
                 
-                // Conta le macchine
                 const $machines = $response.find("machine");
                 
                 if ($machines.length === 0) {
@@ -54,7 +46,6 @@ $(function () {
                     return;
                 }
                 
-                // Estrai i dati delle macchine
                 $machines.each(function() {
                     const machine = {
                         id: $(this).attr("id"),
@@ -66,7 +57,6 @@ $(function () {
                         faults: []
                     };
                     
-                    // Estrai le forniture
                     $(this).find("supply").each(function() {
                         machine.supplies.push({
                             name: $(this).find("name").text(),
@@ -75,7 +65,6 @@ $(function () {
                         });
                     });
                     
-                    // Estrai i guasti
                     $(this).find("fault").each(function() {
                         machine.faults.push({
                             type: $(this).find("type").text(),
@@ -87,10 +76,8 @@ $(function () {
                     allMachines.push(machine);
                 });
                 
-                // Aggiorna le statistiche
                 updateStatistics();
                 
-                // Visualizza tutte le macchine
                 displayMachines(allMachines);
                 
                 showMessage(`${allMachines.length} macchine caricate con successo`, "success");
@@ -106,7 +93,6 @@ $(function () {
         });
     }
     
-    // Funzione per aggiornare le statistiche
     function updateStatistics() {
         const totalMachines = allMachines.length;
         const activeMachines = allMachines.filter(m => m.status === "Attivo").length;
@@ -117,7 +103,6 @@ $(function () {
         $("#inactiveMachines").text(inactiveMachines);
     }
     
-    // Funzione per eseguire la ricerca
     function performSearch() {
         const searchId = $("#searchId").val().trim().toUpperCase();
         const searchLocation = $("#searchLocation").val().trim().toLowerCase();
@@ -130,7 +115,7 @@ $(function () {
                 return false;
             }
             
-            // Filtro per ubicazione (ricerca parziale, case-insensitive)
+            // Filtro per locazione
             if (searchLocation && !machine.location.toLowerCase().includes(searchLocation)) {
                 return false;
             }
@@ -143,10 +128,8 @@ $(function () {
             return true;
         });
         
-        // Visualizza i risultati
         displayMachines(filteredMachines);
         
-        // Mostra messaggio con i risultati
         const resultsText = `Trovati ${filteredMachines.length} distributori su ${allMachines.length}`;
         $("#searchResults").text(resultsText);
         
@@ -157,19 +140,15 @@ $(function () {
         }
     }
     
-    // Funzione per resettare la ricerca
     function resetSearch() {
-        // Resetta il form
         $("#searchForm")[0].reset();
         $("#searchResults").text("");
         
-        // Visualizza tutte le macchine
         displayMachines(allMachines);
         
         showMessage("Visualizzazione di tutti i distributori", "info");
     }
     
-    // Funzione per visualizzare le macchine
     function displayMachines(machines) {
         const $machinesList = $("#machinesList");
         $machinesList.empty();
@@ -183,16 +162,13 @@ $(function () {
             return;
         }
         
-        // Crea una card per ogni macchina
         machines.forEach(function(machine) {
             const machineCard = createMachineCard(machine);
             $machinesList.append(machineCard);
         });
     }
     
-    // Funzione per creare la card di una macchina
     function createMachineCard(machine) {
-        // Determina la classe dello stato
         let statusClass = "active";
         if (machine.status === "Inattivo") {
             statusClass = "inactive";
@@ -200,11 +176,10 @@ $(function () {
         // else if (machine.status === "Errore" || machine.status === "Guasto") {
         //     statusClass = "error";
         // }
-        
-        // Crea le barre delle forniture
+
+        // barre delle forniture
         let suppliesHtml = "";
         machine.supplies.forEach(function(supply) {
-            // Determina la classe in base al livello
             let levelClass = "";
             let percentageClass = "";
             if (supply.level < 15) {
@@ -228,12 +203,11 @@ $(function () {
             `;
         });
         
-        // Crea i messaggi di stato/guasto
         let statusHtml = "";
         if (machine.faults.length === 0) {
             statusHtml = `
                 <div class="machine-status-info">
-                    <span class="status-text">✓ Nessun guasto rilevato</span>
+                    <span class="status-text">Nessun guasto rilevato</span>
                 </div>
             `;
         } else {
@@ -257,7 +231,6 @@ $(function () {
             });
         }
         
-        // Crea la card completa
         const cardHtml = `
             <div class="machine-card" data-machine-id="${machine.id}">
                 <div class="machine-header">
@@ -284,7 +257,6 @@ $(function () {
         return cardHtml;
     }
     
-    // Funzione per mostrare messaggi
     function showMessage(text, type) {
         const $message = $("#message");
         $message.removeClass("success error info");
