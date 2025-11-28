@@ -252,6 +252,13 @@ $(function () {
         $message.addClass(type);
         $message.text(text);
         $message.fadeIn();
+
+        // Solo per i messaggi di errore, esegui l'animazione di scroll
+        if (type === "error") {
+            $("html, body").animate({
+                scrollTop: $message.offset().top - 20,
+            }, 300);
+        }
         
         setTimeout(function() {
             $message.fadeOut();
