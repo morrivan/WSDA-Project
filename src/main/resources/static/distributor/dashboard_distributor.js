@@ -65,6 +65,36 @@ $(function () {
     }
   }
 
+  // Funzione helper per mostrare messaggi nel div #message
+  function showMessage(text, type = "info", duration = 0) {
+    $("#message")
+      .removeClass("hidden show success error info")
+      .addClass("show " + type)
+      .html(text);
+
+    // Se duration > 0, nascondi il messaggio dopo il tempo specificato
+    if (duration > 0) {
+      setTimeout(function () {
+        $("#message").removeClass("show").addClass("hidden");
+      }, duration);
+    }
+  }
+
+  // Funzione helper per mostrare il messaggio di erogazione (div separato)
+  function showDispensingMessage(text, duration = 4000) {
+    $("#dispensing-message")
+      .removeClass("hidden")
+      .addClass("show")
+      .html(text);
+
+    // Nascondi il messaggio dopo il tempo specificato
+    if (duration > 0) {
+      setTimeout(function () {
+        $("#dispensing-message").removeClass("show").addClass("hidden");
+      }, duration);
+    }
+  }
+
   // Mostra i dati dell'utente connesso
   function showUserConnected(user, credit) {
     $("#username").text(user.name + " " + user.surname);
@@ -106,7 +136,7 @@ $(function () {
   // Gestione selezione bevanda
   $(".beverage-card").on("click", function () {
     if (!currentUser) {
-      alert("Nessun utente connesso. Avvicina la tessera al lettore.");
+      showMessage("⚠️ Nessun utente connesso. Avvicina la tessera al lettore.", "error", 3000);
       return;
     }
 
@@ -153,26 +183,24 @@ $(function () {
   // Gestione acquisto bevanda
   $("#purchaseBtn").on("click", function () {
     if (!currentUser) {
-      alert("Nessun utente connesso!");
+      showMessage("⚠️ Nessun utente connesso!", "error", 3000);
       return;
     }
 
     if (!selectedBeverage) {
-      alert("Seleziona prima una bevanda!");
+      showMessage("⚠️ Seleziona prima una bevanda!", "error", 3000);
       return;
     }
 
     // Verifica credito sufficiente
     if (currentCredit < selectedPrice) {
-      alert(
-        "Credito insufficiente!\n\n" +
-          "Credito disponibile: € " +
-          currentCredit.toFixed(2) +
-          "\n" +
-          "Costo bevanda: € " +
-          selectedPrice.toFixed(2) +
-          "\n\n" +
-          "Ricarica il tuo credito per continuare."
+      showMessage(
+        "❌ <strong>Credito insufficiente!</strong><br>" +
+          "Credito disponibile: € " + currentCredit.toFixed(2) + "<br>" +
+          "Costo bevanda: € " + selectedPrice.toFixed(2) + "<br>" +
+          "Ricarica il tuo credito per continuare.",
+        "error",
+        5000
       );
       return;
     }
@@ -184,23 +212,11 @@ $(function () {
     // Formatta il nome della bevanda per la visualizzazione
     const beverageName = $(".beverage-card.selected .beverage-name").text();
 
-    // Mostra alert con informazioni sull'erogazione
-    alert(
-      "☕ Bevanda in erogazione!\n\n" +
-        "Bevanda: " +
-        beverageName +
-        "\n" +
-        "Zucchero: " +
-        sugarAmount +
-        " cucchiaini\n\n" +
-        "💰 Credito precedente: € " +
-        previousCredit.toFixed(2) +
-        "\n" +
-        "💸 Costo bevanda: - € " +
-        selectedPrice.toFixed(2) +
-        "\n" +
-        "💳 Nuovo credito: € " +
-        currentCredit.toFixed(2)
+    // Mostra messaggio di erogazione (in un div separato per non essere sovrascritto dal polling)
+    showDispensingMessage(
+      "<strong>" + beverageName + "</strong> in erogazione con " + sugarAmount + " cucchiaini di zucchero. " +
+        "Credito diminuito di <strong>€ " + selectedPrice.toFixed(2) + "</strong>.",
+      4000
     );
 
     // Aggiorna la visualizzazione del credito sulla pagina
