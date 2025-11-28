@@ -61,11 +61,12 @@ $(function () {
                     // Determina la classe dello stato
                     let statusClass = "active";
                     let statusText = status;
-                    if (status === "Disattivato" || status === "Inattivo") {
+                    if (status === "Inattivo") {
                         statusClass = "inactive";
-                    } else if (status === "Errore" || status === "Guasto") {
-                        statusClass = "error";
                     }
+                    // else if (status === "Errore" || status === "Guasto") {
+                    //     statusClass = "error";
+                    // }
                     
                     // Determina se lo switch è attivo
                     const isActive = status === "Attivo";
@@ -205,6 +206,7 @@ $(function () {
     }
     
     // Funzione per cambiare lo stato di attivazione
+    // ! successivamente da fare con chiamata al server
     function toggleMachineStatus(machineId, isActive) {
         const $row = $(`tr[data-machine-id="${machineId}"]`);
         const $statusBadge = $row.find(".status-badge");
@@ -215,7 +217,7 @@ $(function () {
             showMessage(`Macchina ${machineId} attivata`, "success");
         } else {
             $statusBadge.removeClass("active error").addClass("inactive");
-            $statusBadge.text("Disattivato");
+            $statusBadge.text("Inattivo");
             showMessage(`Macchina ${machineId} disattivata`, "info");
         }
     }

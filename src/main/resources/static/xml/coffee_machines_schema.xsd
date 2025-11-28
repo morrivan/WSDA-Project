@@ -39,7 +39,7 @@
         <xs:restriction base="xs:string">
             <!-- Eventuali altri stati saranno inseriti qui -->
             <xs:enumeration value="Attivo"/>
-            <xs:enumeration value="Disattivato"/>
+            <xs:enumeration value="Inattivo"/>
             <xs:enumeration value="In Manutenzione"/>
         </xs:restriction>
     </xs:simpleType>

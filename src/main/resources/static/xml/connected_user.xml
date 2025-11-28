@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<userResponse success="true">
+<userResponse success="true" 
+              xmlns="http://www.coffeesystem.unipa.it/users"
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:schemaLocation="http://www.coffeesystem.unipa.it/users user_schema.xsd">
   <user id="CA8127">
     <name>Enrico</name>
     <surname>Lagranti</surname>

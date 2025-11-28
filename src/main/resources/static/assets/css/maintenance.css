@@ -296,7 +296,7 @@ body {
   color: var(--success);
 }
 
-.status-inactive {
+.status-inactive, .status-error {
   color: var(--error);
 }
 

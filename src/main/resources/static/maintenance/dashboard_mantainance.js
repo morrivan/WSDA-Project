@@ -99,7 +99,7 @@ $(function () {
 
     if (status === "Attivo") {
       $statusElement.addClass("status-active");
-    } else if (status === "Disattivato") {
+    } else if (status === "Inattivo") {
       $statusElement.addClass("status-inactive");
     } else {
       $statusElement.addClass("status-error");

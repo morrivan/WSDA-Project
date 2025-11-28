@@ -146,6 +146,12 @@ body {
   border-left: 4px solid var(--success);
 }
 
+.message.info {
+  background: #e3f2fd;
+  color: var(--info);
+  border-left: 4px solid var(--info);
+}
+
 .message.error {
   background: #ffebee;
   color: var(--error);

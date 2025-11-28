@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<machinesResponse success="true">
+<machinesResponse success="true" 
+                  xmlns="http://www.coffeesystem.unipa.it/machines"
+                  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  xsi:schemaLocation="http://www.coffeesystem.unipa.it/machines coffee_machines_schema.xsd">
     <machines>
         <machine id="D001">
             <location>Edificio 19 - Piano Terra</location>
@@ -88,7 +91,7 @@
 
         <machine id="D003">
             <location>Edificio 8 - Piano Terra</location>
-            <status>Disattivato</status>
+            <status>Inattivo</status>
             <lastConnection>2025-11-02T16:30:00</lastConnection>
             <dispensedToday>0</dispensedToday>
             <supplies>

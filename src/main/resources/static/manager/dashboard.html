@@ -6,6 +6,8 @@
     <title>Dashboard Gestore - Coffee System</title>
     <link rel="icon" type="image/x-icon" href="/assets/icons/favicon.png"/>
     <link rel="stylesheet" href="/assets/css/manager.css" />
+    <script src="/assets/js/jquery-3.7.1.min.js"></script>
+    <script src="/manager/dashboard_manager.js"></script>
   </head>
   <body>
     <div class="manager-container">
@@ -99,189 +101,68 @@
               <div class="stat-icon warning">⚠</div>
               <div class="stat-info">
                 <div class="stat-value warning" id="inactiveMachines">2</div>
-                <div class="stat-label">Disattivati</div>
+                <div class="stat-label">Inattivi</div>
               </div>
             </div>
-            <div class="stat-card">
+            <!-- <div class="stat-card">
               <div class="stat-icon">🔧</div>
               <div class="stat-info">
                 <div class="stat-value" id="totalTechnicians">5</div>
                 <div class="stat-label">Addetti Manutenzione</div>
               </div>
-            </div>
+            </div> -->
           </div>
+        </div>
+
+        <!-- Sezione ricerca -->
+        <div class="section">
+          <h2>🔍 Ricerca Distributori</h2>
+          <div class="form-section">
+            <form id="searchForm">
+              <div class="form-group">
+                <label for="searchId">ID Distributore</label>
+                <input
+                  type="text"
+                  id="searchId"
+                  placeholder="Es: D001, D042 (lascia vuoto per tutti)"
+                  maxlength="10"
+                />
+              </div>
+              <div class="form-group">
+                <label for="searchLocation">Ubicazione</label>
+                <input
+                  type="text"
+                  id="searchLocation"
+                  placeholder="Es: Edificio 19, Piano Terra"
+                />
+              </div>
+              <div class="form-group">
+                <label for="searchStatus">Stato</label>
+                <select id="searchStatus">
+                  <option value="">Tutti</option>
+                  <option value="Attivo">Attivo</option>
+                  <option value="Inattivo">Inattivo</option>
+                  <!-- <option value="Errore">Errore</option> -->
+                </select>
+              </div>
+              <div class="action-buttons">
+                <button type="submit" class="btn-primary" id="searchBtn">
+                  🔍 Cerca
+                </button>
+                <button type="button" class="btn-secondary" id="resetBtn">
+                  ↻ Mostra Tutti
+                </button>
+              </div>
+            </form>
+          </div>
+          <div id="searchResults" style="margin-top: 1rem; font-weight: 500; color: #666;"></div>
         </div>
 
         <!-- Stato tutte le macchine -->
         <div class="section">
           <h2>Stato Distributori</h2>
-          <div class="machines-list">
-            <!-- Esempio macchina 1 -->
-            <div class="machine-card">
-              <div class="machine-header">
-                <div class="machine-id">
-                  <span class="machine-icon">☕</span>
-                  <strong>D001</strong>
-                  <span class="machine-location"
-                    >Edificio 19 - Piano Terra</span
-                  >
-                </div>
-                <div class="machine-status">
-                  <span class="status-badge active">Attivo</span>
-                </div>
-              </div>
-              <div class="machine-body">
-                <div class="supply-levels">
-                  <div class="supply-item">
-                    <label>Caffè</label>
-                    <div class="progress-bar">
-                      <div class="progress-fill" style="width: 85%"></div>
-                    </div>
-                    <span class="percentage">85%</span>
-                  </div>
-                  <div class="supply-item">
-                    <label>Acqua</label>
-                    <div class="progress-bar">
-                      <div class="progress-fill" style="width: 60%"></div>
-                    </div>
-                    <span class="percentage">60%</span>
-                  </div>
-                  <div class="supply-item">
-                    <label>Zucchero</label>
-                    <div class="progress-bar">
-                      <div class="progress-fill" style="width: 40%"></div>
-                    </div>
-                    <span class="percentage warning">40%</span>
-                  </div>
-                  <div class="supply-item">
-                    <label>Bicchieri</label>
-                    <div class="progress-bar">
-                      <div class="progress-fill" style="width: 90%"></div>
-                    </div>
-                    <span class="percentage">90%</span>
-                  </div>
-                </div>
-                <div class="status-container">
-                  <div class="machine-status-info">
-                    <span class="status-text">✓ Nessun guasto rilevato</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Esempio macchina 2 -->
-            <div class="machine-card">
-              <div class="machine-header">
-                <div class="machine-id">
-                  <span class="machine-icon">☕</span>
-                  <strong>D002</strong>
-                  <span class="machine-location"
-                    >Edificio 19 - Primo Piano</span
-                  >
-                </div>
-                <div class="machine-status">
-                  <span class="status-badge active">Attivo</span>
-                </div>
-              </div>
-              <div class="machine-body">
-                <div class="supply-levels">
-                  <div class="supply-item">
-                    <label>Caffè</label>
-                    <div class="progress-bar">
-                      <div class="progress-fill" style="width: 20%"></div>
-                    </div>
-                    <span class="percentage error">20%</span>
-                  </div>
-                  <div class="supply-item">
-                    <label>Acqua</label>
-                    <div class="progress-bar">
-                      <div class="progress-fill" style="width: 75%"></div>
-                    </div>
-                    <span class="percentage">75%</span>
-                  </div>
-                  <div class="supply-item">
-                    <label>Zucchero</label>
-                    <div class="progress-bar">
-                      <div class="progress-fill" style="width: 55%"></div>
-                    </div>
-                    <span class="percentage">55%</span>
-                  </div>
-                  <div class="supply-item">
-                    <label>Bicchieri</label>
-                    <div class="progress-bar">
-                      <div class="progress-fill" style="width: 65%"></div>
-                    </div>
-                    <span class="percentage">65%</span>
-                  </div>
-                </div>
-                <div class="status-container">
-                  <div class="machine-status-info">
-                    <span class="status-text warning"
-                      >⚠ Livello caffè basso</span
-                    >
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Esempio macchina 3 - Disattivata -->
-            <div class="machine-card">
-              <div class="machine-header">
-                <div class="machine-id">
-                  <span class="machine-icon">☕</span>
-                  <strong>D003</strong>
-                  <span class="machine-location">Edificio 8 - Piano Terra</span>
-                </div>
-                <div class="machine-status">
-                  <span class="status-badge inactive">Disattivato</span>
-                </div>
-              </div>
-              <div class="machine-body">
-                <div class="supply-levels">
-                  <div class="supply-item">
-                    <label>Caffè</label>
-                    <div class="progress-bar">
-                      <div class="progress-fill" style="width: 0%"></div>
-                    </div>
-                    <span class="percentage error">0%</span>
-                  </div>
-                  <div class="supply-item">
-                    <label>Acqua</label>
-                    <div class="progress-bar">
-                      <div class="progress-fill" style="width: 45%"></div>
-                    </div>
-                    <span class="percentage warning">45%</span>
-                  </div>
-                  <div class="supply-item">
-                    <label>Zucchero</label>
-                    <div class="progress-bar">
-                      <div class="progress-fill" style="width: 30%"></div>
-                    </div>
-                    <span class="percentage warning">30%</span>
-                  </div>
-                  <div class="supply-item">
-                    <label>Bicchieri</label>
-                    <div class="progress-bar">
-                      <div class="progress-fill" style="width: 20%"></div>
-                    </div>
-                    <span class="percentage warning">20%</span>
-                  </div>
-                </div>
-                <div class="status-container">
-                  <div class="machine-status-info">
-                    <span class="status-text error"
-                      >❌ Errore Sistema: Errore nella pompa dell'acqua -
-                      Richiesta sostituzione</span
-                    >
-                  </div>
-                  <div class="machine-status-info">
-                    <span class="status-text warning"
-                      >⚠ Livello caffè basso</span
-                    >
-                  </div>
-                </div>
-              </div>
-            </div>
+          <div class="machines-list" id="machinesList">
+            <!-- Le macchine verranno caricate dinamicamente tramite AJAX -->
           </div>
         </div>
       </div>
