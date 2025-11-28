@@ -363,3 +363,54 @@ body {
     padding: 15px;
   }
 }
+
+/* Stile per sezioni disabilitate (nessun utente connesso) */
+.beverages-section.disabled,
+.sugar-section.disabled,
+.purchase-section.disabled {
+  opacity: 0.5;
+  pointer-events: none;
+  filter: grayscale(50%);
+}
+
+/* Animazione aggiornamento credito */
+.credit-updated {
+  animation: creditPulse 0.5s ease-in-out;
+}
+
+@keyframes creditPulse {
+  0% {
+    transform: scale(1);
+    color: var(--primary-color);
+  }
+  50% {
+    transform: scale(1.2);
+    color: var(--success);
+  }
+  100% {
+    transform: scale(1);
+    color: var(--primary-color);
+  }
+}
+
+/* Messaggio in attesa utente */
+.message.hidden {
+  display: none;
+}
+
+.message.show {
+  display: block;
+  background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%);
+  color: #e65100;
+  border: 2px solid #ff9800;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
