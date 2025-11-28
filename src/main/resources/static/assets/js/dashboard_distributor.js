@@ -8,7 +8,7 @@ $(function () {
   let isDispensing = false; // Flag per indicare se l'erogazione è in corso
 
   // Intervallo di polling per verificare l'utente connesso (ogni 5 secondi)
-  const POLLING_INTERVAL = 5000;
+  const POLLING_INTERVAL = 15000;
 
   loadBeverages();
 
