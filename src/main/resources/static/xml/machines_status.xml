@@ -1,0 +1,437 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<machinesResponse success="true" 
+                  xmlns="http://www.coffeesystem.unipa.it/machines"
+                  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  xsi:schemaLocation="http://www.coffeesystem.unipa.it/machines machines_status_schema.xsd">
+    <machines>
+        <machine id="D001">
+            <location>Edificio 19 - Piano Terra</location>
+            <status>Attivo</status>
+            <lastConnection>2025-11-03T09:15:00</lastConnection>
+            <dispensedToday>23</dispensedToday>
+            <supplies>
+                <supply>
+                    <name>Caffè</name>
+                    <icon>☕</icon>
+                    <level>85</level>
+                </supply>
+                <supply>
+                    <name>Latte</name>
+                    <icon>🥛</icon>
+                    <level>42</level>
+                </supply>
+                <supply>
+                    <name>Zucchero</name>
+                    <icon>🍬</icon>
+                    <level>40</level>
+                </supply>
+                <supply>
+                    <name>Acqua</name>
+                    <icon>💧</icon>
+                    <level>60</level>
+                </supply>
+                <supply>
+                    <name>Cioccolato</name>
+                    <icon>🍫</icon>
+                    <level>55</level>
+                </supply>
+                <supply>
+                    <name>Bicchieri</name>
+                    <icon>🥤</icon>
+                    <level>90</level>
+                </supply>
+            </supplies>
+        </machine>
+
+        <machine id="D002">
+            <location>Edificio 19 - Primo Piano</location>
+            <status>Attivo</status>
+            <lastConnection>2025-11-03T08:42:00</lastConnection>
+            <dispensedToday>18</dispensedToday>
+            <supplies>
+                <supply>
+                    <name>Caffè</name>
+                    <icon>☕</icon>
+                    <level>20</level>
+                </supply>
+                <supply>
+                    <name>Latte</name>
+                    <icon>🥛</icon>
+                    <level>80</level>
+                </supply>
+                <supply>
+                    <name>Zucchero</name>
+                    <icon>🍬</icon>
+                    <level>55</level>
+                </supply>
+                <supply>
+                    <name>Acqua</name>
+                    <icon>💧</icon>
+                    <level>75</level>
+                </supply>
+                <supply>
+                    <name>Cioccolato</name>
+                    <icon>🍫</icon>
+                    <level>55</level>
+                </supply>
+                <supply>
+                    <name>Bicchieri</name>
+                    <icon>🥤</icon>
+                    <level>65</level>
+                </supply>
+            </supplies>
+            <faults>
+                <fault>
+                    <type>Livello Critico</type>
+                    <description>Livello caffè sotto la soglia minima (15%)</description>
+                    <timestamp>2025-11-03T07:30:00</timestamp>
+                </fault>
+            </faults>
+        </machine>
+
+        <machine id="D003">
+            <location>Edificio 8 - Piano Terra</location>
+            <status>Inattivo</status>
+            <lastConnection>2025-11-02T16:30:00</lastConnection>
+            <dispensedToday>0</dispensedToday>
+            <supplies>
+                <supply>
+                    <name>Caffè</name>
+                    <icon>☕</icon>
+                    <level>0</level>
+                </supply>
+                <supply>
+                    <name>Latte</name>
+                    <icon>🥛</icon>
+                    <level>88</level>
+                </supply>
+                <supply>
+                    <name>Zucchero</name>
+                    <icon>🍬</icon>
+                    <level>30</level>
+                </supply>
+                <supply>
+                    <name>Acqua</name>
+                    <icon>💧</icon>
+                    <level>45</level>
+                </supply>
+                <supply>
+                    <name>Cioccolato</name>
+                    <icon>🍫</icon>
+                    <level>78</level>
+                </supply>
+                <supply>
+                    <name>Bicchieri</name>
+                    <icon>🥤</icon>
+                    <level>20</level>
+                </supply>
+            </supplies>
+            <faults>
+                <fault>
+                    <type>Errore Sistema</type>
+                    <description>Errore nella pompa dell'acqua - Richiesta sostituzione</description>
+                    <timestamp>2025-11-02T03:50:00</timestamp>
+                </fault>
+                <fault>
+                    <type>Livello Critico</type>
+                    <description>Livello caffè sotto la soglia minima (15%)</description>
+                    <timestamp>2025-11-01T21:10:00</timestamp>
+                </fault>
+            </faults>
+        </machine>
+
+        <machine id="D004">
+            <location>Edificio 7 - Secondo Piano</location>
+            <status>Attivo</status>
+            <lastConnection>2025-11-03T10:05:00</lastConnection>
+            <dispensedToday>45</dispensedToday>
+            <supplies>
+                <supply>
+                    <name>Caffè</name>
+                    <icon>☕</icon>
+                    <level>72</level>
+                </supply>
+                <supply>
+                    <name>Latte</name>
+                    <icon>🥛</icon>
+                    <level>65</level>
+                </supply>
+                <supply>
+                    <name>Zucchero</name>
+                    <icon>🍬</icon>
+                    <level>88</level>
+                </supply>
+                <supply>
+                    <name>Acqua</name>
+                    <icon>💧</icon>
+                    <level>95</level>
+                </supply>
+                <supply>
+                    <name>Cioccolato</name>
+                    <icon>🍫</icon>
+                    <level>60</level>
+                </supply>
+                <supply>
+                    <name>Bicchieri</name>
+                    <icon>🥤</icon>
+                    <level>78</level>
+                </supply>
+            </supplies>
+        </machine>
+
+        <machine id="D005">
+            <location>Biblioteca Centrale</location>
+            <status>Attivo</status>
+            <lastConnection>2025-11-03T09:58:00</lastConnection>
+            <dispensedToday>67</dispensedToday>
+            <supplies>
+                <supply>
+                    <name>Caffè</name>
+                    <icon>☕</icon>
+                    <level>35</level>
+                </supply>
+                <supply>
+                    <name>Latte</name>
+                    <icon>🥛</icon>
+                    <level>28</level>
+                </supply>
+                <supply>
+                    <name>Zucchero</name>
+                    <icon>🍬</icon>
+                    <level>52</level>
+                </supply>
+                <supply>
+                    <name>Acqua</name>
+                    <icon>💧</icon>
+                    <level>40</level>
+                </supply>
+                <supply>
+                    <name>Cioccolato</name>
+                    <icon>🍫</icon>
+                    <level>15</level>
+                </supply>
+                <supply>
+                    <name>Bicchieri</name>
+                    <icon>🥤</icon>
+                    <level>42</level>
+                </supply>
+            </supplies>
+            <faults>
+                <fault>
+                    <type>Livello Critico</type>
+                    <description>Livello cioccolato sotto la soglia minima (15%)</description>
+                    <timestamp>2025-11-03T08:20:00</timestamp>
+                </fault>
+            </faults>
+        </machine>
+
+        <machine id="D006">
+            <location>Mensa Universitaria</location>
+            <status>Attivo</status>
+            <lastConnection>2025-11-03T10:12:00</lastConnection>
+            <dispensedToday>112</dispensedToday>
+            <supplies>
+                <supply>
+                    <name>Caffè</name>
+                    <icon>☕</icon>
+                    <level>48</level>
+                </supply>
+                <supply>
+                    <name>Latte</name>
+                    <icon>🥛</icon>
+                    <level>55</level>
+                </supply>
+                <supply>
+                    <name>Zucchero</name>
+                    <icon>🍬</icon>
+                    <level>62</level>
+                </supply>
+                <supply>
+                    <name>Acqua</name>
+                    <icon>💧</icon>
+                    <level>70</level>
+                </supply>
+                <supply>
+                    <name>Cioccolato</name>
+                    <icon>🍫</icon>
+                    <level>38</level>
+                </supply>
+                <supply>
+                    <name>Bicchieri</name>
+                    <icon>🥤</icon>
+                    <level>25</level>
+                </supply>
+            </supplies>
+        </machine>
+
+        <machine id="D007">
+            <location>Edificio 14 - Aula Magna</location>
+            <status>Inattivo</status>
+            <lastConnection>2025-11-01T14:22:00</lastConnection>
+            <dispensedToday>0</dispensedToday>
+            <supplies>
+                <supply>
+                    <name>Caffè</name>
+                    <icon>☕</icon>
+                    <level>92</level>
+                </supply>
+                <supply>
+                    <name>Latte</name>
+                    <icon>🥛</icon>
+                    <level>85</level>
+                </supply>
+                <supply>
+                    <name>Zucchero</name>
+                    <icon>🍬</icon>
+                    <level>78</level>
+                </supply>
+                <supply>
+                    <name>Acqua</name>
+                    <icon>💧</icon>
+                    <level>90</level>
+                </supply>
+                <supply>
+                    <name>Cioccolato</name>
+                    <icon>🍫</icon>
+                    <level>88</level>
+                </supply>
+                <supply>
+                    <name>Bicchieri</name>
+                    <icon>🥤</icon>
+                    <level>95</level>
+                </supply>
+            </supplies>
+            <faults>
+                <fault>
+                    <type>Errore Hardware</type>
+                    <description>Malfunzionamento del sistema di erogazione - In attesa di tecnico</description>
+                    <timestamp>2025-11-01T14:20:00</timestamp>
+                </fault>
+            </faults>
+        </machine>
+
+        <machine id="D008">
+            <location>Edificio 6 - Laboratorio Informatica</location>
+            <status>Attivo</status>
+            <lastConnection>2025-11-03T10:08:00</lastConnection>
+            <dispensedToday>38</dispensedToday>
+            <supplies>
+                <supply>
+                    <name>Caffè</name>
+                    <icon>☕</icon>
+                    <level>58</level>
+                </supply>
+                <supply>
+                    <name>Latte</name>
+                    <icon>🥛</icon>
+                    <level>72</level>
+                </supply>
+                <supply>
+                    <name>Zucchero</name>
+                    <icon>🍬</icon>
+                    <level>45</level>
+                </supply>
+                <supply>
+                    <name>Acqua</name>
+                    <icon>💧</icon>
+                    <level>82</level>
+                </supply>
+                <supply>
+                    <name>Cioccolato</name>
+                    <icon>🍫</icon>
+                    <level>68</level>
+                </supply>
+                <supply>
+                    <name>Bicchieri</name>
+                    <icon>🥤</icon>
+                    <level>55</level>
+                </supply>
+            </supplies>
+        </machine>
+
+        <machine id="D009">
+            <location>Edificio 2 - Segreteria Studenti</location>
+            <status>Attivo</status>
+            <lastConnection>2025-11-03T09:45:00</lastConnection>
+            <dispensedToday>29</dispensedToday>
+            <supplies>
+                <supply>
+                    <name>Caffè</name>
+                    <icon>☕</icon>
+                    <level>80</level>
+                </supply>
+                <supply>
+                    <name>Latte</name>
+                    <icon>🥛</icon>
+                    <level>10</level>
+                </supply>
+                <supply>
+                    <name>Zucchero</name>
+                    <icon>🍬</icon>
+                    <level>70</level>
+                </supply>
+                <supply>
+                    <name>Acqua</name>
+                    <icon>💧</icon>
+                    <level>65</level>
+                </supply>
+                <supply>
+                    <name>Cioccolato</name>
+                    <icon>🍫</icon>
+                    <level>45</level>
+                </supply>
+                <supply>
+                    <name>Bicchieri</name>
+                    <icon>🥤</icon>
+                    <level>82</level>
+                </supply>
+            </supplies>
+            <faults>
+                <fault>
+                    <type>Livello Critico</type>
+                    <description>Livello latte sotto la soglia minima (15%)</description>
+                    <timestamp>2025-11-03T09:30:00</timestamp>
+                </fault>
+            </faults>
+        </machine>
+
+        <machine id="D010">
+            <location>Policlinico - Ingresso Nord</location>
+            <status>Attivo</status>
+            <lastConnection>2025-11-03T10:15:00</lastConnection>
+            <dispensedToday>54</dispensedToday>
+            <supplies>
+                <supply>
+                    <name>Caffè</name>
+                    <icon>☕</icon>
+                    <level>62</level>
+                </supply>
+                <supply>
+                    <name>Latte</name>
+                    <icon>🥛</icon>
+                    <level>58</level>
+                </supply>
+                <supply>
+                    <name>Zucchero</name>
+                    <icon>🍬</icon>
+                    <level>75</level>
+                </supply>
+                <supply>
+                    <name>Acqua</name>
+                    <icon>💧</icon>
+                    <level>88</level>
+                </supply>
+                <supply>
+                    <name>Cioccolato</name>
+                    <icon>🍫</icon>
+                    <level>52</level>
+                </supply>
+                <supply>
+                    <name>Bicchieri</name>
+                    <icon>🥤</icon>
+                    <level>68</level>
+                </supply>
+            </supplies>
+        </machine>
+    </machines>
+</machinesResponse>

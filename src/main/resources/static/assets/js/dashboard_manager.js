@@ -7,7 +7,7 @@ $(function () {
     
     // Event handler per il pulsante di logout
     $("#logoutBtn").on("click", function() {
-        window.location.href = "/manager/login.html";
+        window.location.href = "../../manager/login.html";
     });
     
     // Event handler per il form di ricerca

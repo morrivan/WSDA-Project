@@ -219,6 +219,6 @@ $(function () {
 
   // Event handler per il pulsante di logout
   $("#logoutBtn").on("click", function () {
-    window.location.href = "/maintenance/login.html";
+    window.location.href = "../../maintenance/login.html";
   });
 });

@@ -3,6 +3,29 @@ $(function () {
   let connectedDistributor = null;
   let selectedAmount = null;
 
+  // Funzione helper per mostrare messaggi nel div #message
+  function showMessage(text, type = "info", duration = 0) {
+    $("#message")
+      .removeClass("show success error info")
+      .addClass("show " + type)
+      .html(text);
+
+    // Scroll animato verso il messaggio
+    $("html, body").animate(
+      {
+        scrollTop: $("#message").offset().top - 20,
+      },
+      300
+    );
+
+    // Se duration > 0, nascondi il messaggio dopo il tempo specificato
+    if (duration > 0) {
+      setTimeout(function () {
+        $("#message").removeClass("show");
+      }, duration);
+    }
+  }
+
   // richiesta per il file xml
   $.ajax({
     url: "/xml/connected_user.xml",
@@ -56,7 +79,7 @@ $(function () {
 
       connectedDistributor = distributorId;
       
-      alert(`Connesso al distributore ${distributorId}`);
+      showMessage(`✅ Connesso al distributore <strong>${distributorId}</strong>`, "success", 4000);
       
       updateConnectionStatus(true, distributorId);
       
@@ -70,7 +93,7 @@ $(function () {
     if (connectedDistributor) {
       const distributorId = connectedDistributor;
       
-      alert(`Disconnesso dal distributore ${distributorId}`);
+      showMessage(`Disconnesso dal distributore <strong>${distributorId}</strong>`, "info", 4000);
       
       connectedDistributor = null;
       
@@ -145,8 +168,12 @@ $(function () {
       // Aggiorna il credito dell'utente
       userData.credito += selectedAmount;
       
-      // Mostra alert di conferma ricarica
-      alert(`Ricarica effettuata con successo!\nImporto: €${selectedAmount.toFixed(2)}\nNuovo credito: €${userData.credito.toFixed(2)}`);
+      // Mostra messaggio di conferma ricarica
+      showMessage(
+        `Ricarica di <strong>€${selectedAmount.toFixed(2)}</strong> eseguita correttamente!`,
+        "success",
+        4000
+      );
       
       // Aggiorna la visualizzazione del credito
       $("#credit").text(`€${userData.credito.toFixed(2)}`);
