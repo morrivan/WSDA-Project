@@ -87,6 +87,14 @@ $(function () {
       .addClass("show")
       .html(text);
 
+    // Scroll animato verso il messaggio di erogazione
+    $("html, body").animate(
+      {
+        scrollTop: $("#dispensing-message").offset().top - 20,
+      },
+      500
+    );
+
     // Nascondi il messaggio dopo il tempo specificato
     if (duration > 0) {
       setTimeout(function () {
