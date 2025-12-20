@@ -13,7 +13,7 @@ public class Distributor {
 
     @Id
     @Column(length = 10)
-    private String id;
+    private String id; // es: D001, D002, ecc..
 
     @Column(nullable = false)
     private String location;

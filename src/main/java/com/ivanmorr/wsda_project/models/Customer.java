@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 import jakarta.validation.constraints.*;
 
 import java.math.BigDecimal;
+import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "customers")
@@ -31,6 +32,13 @@ public class Customer {
 
     @Column(nullable = false, precision = 10, scale = 2)
     private BigDecimal credito = BigDecimal.ZERO;
+
+    @ManyToOne
+    @JoinColumn(name = "connected_distributor_id")
+    private Distributor connectedDistributor;
+
+    @Column(name = "connected_at")
+    private LocalDateTime connectedAt;
 
     // Metodi getter e setter
     public Long getId() {
