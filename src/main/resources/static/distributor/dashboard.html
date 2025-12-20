@@ -7,10 +7,7 @@
     <link rel="icon" type="image/x-icon" href="/assets/icons/favicon.png"/>
     <link rel="stylesheet" href="/assets/css/distributor.css" />
     <script src="/assets/js/jquery-3.7.1.min.js"></script>
-    <!-- <script src="/assets/js/dashboard_distributore.js"></script> -->
-    <!-- <script src="new_distributor.js"></script>
-    <script src="dashboard.js"></script> -->
-    <script src="/distributor/distributor_dashboard.js"></script>
+    <script src="/assets/js/dashboard_distributor.js"></script>
   </head>
   <body>
     <div class="distributor-container">
@@ -46,6 +43,16 @@
 
       <div class="distributor-content">
         <div id="message" class="message"></div>
+        <div id="dispensing-message" class="message dispensing hidden"></div>
+        
+        <!-- Barra di caricamento erogazione -->
+        <div id="dispensing-progress" class="dispensing-progress hidden">
+          <div class="progress-label">Erogazione in corso...</div>
+          <div class="progress-bar-container">
+            <div class="progress-bar-fill" id="progressBarFill"></div>
+          </div>
+          <div class="progress-time" id="progressTime">0s</div>
+        </div>
 
         <div class="user-info">
           <div class="info-item">
@@ -55,68 +62,22 @@
           <div class="info-divider"></div>
           <div class="info-item">
             <label>Utente Connesso</label>
-            <!-- ! Modificato tramite javascript -->
+            <!-- ! modificato tramite javascript -->
             <div class="value username" id="username">---</div>
           </div>
           <div class="info-divider"></div>
           <div class="info-item">
             <label>Credito Disponibile</label>
-            <!-- ! Modificato tramite javascript -->
+            <!-- ! modificato tramite javascript -->
             <div class="value" id="credit">---</div>
           </div>
         </div>
 
         <div class="beverages-section">
           <h2>Seleziona la tua bevanda</h2>
-          <!-- !: BEVANDE FITTIZIE. Saranno successivamente fetchate da un database -->
-          <div class="beverages-grid">
-            <!-- ? Capire a che servono data-beverage e data-price -->
-            <div
-              class="beverage-card"
-              data-beverage="espresso"
-              data-price="0.60"
-            >
-              <div class="beverage-icon">☕</div>
-              <div class="beverage-name">Espresso</div>
-              <div class="beverage-price">€ 0.60</div>
-            </div>
-            <div
-              class="beverage-card"
-              data-beverage="cappuccino"
-              data-price="0.8"
-            >
-              <div class="beverage-icon">☕</div>
-              <div class="beverage-name">Cappuccino</div>
-              <div class="beverage-price">€ 0.80</div>
-            </div>
-            <div
-              class="beverage-card"
-              data-beverage="caffe-latte"
-              data-price="0.8"
-            >
-              <div class="beverage-icon">🥛</div>
-              <div class="beverage-name">Caffè Latte</div>
-              <div class="beverage-price">€ 0.80</div>
-            </div>
-            <div class="beverage-card" data-beverage="te" data-price="0.6">
-              <div class="beverage-icon">🍵</div>
-              <div class="beverage-name">Tè</div>
-              <div class="beverage-price">€ 0.60</div>
-            </div>
-            <div
-              class="beverage-card"
-              data-beverage="cioccolata"
-              data-price="0.8"
-            >
-              <div class="beverage-icon">🍫</div>
-              <div class="beverage-name">Cioccolata</div>
-              <div class="beverage-price">€ 0.80</div>
-            </div>
-            <div class="beverage-card" data-beverage="orzo" data-price="0.70">
-              <div class="beverage-icon">🌾</div>
-              <div class="beverage-name">Orzo</div>
-              <div class="beverage-price">€ 0.70</div>
-            </div>
+          <div class="beverages-grid" id="beveragesGrid">
+            <!-- bevande caricate tramite ajax jquery -->
+            <div class="loading-beverages">Caricamento bevande...</div>
           </div>
         </div>
 

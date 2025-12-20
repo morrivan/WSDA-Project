@@ -1,7 +1,6 @@
 $(function () {
   $("#statusSection").hide();
 
-  // Event handler per il pulsante di ricerca
   $("#searchForm").on("submit", function (e) {
     e.preventDefault();
     const machineId = $("#searchInput").val().trim().toUpperCase();
@@ -14,17 +13,9 @@ $(function () {
     loadMachineData(machineId);
   });
 
-  // Event handler per il tasto Enter nell'input
-  // $("#searchInput").on("keypress", function(e) {
-  //     if (e.which === 13) {
-  //         $("#searchBtn").click();
-  //     }
-  // });
-
-  // Funzione per caricare i dati della macchina dal file XML
   function loadMachineData(machineId) {
     $.ajax({
-      url: "/xml/machinesStatus.xml",
+      url: "/xml/machines_status.xml",
       type: "GET",
       dataType: "xml",
       success: function (xml) {
@@ -41,7 +32,6 @@ $(function () {
           return;
         }
 
-        // Cerca la macchina con l'ID specificato
         const $machine = $response.find(`machine[id="${machineId}"]`);
 
         if ($machine.length === 0) {
@@ -53,7 +43,6 @@ $(function () {
           return;
         }
 
-        // Macchina trovata, mostra i dati
         displayMachineData($machine, machineId);
         $("#statusSection").show();
         showMessage(
@@ -61,7 +50,6 @@ $(function () {
           "success"
         );
 
-        // Scroll alla sezione stato
         $("html, body").animate(
           {
             scrollTop: $("#statusSection").offset().top - 20,
@@ -76,12 +64,9 @@ $(function () {
     });
   }
 
-  // Funzione per visualizzare i dati della macchina
   function displayMachineData($machine, machineId) {
-    // Aggiorna ID distributore
     $("#currentDistributorId").text("#" + machineId);
 
-    // Aggiorna informazioni generali
     const location = $machine.find("location").text();
     const status = $machine.find("status").text();
     const lastConnection = $machine.find("lastConnection").text();
@@ -90,10 +75,8 @@ $(function () {
     $("#location").text(location);
     $("#dispensedToday").text(dispensedToday);
 
-    // Formatta la data di ultima connessione
     $("#lastConnection").text(formatDateTime(lastConnection));
 
-    // Aggiorna stato con classe appropriata
     const $statusElement = $("#machineStatus");
     $statusElement.removeClass("status-active status-inactive status-error");
 
@@ -107,14 +90,11 @@ $(function () {
 
     $statusElement.text(status);
 
-    // Carica le forniture
     displaySupplies($machine);
 
-    // Carica i guasti
     displayFaults($machine);
   }
 
-  // Funzione per visualizzare le forniture
   function displaySupplies($machine) {
     const $suppliesContainer = $("#suppliesContainer");
     $suppliesContainer.empty();
@@ -124,7 +104,7 @@ $(function () {
       const icon = $(this).find("icon").text();
       const level = parseInt($(this).find("level").text());
 
-      // Determina la classe CSS in base al livello
+      // in base al livello, sceglie la classe css per applicare un deteminato stile
       let levelClass = "high";
       if (level < 15) {
         levelClass = "low";
@@ -151,7 +131,6 @@ $(function () {
     });
   }
 
-  // Funzione per visualizzare i guasti
   function displayFaults($machine) {
     const $faultsContainer = $("#faultsContainer");
     $faultsContainer.empty();
@@ -190,7 +169,6 @@ $(function () {
     });
   }
 
-  // Funzione per formattare la data/ora
   function formatDateTime(isoString) {
     if (!isoString) return "-";
 
@@ -204,7 +182,6 @@ $(function () {
     return `${day}/${month}/${year} ${hours}:${minutes}`;
   }
 
-  // Funzione per mostrare messaggi
   function showMessage(text, type) {
     const $message = $("#message");
     $message.removeClass("success error info");
@@ -217,7 +194,6 @@ $(function () {
     }, 5000);
   }
 
-  // Event handler per il pulsante di logout
   $("#logoutBtn").on("click", function () {
     window.location.href = "/maintenance/login.html";
   });

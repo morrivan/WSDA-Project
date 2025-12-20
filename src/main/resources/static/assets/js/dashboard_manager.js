@@ -1,217 +1,271 @@
-// Dashboard Manager JavaScript
-
-// Utility per mostrare messaggi
-function showMessage(text, type = "success") {
-  const messageEl = document.getElementById("message");
-  if (messageEl) {
-    messageEl.textContent = text;
-    messageEl.className = `message ${type} show`;
-
-    setTimeout(() => {
-      messageEl.classList.remove("show");
-    }, 4000);
-  }
-}
-
-// Logout
-const logoutBtn = document.getElementById("logoutBtn");
-if (logoutBtn) {
-  logoutBtn.addEventListener("click", () => {
-    if (confirm("Sei sicuro di voler uscire?")) {
-      showMessage("Logout effettuato con successo", "success");
-      setTimeout(() => {
-        window.location.href = "login.html";
-      }, 1000);
+$(function () {
+    // Variabile globale per memorizzare tutte le macchine
+    let allMachines = [];
+    
+    loadAllMachines();
+    
+    $("#logoutBtn").on("click", function() {
+        window.location.href = "/manager/login.html";
+    });
+    
+    $("#searchForm").on("submit", function(e) {
+        e.preventDefault();
+        performSearch();
+    });
+    
+    $("#resetBtn").on("click", function() {
+        resetSearch();
+    });
+    
+    function loadAllMachines() {
+        $.ajax({
+            url: "/xml/machines_status.xml",
+            type: "GET",
+            dataType: "xml",
+            success: function(xml) {
+                const $response = $(xml).find("machinesResponse");
+                const success = $response.attr("success");
+                
+                if (success === "false") {
+                    const message = $response.find("message").text();
+                    showMessage(message || "Errore nel caricamento delle macchine", "error");
+                    return;
+                }
+                
+                allMachines = [];
+                
+                const $machines = $response.find("machine");
+                
+                if ($machines.length === 0) {
+                    showMessage("Nessuna macchina presente nel sistema", "info");
+                    $("#machinesList").html(`
+                        <div style="text-align: center; padding: 3rem; color: #666;">
+                            <p style="font-size: 1.2rem;">Nessuna macchina presente nel sistema</p>
+                        </div>
+                    `);
+                    return;
+                }
+                
+                $machines.each(function() {
+                    const machine = {
+                        id: $(this).attr("id"),
+                        location: $(this).find("location").text(),
+                        status: $(this).find("status").text(),
+                        lastConnection: $(this).find("lastConnection").text(),
+                        dispensedToday: parseInt($(this).find("dispensedToday").text()),
+                        supplies: [],
+                        faults: []
+                    };
+                    
+                    $(this).find("supply").each(function() {
+                        machine.supplies.push({
+                            name: $(this).find("name").text(),
+                            icon: $(this).find("icon").text(),
+                            level: parseInt($(this).find("level").text())
+                        });
+                    });
+                    
+                    $(this).find("fault").each(function() {
+                        machine.faults.push({
+                            type: $(this).find("type").text(),
+                            description: $(this).find("description").text(),
+                            timestamp: $(this).find("timestamp").text()
+                        });
+                    });
+                    
+                    allMachines.push(machine);
+                });
+                
+                updateStatistics();
+                
+                displayMachines(allMachines);
+                
+                showMessage(`${allMachines.length} macchine caricate con successo`, "success");
+            },
+            error: function(xhr, status, error) {
+                showMessage("Errore nel caricamento del file XML: " + error, "error");
+                $("#machinesList").html(`
+                    <div style="text-align: center; padding: 3rem; color: #d32f2f;">
+                        <p style="font-size: 1.2rem;">Errore nel caricamento dei dati</p>
+                    </div>
+                `);
+            }
+        });
     }
-  });
-}
-
-// ===== GESTIONE DISTRIBUTORI (machines.html) =====
-
-// Form aggiunta distributore
-const addMachineForm = document.getElementById("addMachineForm");
-if (addMachineForm) {
-  addMachineForm.addEventListener("submit", (e) => {
-    e.preventDefault();
-
-    const machineId = document.getElementById("machineId").value.trim();
-    const location = document.getElementById("location").value.trim();
-
-    if (!machineId || !location) {
-      showMessage("Compila tutti i campi obbligatori", "error");
-      return;
+    
+    function updateStatistics() {
+        const totalMachines = allMachines.length;
+        const activeMachines = allMachines.filter(m => m.status === "Attivo").length;
+        const inactiveMachines = totalMachines - activeMachines;
+        
+        $("#totalMachines").text(totalMachines);
+        $("#activeMachines").text(activeMachines);
+        $("#inactiveMachines").text(inactiveMachines);
     }
-
-    // In futuro, qui ci sarà la chiamata API
-    console.log("Aggiunta distributore:", { machineId, location });
-
-    showMessage(
-      `Distributore ${machineId} aggiunto con successo!`,
-      "success"
-    );
-
-    // Reset form
-    addMachineForm.reset();
-
-    // In futuro, qui si aggiornerà la tabella dinamicamente
-  });
-}
-
-// Toggle attivazione/disattivazione distributore
-function toggleMachine(machineId, isActive) {
-  const status = isActive ? "attivato" : "disattivato";
-  console.log(`Distributore ${machineId} ${status}`);
-
-  // In futuro, qui ci sarà la chiamata API
-  showMessage(`Distributore ${machineId} ${status} con successo!`, "success");
-
-  // Aggiorna il badge dello stato visivamente
-  updateMachineStatusBadge(machineId, isActive);
-}
-
-// Aggiorna il badge dello stato nella tabella
-function updateMachineStatusBadge(machineId, isActive) {
-  const rows = document.querySelectorAll("#machinesTableBody tr");
-  rows.forEach((row) => {
-    const idCell = row.querySelector("td:first-child strong");
-    if (idCell && idCell.textContent === machineId) {
-      const statusBadge = row.querySelector(".status-badge");
-      if (statusBadge) {
-        if (isActive) {
-          statusBadge.textContent = "Attivo";
-          statusBadge.className = "status-badge active";
+    
+    function performSearch() {
+        const searchId = $("#searchId").val().trim().toUpperCase();
+        const searchLocation = $("#searchLocation").val().trim().toLowerCase();
+        const searchStatus = $("#searchStatus").val();
+        
+        // Filtra le macchine in base ai criteri
+        let filteredMachines = allMachines.filter(function(machine) {
+            // Filtro per ID
+            if (searchId && machine.id !== searchId) {
+                return false;
+            }
+            
+            // Filtro per locazione
+            if (searchLocation && !machine.location.toLowerCase().includes(searchLocation)) {
+                return false;
+            }
+            
+            // Filtro per stato
+            if (searchStatus && machine.status !== searchStatus) {
+                return false;
+            }
+            
+            return true;
+        });
+        
+        displayMachines(filteredMachines);
+        
+        const resultsText = `Trovati ${filteredMachines.length} distributori su ${allMachines.length}`;
+        $("#searchResults").text(resultsText);
+        
+        if (filteredMachines.length === 0) {
+            showMessage("Nessun distributore trovato con i criteri specificati", "info");
         } else {
-          statusBadge.textContent = "Disattivo";
-          statusBadge.className = "status-badge inactive";
+            showMessage(`${filteredMachines.length} distributori trovati`, "success");
         }
-      }
     }
-  });
-}
-
-// Modifica distributore
-function editMachine(machineId) {
-  console.log("Modifica distributore:", machineId);
-  // In futuro, qui si aprirà un modal o si naviga a una pagina di modifica
-  showMessage(`Modifica distributore ${machineId} (funzione da implementare)`, "success");
-}
-
-// Visualizza stato completo distributore
-function viewMachineStatus(machineId) {
-  console.log("Visualizza stato distributore:", machineId);
-  // In futuro, qui si aprirà un modal o si naviga a una pagina di dettaglio
-  showMessage(`Visualizzazione stato distributore ${machineId} (funzione da implementare)`, "success");
-}
-
-// Elimina distributore
-function deleteMachine(machineId) {
-  if (confirm(`Sei sicuro di voler eliminare il distributore ${machineId}?`)) {
-    console.log("Elimina distributore:", machineId);
-
-    // In futuro, qui ci sarà la chiamata API
-    showMessage(`Distributore ${machineId} eliminato con successo!`, "success");
-
-    // Rimuovi riga dalla tabella
-    const rows = document.querySelectorAll("#machinesTableBody tr");
-    rows.forEach((row) => {
-      const idCell = row.querySelector("td:first-child strong");
-      if (idCell && idCell.textContent === machineId) {
-        row.remove();
-      }
-    });
-  }
-}
-
-// ===== GESTIONE ADDETTI MANUTENZIONE (technicians.html) =====
-
-// Form aggiunta addetto
-const addTechnicianForm = document.getElementById("addTechnicianForm");
-if (addTechnicianForm) {
-  addTechnicianForm.addEventListener("submit", (e) => {
-    e.preventDefault();
-
-    const techId = document.getElementById("techId").value.trim();
-    const techName = document.getElementById("techName").value.trim();
-    const techEmail = document.getElementById("techEmail").value.trim();
-    const techPhone = document.getElementById("techPhone").value.trim();
-    const techPassword = document.getElementById("techPassword").value;
-
-    if (!techId || !techName || !techEmail || !techPassword) {
-      showMessage("Compila tutti i campi obbligatori", "error");
-      return;
+    
+    function resetSearch() {
+        $("#searchForm")[0].reset();
+        $("#searchResults").text("");
+        
+        displayMachines(allMachines);
+        
+        showMessage("Visualizzazione di tutti i distributori", "info");
     }
-
-    // Validazione email
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(techEmail)) {
-      showMessage("Inserisci un'email valida", "error");
-      return;
+    
+    function displayMachines(machines) {
+        const $machinesList = $("#machinesList");
+        $machinesList.empty();
+        
+        if (machines.length === 0) {
+            $machinesList.html(`
+                <div style="text-align: center; padding: 3rem; color: #666;">
+                    <p style="font-size: 1.2rem;">Nessuna macchina trovata</p>
+                </div>
+            `);
+            return;
+        }
+        
+        machines.forEach(function(machine) {
+            const machineCard = createMachineCard(machine);
+            $machinesList.append(machineCard);
+        });
     }
+    
+    function createMachineCard(machine) {
+        let statusClass = "active";
+        if (machine.status === "Inattivo") {
+            statusClass = "inactive";
+        } 
+        // else if (machine.status === "Errore" || machine.status === "Guasto") {
+        //     statusClass = "error";
+        // }
 
-    // In futuro, qui ci sarà la chiamata API
-    console.log("Aggiunta addetto:", {
-      techId,
-      techName,
-      techEmail,
-      techPhone,
-    });
-
-    showMessage(`Addetto ${techName} (${techId}) aggiunto con successo!`, "success");
-
-    // Reset form
-    addTechnicianForm.reset();
-
-    // In futuro, qui si aggiornerà la tabella dinamicamente
-  });
-}
-
-// Modifica addetto
-function editTechnician(techId) {
-  console.log("Modifica addetto:", techId);
-  // In futuro, qui si aprirà un modal o si naviga a una pagina di modifica
-  showMessage(`Modifica addetto ${techId} (funzione da implementare)`, "success");
-}
-
-// Elimina addetto
-function deleteTechnician(techId) {
-  if (confirm(`Sei sicuro di voler eliminare l'addetto ${techId}?`)) {
-    console.log("Elimina addetto:", techId);
-
-    // In futuro, qui ci sarà la chiamata API
-    showMessage(`Addetto ${techId} eliminato con successo!`, "success");
-
-    // Rimuovi riga dalla tabella
-    const rows = document.querySelectorAll("#techniciansTableBody tr");
-    rows.forEach((row) => {
-      const idCell = row.querySelector("td:first-child strong");
-      if (idCell && idCell.textContent === techId) {
-        row.remove();
-      }
-    });
-  }
-}
-
-// ===== DASHBOARD (dashboard.html) =====
-
-// Aggiorna le statistiche (in futuro con dati reali da API)
-function updateDashboardStats() {
-  // Questo sarà implementato quando ci saranno le chiamate API
-  console.log("Aggiornamento statistiche dashboard...");
-}
-
-// Carica lo stato di tutte le macchine (in futuro con dati reali da API)
-function loadAllMachinesStatus() {
-  // Questo sarà implementato quando ci saranno le chiamate API
-  console.log("Caricamento stato macchine...");
-}
-
-// Inizializzazione
-document.addEventListener("DOMContentLoaded", () => {
-  console.log("Dashboard Manager caricata");
-
-  // Se siamo sulla dashboard, aggiorniamo i dati
-  if (document.querySelector(".machines-list")) {
-    updateDashboardStats();
-    loadAllMachinesStatus();
-  }
+        // barre delle forniture
+        let suppliesHtml = "";
+        machine.supplies.forEach(function(supply) {
+            let levelClass = "";
+            let percentageClass = "";
+            if (supply.level < 15) {
+                levelClass = "low";
+                percentageClass = "error";
+            } else if (supply.level < 50) {
+                levelClass = "medium";
+                percentageClass = "warning";
+            } else {
+                levelClass = "high";
+            }
+            
+            suppliesHtml += `
+                <div class="supply-item">
+                    <label>${supply.name}</label>
+                    <div class="progress-bar">
+                        <div class="progress-fill ${levelClass}" style="width: ${supply.level}%"></div>
+                    </div>
+                    <span class="percentage ${percentageClass}">${supply.level}%</span>
+                </div>
+            `;
+        });
+        
+        let statusHtml = "";
+        if (machine.faults.length === 0) {
+            statusHtml = `
+                <div class="machine-status-info">
+                    <span class="status-text">Nessun guasto rilevato</span>
+                </div>
+            `;
+        } else {
+            machine.faults.forEach(function(fault) {
+                let faultClass = "warning";
+                let faultIcon = "⚠";
+                
+                if (fault.type.toLowerCase().includes("errore") || 
+                    fault.type.toLowerCase().includes("critico")) {
+                    faultClass = "error";
+                    faultIcon = "❌";
+                }
+                
+                statusHtml += `
+                    <div class="machine-status-info">
+                        <span class="status-text ${faultClass}">
+                            ${faultIcon} ${fault.type}: ${fault.description}
+                        </span>
+                    </div>
+                `;
+            });
+        }
+        
+        const cardHtml = `
+            <div class="machine-card" data-machine-id="${machine.id}">
+                <div class="machine-header">
+                    <div class="machine-id">
+                        <span class="machine-icon">☕</span>
+                        <strong>${machine.id}</strong>
+                        <span class="machine-location">${machine.location}</span>
+                    </div>
+                    <div class="machine-status">
+                        <span class="status-badge ${statusClass}">${machine.status}</span>
+                    </div>
+                </div>
+                <div class="machine-body">
+                    <div class="supply-levels">
+                        ${suppliesHtml}
+                    </div>
+                    <div class="status-container">
+                        ${statusHtml}
+                    </div>
+                </div>
+            </div>
+        `;
+        
+        return cardHtml;
+    }
+    
+    function showMessage(text, type) {
+        const $message = $("#message");
+        $message.removeClass("success error info");
+        $message.addClass(type);
+        $message.text(text);
+        $message.fadeIn();
+        
+        setTimeout(function() {
+            $message.fadeOut();
+        }, 5000);
+    }
 });

@@ -1,22 +1,18 @@
 $(function () {
-    // Carica le macchine al caricamento della pagina
     loadMachines();
     
-    // Event handler per il pulsante di logout
     $("#logoutBtn").on("click", function() {
-        window.location.href = "/manager/login.html";
+        window.location.href = "../../manager/login.html";
     });
     
-    // Event handler per il form di aggiunta macchina
     $("#addMachineForm").on("submit", function(e) {
         e.preventDefault();
         addMachine();
     });
     
-    // Funzione per caricare le macchine dal file XML
     function loadMachines() {
         $.ajax({
-            url: "/xml/machinesStatus.xml",
+            url: "/xml/machines_status.xml",
             type: "GET",
             dataType: "xml",
             success: function(xml) {
@@ -47,7 +43,6 @@ $(function () {
                     return;
                 }
                 
-                // Popola la tabella con i dati
                 $machines.each(function() {
                     const id = $(this).attr("id");
                     const location = $(this).find("location").text();
@@ -55,7 +50,6 @@ $(function () {
                     const lastConnection = $(this).find("lastConnection").text();
                     const dispensedToday = $(this).find("dispensedToday").text();
                     
-                    // Formatta la data/ora
                     const lastConnectionFormatted = formatDateTime(lastConnection);
                     
                     // Determina la classe dello stato
@@ -68,11 +62,9 @@ $(function () {
                     //     statusClass = "error";
                     // }
                     
-                    // Determina se lo switch è attivo
                     const isActive = status === "Attivo";
                     const checkedAttr = isActive ? "checked" : "";
                     
-                    // Crea la riga della tabella
                     const rowHtml = `
                         <tr data-machine-id="${id}">
                             <td><strong>${id}</strong></td>
@@ -118,7 +110,7 @@ $(function () {
                 $("#machinesTableBody").html(`
                     <tr>
                         <td colspan="7" style="text-align: center; padding: 2rem; color: #d32f2f;">
-                            ⚠️ Errore nel caricamento dei dati
+                            Errore nel caricamento dei dati
                         </td>
                     </tr>
                 `);
@@ -126,7 +118,6 @@ $(function () {
         });
     }
     
-    // Funzione per formattare la data/ora
     function formatDateTime(isoString) {
         if (!isoString) return "-";
         
@@ -171,25 +162,26 @@ $(function () {
     }
     
     // Funzione per visualizzare lo stato di una macchina
+    // TODO: con server spring
     function viewMachine(machineId) {
         showMessage(`Visualizzazione stato della macchina ${machineId} (funzionalità da implementare)`, "info");
     }
     
     // Funzione per modificare una macchina
+    // TODO: con server spring
     function editMachine(machineId) {
         showMessage(`Modifica della macchina ${machineId} (funzionalità da implementare)`, "info");
     }
     
     // Funzione per eliminare una macchina
+    // TODO: con server spring
     function deleteMachine(machineId) {
         if (confirm(`Sei sicuro di voler eliminare la macchina ${machineId}?\n\nNOTA: L'eliminazione è temporanea e i dati torneranno al refresh della pagina.`)) {
             const $row = $(`tr[data-machine-id="${machineId}"]`);
             
-            // Animazione di fade out prima di rimuovere
             $row.fadeOut(400, function() {
                 $(this).remove();
                 
-                // Se non ci sono più righe, mostra il messaggio
                 if ($("#machinesTableBody tr").length === 0) {
                     $("#machinesTableBody").html(`
                         <tr>
@@ -222,7 +214,6 @@ $(function () {
         }
     }
     
-    // Funzione per aggiungere una nuova macchina
     function addMachine() {
         const machineId = $("#machineId").val().trim().toUpperCase();
         const location = $("#location").val().trim();
@@ -233,17 +224,14 @@ $(function () {
             return;
         }
         
-        // Controlla se l'ID esiste già
         if ($(`tr[data-machine-id="${machineId}"]`).length > 0) {
             showMessage(`La macchina con ID ${machineId} esiste già`, "error");
             return;
         }
         
-        // Crea la data/ora attuale
         const now = new Date();
         const lastConnectionFormatted = formatDateTime(now.toISOString());
         
-        // Crea la nuova riga (macchina inizialmente attiva con 0 erogazioni)
         const rowHtml = `
             <tr data-machine-id="${machineId}" class="new-row">
                 <td><strong>${machineId}</strong></td>
@@ -278,7 +266,6 @@ $(function () {
         // Rimuove il messaggio "Nessuna macchina presente" se esiste
         $("#machinesTableBody").find('td[colspan="7"]').closest('tr').remove();
         
-        // Aggiunge la nuova riga alla tabella con animazione
         const $newRow = $(rowHtml);
         $newRow.hide();
         $("#machinesTableBody").append($newRow);
@@ -288,25 +275,28 @@ $(function () {
         attachButtonHandlers();
         attachToggleHandlers();
         
-        // Mostra messaggio di successo
         showMessage(`Macchina ${machineId} aggiunta con successo! (I dati saranno persi al refresh della pagina)`, "success");
         
-        // Reset del form
         $("#addMachineForm")[0].reset();
         
-        // Scroll alla tabella per vedere la nuova macchina
         $('html, body').animate({
             scrollTop: $("#machinesTableBody").offset().top - 100
         }, 500);
     }
     
-    // Funzione per mostrare messaggi
     function showMessage(text, type) {
         const $message = $("#message");
         $message.removeClass("success error info");
         $message.addClass(type);
         $message.text(text);
         $message.fadeIn();
+
+        // Solo per i messaggi di errore, esegui l'animazione di scroll
+        if (type === "error") {
+            $("html, body").animate({
+                scrollTop: $message.offset().top - 20,
+            }, 300);
+        }
         
         setTimeout(function() {
             $message.fadeOut();

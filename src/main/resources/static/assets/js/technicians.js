@@ -1,19 +1,15 @@
 $(function () {
-    // Carica i tecnici al caricamento della pagina
     loadTechnicians();
     
-    // Event handler per il pulsante di logout
     $("#logoutBtn").on("click", function() {
         window.location.href = "/manager/login.html";
     });
     
-    // Event handler per il form di aggiunta tecnico
     $("#addTechnicianForm").on("submit", function(e) {
         e.preventDefault();
         addTechnician();
     });
     
-    // Funzione per caricare i tecnici dal file XML
     function loadTechnicians() {
         $.ajax({
             url: "/xml/technicians_status.xml",
@@ -29,11 +25,9 @@ $(function () {
                     return;
                 }
                 
-                // Svuota la tabella
                 const $tbody = $("#techniciansTableBody");
                 $tbody.empty();
                 
-                // Conta i tecnici
                 const $technicians = $response.find("tech");
                 
                 if ($technicians.length === 0) {
@@ -47,7 +41,6 @@ $(function () {
                     return;
                 }
                 
-                // Popola la tabella con i dati
                 $technicians.each(function() {
                     const id = $(this).attr("id");
                     const nome = $(this).find("nome").text();
@@ -56,10 +49,8 @@ $(function () {
                     const telefono = $(this).find("n_telefono").text();
                     const dataRegistrazione = $(this).find("data_registrazione").text();
                     
-                    // Formatta la data
                     const dataFormattata = formatDate(dataRegistrazione);
                     
-                    // Crea la riga della tabella
                     const rowHtml = `
                         <tr data-tech-id="${id}">
                             <td><strong>${id}</strong></td>
@@ -86,7 +77,6 @@ $(function () {
                     $tbody.append(rowHtml);
                 });
                 
-                // Aggiungi event handlers per i pulsanti
                 attachButtonHandlers();
                 
                 showMessage(`${$technicians.length} tecnici caricati con successo`, "success");
@@ -96,7 +86,7 @@ $(function () {
                 $("#techniciansTableBody").html(`
                     <tr>
                         <td colspan="6" style="text-align: center; padding: 2rem; color: #d32f2f;">
-                            ⚠️ Errore nel caricamento dei dati
+                            Errore nel caricamento dei dati
                         </td>
                     </tr>
                 `);
@@ -104,7 +94,6 @@ $(function () {
         });
     }
     
-    // Funzione per formattare la data
     function formatDate(isoString) {
         if (!isoString) return "-";
         
@@ -116,7 +105,6 @@ $(function () {
         return `${day}/${month}/${year}`;
     }
     
-    // Funzione per aggiungere event handlers ai pulsanti
     function attachButtonHandlers() {
         $(".btn-view").off("click").on("click", function() {
             const techId = $(this).data("tech-id");
@@ -135,25 +123,26 @@ $(function () {
     }
     
     // Funzione per visualizzare lo stato di un tecnico
+    // TODO: fare con spring
     function viewTechnician(techId) {
         showMessage(`Visualizzazione stato del tecnico ${techId} (funzionalità da implementare)`, "info");
     }
     
     // Funzione per modificare un tecnico
+    // TODO: fare con spring
     function editTechnician(techId) {
         showMessage(`Modifica del tecnico ${techId} (funzionalità da implementare)`, "info");
     }
     
     // Funzione per eliminare un tecnico
+    // TODO: fare con spring
     function deleteTechnician(techId) {
         if (confirm(`Sei sicuro di voler eliminare il tecnico ${techId}?\n\nNOTA: L'eliminazione è temporanea e i dati torneranno al refresh della pagina.`)) {
             const $row = $(`tr[data-tech-id="${techId}"]`);
             
-            // Animazione di fade out prima di rimuovere
             $row.fadeOut(400, function() {
                 $(this).remove();
                 
-                // Se non ci sono più righe, mostra il messaggio
                 if ($("#techniciansTableBody tr").length === 0) {
                     $("#techniciansTableBody").html(`
                         <tr>
@@ -169,7 +158,6 @@ $(function () {
         }
     }
     
-    // Funzione per aggiungere un nuovo tecnico
     // TODO Sarà poi fatta tramite richieste al controller/db
     function addTechnician() {
         const techId = $("#techId").val().trim().toUpperCase();
@@ -213,11 +201,9 @@ $(function () {
             return;
         }
         
-        // Crea la data di registrazione (oggi)
         const today = new Date();
         const dataFormattata = formatDate(today.toISOString());
         
-        // Crea la nuova riga
         const rowHtml = `
             <tr data-tech-id="${techId}" class="new-row">
                 <td><strong>${techId}</strong></td>
@@ -244,34 +230,35 @@ $(function () {
         // Rimuove il messaggio "Nessun tecnico presente" se esiste
         $("#techniciansTableBody").find('td[colspan="6"]').closest('tr').remove();
         
-        // Aggiunge la nuova riga alla tabella con animazione
         const $newRow = $(rowHtml);
         $newRow.hide();
         $("#techniciansTableBody").append($newRow);
         $newRow.fadeIn(600);
         
-        // Aggiungi event handlers per i pulsanti della nuova riga
         attachButtonHandlers();
         
-        // Mostra messaggio di successo
         showMessage(`Tecnico ${techId} aggiunto con successo! (I dati saranno persi al refresh della pagina)`, "success");
         
-        // Reset del form
         $("#addTechnicianForm")[0].reset();
         
-        // Scroll alla tabella per vedere il nuovo tecnico
         $('html, body').animate({
             scrollTop: $("#techniciansTableBody").offset().top - 100
         }, 500);
     }
     
-    // Funzione per mostrare messaggi
     function showMessage(text, type) {
         const $message = $("#message");
         $message.removeClass("success error info");
         $message.addClass(type);
         $message.text(text);
         $message.fadeIn();
+
+        // Solo per i messaggi di errore, esegui l'animazione di scroll
+        if (type === "error") {
+            $("html, body").animate({
+                scrollTop: $message.offset().top - 20,
+            }, 300);
+        }
         
         setTimeout(function() {
             $message.fadeOut();

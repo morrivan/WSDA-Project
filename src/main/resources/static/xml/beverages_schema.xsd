@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:bev="http://www.coffeesystem.unipa.it/beverages"
+           targetNamespace="http://www.coffeesystem.unipa.it/beverages"
+           elementFormDefault="qualified">
+
+    <!-- Elemento radice -->
+    <xs:element name="beveragesResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="beverages" type="bev:BeveragesType" minOccurs="0"/>
+                <xs:element name="message" type="xs:string" minOccurs="0"/>
+            </xs:sequence>
+            <xs:attribute name="success" type="xs:boolean" use="required"/>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- Tipo per la lista delle bevande -->
+    <xs:complexType name="BeveragesType">
+        <xs:sequence>
+            <xs:element name="beverage" type="bev:BeverageType" minOccurs="0" maxOccurs="unbounded"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <!-- Tipo per la singola bevanda -->
+    <xs:complexType name="BeverageType">
+        <xs:sequence>
+            <xs:element name="name" type="xs:string"/>
+            <xs:element name="icon" type="xs:string"/>
+            <xs:element name="price" type="xs:decimal"/>
+        </xs:sequence>
+        <xs:attribute name="id" type="xs:string" use="required"/>
+    </xs:complexType>
+
+</xs:schema>

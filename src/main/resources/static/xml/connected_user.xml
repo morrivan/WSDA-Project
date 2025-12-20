@@ -2,10 +2,11 @@
 <userResponse success="true" 
               xmlns="http://www.coffeesystem.unipa.it/users"
               xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-              xsi:schemaLocation="http://www.coffeesystem.unipa.it/users user_schema.xsd">
+              xsi:schemaLocation="http://www.coffeesystem.unipa.it/users connected_user_schema.xsd">
   <user id="CA8127">
     <name>Enrico</name>
-    <surname>Lagranti</surname>
+    <surname>Trapani</surname>
+    <email>enrico.trapani@example.com</email>
     <credito>15.50</credito>
   </user>
 </userResponse>

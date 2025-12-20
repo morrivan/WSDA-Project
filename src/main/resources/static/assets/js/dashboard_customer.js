@@ -1,175 +1,185 @@
-// Stato dell'applicazione
-let currentCredit = 8.5; // Valore fittizio
-let isConnected = false;
-let connectedDistributorId = null;
-let selectedRechargeAmount = 0;
+$(function () {
+  let userData = null;
+  let connectedDistributor = null;
+  let selectedAmount = null;
 
-// Elementi DOM
-const statusIndicator = document.getElementById("statusIndicator");
-const statusTitle = document.getElementById("statusTitle");
-const statusSubtitle = document.getElementById("statusSubtitle");
-const connectionForm = document.getElementById("connectionForm");
-const disconnectSection = document.getElementById("disconnectSection");
-const distributorIdInput = document.getElementById("distributorId");
-const connectBtn = document.getElementById("connectBtn");
-const disconnectBtn = document.getElementById("disconnectBtn");
-const rechargeOptions = document.querySelectorAll(".recharge-option");
-const customAmountInput = document.getElementById("customAmount");
-const rechargeBtn = document.getElementById("rechargeBtn");
-const creditDisplay = document.getElementById("credit");
-const messageDiv = document.getElementById("message");
-const logoutBtn = document.getElementById("logoutBtn");
+  function showMessage(text, type = "info", duration = 0) {
+    $("#message")
+      .removeClass("show success error info")
+      .addClass("show " + type)
+      .html(text);
 
-// Gestione connessione distributore
-connectBtn.addEventListener("click", function () {
-  const distributorId = distributorIdInput.value.trim().toUpperCase();
+    // Scroll animato verso il messaggio
+    $("html, body").animate(
+      {
+        scrollTop: $("#message").offset().top - 20,
+      },
+      300
+    );
 
-  if (!distributorId) {
-    showMessage("Inserisci un ID distributore valido", "error");
-    return;
+    // Se duration > 0, nascondi il messaggio dopo il tempo specificato
+    if (duration > 0) {
+      setTimeout(function () {
+        $("#message").removeClass("show");
+      }, duration);
+    }
   }
 
-  // Simula connessione
-  isConnected = true;
-  connectedDistributorId = distributorId;
+  // richiesta per il file xml
+  $.ajax({
+    url: "/xml/connected_user.xml",
+    type: "GET",
+    dataType: "xml",
+    success: function (xml) {
+      const $response = $(xml).find("userResponse");
+      console.log($response.attr("success"))
+      const success = $response.attr("success") === "true";
 
-  // Aggiorna UI
-  updateConnectionStatus();
-  showMessage(`Connesso al distributore ${distributorId}`, "success");
+      if (!success) {
+        const message = $response.find("message").text();
+        console.log(message || "Errore: Nessun utente trovato");
+        return;
+      }
 
-  // Pulisci input
-  distributorIdInput.value = "";
-});
+      const $user = $response.find("user");
+      const id = $user.attr("id");
+      const nome = $user.find("name").text();
+      const cognome = $user.find("surname").text();
+      const credito = $user.find("credito").text();
 
-disconnectBtn.addEventListener("click", function () {
-  // Simula disconnessione
-  const oldId = connectedDistributorId;
-  isConnected = false;
-  connectedDistributorId = null;
+      userData = {
+        id : id,
+        nome : nome,
+        cognome : cognome,
+        credito : parseFloat(credito),
+      }
 
-  // Aggiorna UI
-  updateConnectionStatus();
-  showMessage(`Disconnesso dal distributore ${oldId}`, "info");
-});
+      console.log(userData)
 
-function updateConnectionStatus() {
-  if (isConnected) {
-    statusIndicator.classList.add("connected");
-    statusTitle.textContent = `Connesso a ${connectedDistributorId}`;
-    statusSubtitle.textContent =
-      "Puoi ora effettuare acquisti dal distributore";
-    connectionForm.classList.add("hidden");
-    disconnectSection.classList.remove("hidden");
-  } else {
-    statusIndicator.classList.remove("connected");
-    statusTitle.textContent = "Non connesso";
-    statusSubtitle.textContent =
-      "Inserisci l'ID di un distributore per connetterti";
-    connectionForm.classList.remove("hidden");
-    disconnectSection.classList.add("hidden");
-  }
-}
-
-// Gestione ricarica credito
-rechargeOptions.forEach((option) => {
-  option.addEventListener("click", function () {
-    // Rimuovi selezione precedente
-    rechargeOptions.forEach((opt) => opt.classList.remove("selected"));
-
-    // Seleziona questa opzione
-    this.classList.add("selected");
-    selectedRechargeAmount = parseFloat(this.dataset.amount);
-
-    // Pulisci importo personalizzato
-    customAmountInput.value = "";
-
-    // Aggiorna pulsante
-    updateRechargeButton();
+      updateUI(userData);
+    },
   });
-});
 
-customAmountInput.addEventListener("input", function () {
-  // Rimuovi selezione opzioni predefinite
-  rechargeOptions.forEach((opt) => opt.classList.remove("selected"));
-
-  // Aggiorna importo selezionato
-  const customValue = parseFloat(this.value);
-  selectedRechargeAmount = customValue > 0 ? customValue : 0;
-
-  // Aggiorna pulsante
-  updateRechargeButton();
-});
-
-function updateRechargeButton() {
-  if (selectedRechargeAmount > 0) {
-    rechargeBtn.disabled = false;
-    rechargeBtn.textContent = `Ricarica € ${selectedRechargeAmount.toFixed(2)}`;
-  } else {
-    rechargeBtn.disabled = true;
-    rechargeBtn.textContent = "Seleziona un importo";
-  }
-}
-
-rechargeBtn.addEventListener("click", function () {
-  if (selectedRechargeAmount <= 0) {
-    return;
+  function updateUI(userData) {
+    if(userData) {
+      $("#customerId").text(`#${userData.id}`)
+      $("#username").text(`${userData.nome} ${userData.cognome}`)
+      $("#credit").text(`€${userData.credito.toFixed(2)}`)
+    }
   }
 
-  // Simula ricarica
-  currentCredit += selectedRechargeAmount;
-  creditDisplay.textContent = `€ ${currentCredit.toFixed(2)}`;
+  // Gestione connessione al distributore
+  $("#distributor-form").on("submit", function(e) {
+    e.preventDefault();
+    const distributorId = $("#distributorId").val().trim();
+    
+    if (distributorId) {
 
-  // Mostra messaggio successo
-  showMessage(
-    `Ricarica di € ${selectedRechargeAmount.toFixed(
-      2
-    )} effettuata con successo!`,
-    "success"
-  );
+      connectedDistributor = distributorId;
+      
+      showMessage(`Connesso al distributore <strong>${distributorId}</strong>`, "success", 4000);
+      
+      updateConnectionStatus(true, distributorId);
+      
+      // TODO: In futuro, qui invieremo la comunicazione al backend
+      // ajax
+    }
+  });
 
-  // Reset selezione
-  rechargeOptions.forEach((opt) => opt.classList.remove("selected"));
-  customAmountInput.value = "";
-  selectedRechargeAmount = 0;
-  updateRechargeButton();
-});
+  // Gestione disconnessione dal distributore
+  $("#disconnectBtn").on("click", function() {
+    if (connectedDistributor) {
+      const distributorId = connectedDistributor;
+      
+      showMessage(`Disconnesso dal distributore <strong>${distributorId}</strong>`, "info", 4000);
+      
+      connectedDistributor = null;
+      
+      updateConnectionStatus(false);
+      
+      // TODO: In futuro, qui invieremo la comunicazione al backend
+      // ajax
+    }
+  });
 
-// Gestione logout
-logoutBtn.addEventListener("click", function () {
-  if (confirm("Sei sicuro di voler uscire?")) {
-    // In futuro, qui ci sarà il redirect alla pagina di login
-    showMessage("Logout effettuato. Redirect alla pagina di login...", "info");
-    setTimeout(() => {
-      window.location.href = "login.html";
-    }, 1500);
+  function updateConnectionStatus(isConnected, distributorId = null) {
+    if (isConnected) {
+      $("#statusIndicator").addClass("connected");
+      $("#statusTitle").text("Connesso");
+      $("#statusSubtitle").text(`Distributore: ${distributorId}`);
+      $("#connectionForm").addClass("hidden");
+      $("#disconnectSection").removeClass("hidden");
+      $("#distributorId").val(""); // toglie ciò che era stato inserito nel form
+    } else {
+      $("#statusIndicator").removeClass("connected");
+      $("#statusTitle").text("Non connesso");
+      $("#statusSubtitle").text("Inserisci l'ID di un distributore per connetterti");
+      $("#connectionForm").removeClass("hidden");
+      $("#disconnectSection").addClass("hidden");
+    }
   }
-});
 
-// Funzione per mostrare messaggi
-function showMessage(text, type = "info") {
-  messageDiv.textContent = text;
-  messageDiv.className = `message ${type} show`;
+  $(".recharge-option").on("click", function() {
+    $(".recharge-option").removeClass("selected");
+    
+    $(this).addClass("selected");
+    
+    selectedAmount = parseFloat($(this).data("amount"));
+    
+    $("#customAmount").val("");
+    
+    updateRechargeButton(selectedAmount);
+  });
 
-  setTimeout(() => {
-    messageDiv.classList.remove("show");
-  }, 5000);
-}
+  $("#customAmount").on("input", function() {
+    const customValue = parseFloat($(this).val());
+    
+    if (customValue && customValue > 0) {
+      $(".recharge-option").removeClass("selected");
+      
+      selectedAmount = customValue;
+      
+      updateRechargeButton(selectedAmount);
+    } else {
+      selectedAmount = null;
+      updateRechargeButton(null);
+    }
+  });
 
-// Inizializzazione
-updateConnectionStatus();
-updateRechargeButton();
-
-// Validazione input distributore (solo maiuscole e numeri)
-distributorIdInput.addEventListener("input", function (e) {
-  this.value = this.value.toUpperCase().replace(/[^A-Z0-9]/g, "");
-});
-
-// Validazione importo personalizzato
-customAmountInput.addEventListener("input", function () {
-  const value = parseFloat(this.value);
-  if (value > 200) {
-    this.value = 200;
-  } else if (value < 0) {
-    this.value = 0;
+  function updateRechargeButton(amount) {
+    if (amount && amount > 0) {
+      $("#rechargeBtn").prop("disabled", false);
+      $("#rechargeBtn").text(`Ricarica €${amount.toFixed(2)}`);
+    } else {
+      $("#rechargeBtn").prop("disabled", true);
+      $("#rechargeBtn").text("Seleziona un importo");
+    }
   }
+
+  $("#rechargeBtn").on("click", function() {
+    if (selectedAmount && selectedAmount > 0 && userData) {
+      userData.credito += selectedAmount;
+      
+      showMessage(
+        `Ricarica di <strong>€${selectedAmount.toFixed(2)}</strong> eseguita correttamente!`,
+        "success",
+        4000
+      );
+      
+      $("#credit").text(`€${userData.credito.toFixed(2)}`);
+      
+      $(".recharge-option").removeClass("selected");
+      $("#customAmount").val("");
+      selectedAmount = null;
+      updateRechargeButton(null);
+      
+      // TODO: In futuro, qui invieremo la comunicazione al backend
+      // ajax
+    }
+  });
+
+  $("#logoutBtn").on("click", function() {
+    window.location.href = "/customer/login.html";
+  });
+
 });
