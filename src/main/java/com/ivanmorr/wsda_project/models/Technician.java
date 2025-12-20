@@ -9,8 +9,9 @@ import jakarta.validation.constraints.NotBlank;
 public class Technician {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    // @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(length = 10)
+    private String id;
 
     @NotBlank
     @Column(nullable = false)
@@ -31,17 +32,17 @@ public class Technician {
     @Column(nullable = false)
     private boolean active = true;
 
-
     // Costruttori
-    public Technician() {}
+    public Technician() {
+    }
 
     // Getter e setter
 
-    public Long getId() {
+    public String getId() {
         return id;
     }
 
-    public void setId(Long id) {
+    public void setId(String id) {
         this.id = id;
     }
 

@@ -73,6 +73,20 @@ public class Distributor {
         this.lastConnection = lastConnection;
     }
 
+    public List<DistributorSupply> getSupplies() {
+        return supplies;
+    }
 
+    public void setSupplies(List<DistributorSupply> supplies) {
+        this.supplies = supplies;
+    }
+
+    public List<Fault> getFaults() {
+        return faults;
+    }
+
+    public void setFaults(List<Fault> faults) {
+        this.faults = faults;
+    }
 
 }

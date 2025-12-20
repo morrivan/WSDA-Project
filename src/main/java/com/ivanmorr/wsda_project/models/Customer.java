@@ -11,8 +11,9 @@ import java.time.LocalDateTime;
 public class Customer {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    // @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(length = 10)
+    private String id; // es C001, C002, C002
 
     @NotBlank
     @Column(nullable = false)
@@ -41,11 +42,11 @@ public class Customer {
     private LocalDateTime connectedAt;
 
     // Metodi getter e setter
-    public Long getId() {
+    public String getId() {
         return id;
     }
 
-    public void setId(Long id) {
+    public void setId(String id) {
         this.id = id;
     }
 
@@ -87,5 +88,21 @@ public class Customer {
 
     public void setCredito(BigDecimal credito) {
         this.credito = credito;
+    }
+
+    public Distributor getConnectedDistributor() {
+        return connectedDistributor;
+    }
+
+    public void getConnectedDistributor(Distributor connectedDistributor) {
+        this.connectedDistributor = connectedDistributor;
+    }
+
+    public LocalDateTime getConnectedAt() {
+        return connectedAt;
+    }
+
+    public void setConnectedAt(LocalDateTime connectedAt) {
+        this.connectedAt = connectedAt;
     }
 }

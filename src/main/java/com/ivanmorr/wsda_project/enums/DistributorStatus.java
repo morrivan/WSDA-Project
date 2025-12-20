@@ -6,13 +6,13 @@ public enum DistributorStatus {
     SUSPENDED("In Manutenzione"),
     FAULT("Guasto");
 
-    private final String DisplayName;
+    private final String displayName;
 
     DistributorStatus(String displayName) {
-        this.DisplayName = displayName;
+        this.displayName = displayName;
     }
 
     public String getDisplayName() {
-        return DisplayName;
+        return displayName;
     }
 }

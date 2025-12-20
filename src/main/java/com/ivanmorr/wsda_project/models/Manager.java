@@ -10,7 +10,7 @@ public class Manager {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private long id;
+    private Long id;
 
     @NotBlank
     @Column(nullable = false)
@@ -29,15 +29,16 @@ public class Manager {
     private String password;
 
     // Costruttori
-    public Manager() {}
+    public Manager() {
+    }
 
     // Metodi getter e setter
 
-    public long getId() {
+    public Long getId() {
         return id;
     }
 
-    public void setId(long id) {
+    public void setId(Long id) {
         this.id = id;
     }
 
@@ -53,7 +54,7 @@ public class Manager {
         return surname;
     }
 
-    public  void setSurname(String surname) {
+    public void setSurname(String surname) {
         this.surname = surname;
     }
 
