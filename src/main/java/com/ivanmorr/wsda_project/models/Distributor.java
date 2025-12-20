@@ -1,4 +1,4 @@
-package com.ivanmorr.wsda_project.model;
+package com.ivanmorr.wsda_project.models;
 
 import com.ivanmorr.wsda_project.enums.DistributorStatus;
 import jakarta.persistence.*;

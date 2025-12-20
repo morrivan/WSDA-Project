@@ -1,12 +1,13 @@
-package com.ivanmorr.wsda_project.model;
+package com.ivanmorr.wsda_project.models;
 
 import jakarta.persistence.*;
-import jakarta.validation.constraints.Email;
-import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.*;
+
+import java.math.BigDecimal;
 
 @Entity
-@Table(name = "technicians")
-public class Technician {
+@Table(name = "customers")
+public class Customer {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -28,15 +29,10 @@ public class Technician {
     @Column(nullable = false)
     private String password;
 
-    @Column(nullable = false)
-    private boolean active = true;
+    @Column(nullable = false, precision = 10, scale = 2)
+    private BigDecimal credito = BigDecimal.ZERO;
 
-
-    // Costruttori
-    public Technician() {}
-
-    // Getter e setter
-
+    // Metodi getter e setter
     public Long getId() {
         return id;
     }
@@ -77,12 +73,11 @@ public class Technician {
         this.password = password;
     }
 
-    public boolean isActive() {
-        return active;
+    public BigDecimal getCredito() {
+        return credito;
     }
 
-    public void setActive(boolean active) {
-        this.active = active;
+    public void setCredito(BigDecimal credito) {
+        this.credito = credito;
     }
-
 }

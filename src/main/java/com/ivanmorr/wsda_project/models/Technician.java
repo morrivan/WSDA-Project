@@ -1,16 +1,16 @@
-package com.ivanmorr.wsda_project.model;
+package com.ivanmorr.wsda_project.models;
 
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 
 @Entity
-@Table(name = "managers")
-public class Manager {
+@Table(name = "technicians")
+public class Technician {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private long id;
+    private Long id;
 
     @NotBlank
     @Column(nullable = false)
@@ -28,16 +28,20 @@ public class Manager {
     @Column(nullable = false)
     private String password;
 
+    @Column(nullable = false)
+    private boolean active = true;
+
+
     // Costruttori
-    public Manager() {}
+    public Technician() {}
 
-    // Metodi getter e setter
+    // Getter e setter
 
-    public long getId() {
+    public Long getId() {
         return id;
     }
 
-    public void setId(long id) {
+    public void setId(Long id) {
         this.id = id;
     }
 
@@ -53,7 +57,7 @@ public class Manager {
         return surname;
     }
 
-    public  void setSurname(String surname) {
+    public void setSurname(String surname) {
         this.surname = surname;
     }
 
@@ -71,6 +75,14 @@ public class Manager {
 
     public void setPassword(String password) {
         this.password = password;
+    }
+
+    public boolean isActive() {
+        return active;
+    }
+
+    public void setActive(boolean active) {
+        this.active = active;
     }
 
 }
