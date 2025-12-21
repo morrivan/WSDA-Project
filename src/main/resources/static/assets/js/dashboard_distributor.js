@@ -93,9 +93,9 @@ $(function () {
 
   function checkConnectedUser() {
     $.ajax({
-      // url: `/api/distributor/${DISTRIBUTOR_ID}/connected-user`, // URL futuro
+      url: `/api/distributor/${DISTRIBUTOR_ID}/connected-user`, // URL futuro
       // Per ora usa ancora il file statico:
-      url: "/xml/connected_user.xml",
+      // url: "/xml/connected_user.xml",
       type: "GET",
       dataType: "xml",
       success: function (xml) {
@@ -236,7 +236,9 @@ $(function () {
     }
 
     $("#message").removeClass("show error").addClass("hidden");
-    console.log(`Utente connesso a ${DISTRIBUTOR_ID}: ${user.name} ${user.surname}. Credito: ${credit}`);
+    console.log(
+      `Utente connesso: ${user.name} ${user.surname}. Credito disponibile: ${credit}`
+    );
   }
 
   function showNoUserConnected() {
