@@ -1,12 +1,28 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="it">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Schermo Distributore - Coffee cApp UniPa</title>
-    <link rel="icon" type="image/x-icon" href="/assets/icons/favicon.png"/>
+    <link rel="icon" type="image/x-icon" href="/assets/icons/favicon.png" />
     <link rel="stylesheet" href="/assets/css/distributor.css" />
     <script src="/assets/js/jquery-3.7.1.min.js"></script>
+
+    <!-- Script per prendere il'ID del distributore da mostrare dall'URL -->
+    <script>
+      // Estrai l'ID del distributore dall'URL
+      const urlParams = new URLSearchParams(window.location.search);
+      window.DISTRIBUTOR_ID = urlParams.get("id") || "D001";
+      // Mostra l'ID nel header
+      document.addEventListener("DOMContentLoaded", function () {
+        const subtitle = document.querySelector(".subtitle");
+        if (subtitle) {
+          subtitle.textContent = `Distributore ${window.DISTRIBUTOR_ID}`;
+        }
+      });
+      console.log("ID Distributore:", DISTRIBUTOR_ID);
+    </script>
+
     <script src="/assets/js/dashboard_distributor.js"></script>
   </head>
   <body>
@@ -44,7 +60,7 @@
       <div class="distributor-content">
         <div id="message" class="message"></div>
         <div id="dispensing-message" class="message dispensing hidden"></div>
-        
+
         <!-- Barra di caricamento erogazione -->
         <div id="dispensing-progress" class="dispensing-progress hidden">
           <div class="progress-label">Erogazione in corso...</div>

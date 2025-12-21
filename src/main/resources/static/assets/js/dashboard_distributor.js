@@ -7,17 +7,38 @@ $(function () {
   let sugarAmount = 0;
   let isDispensing = false; // Flag per indicare se l'erogazione è in corso
 
+  // IMPORTANTRE: usa la variabile DISTRIBUTOR_ID definita nell'html
+  const DISTRIBUTOR_ID = window.DISTRIBUTOR_ID || "D001";
+
+  console.log("JS: Dashboard distributore:", DISTRIBUTOR_ID);
+
   // Intervallo di polling per verificare l'utente connesso (ogni 15 secondi)
   const POLLING_INTERVAL = 15000;
 
   loadBeverages();
 
   // simula un tempo di attesa prima che si collega un utente
-  setTimeout(checkConnectedUser,2000)
+  setTimeout(checkConnectedUser, 2000);
   setInterval(checkConnectedUser, POLLING_INTERVAL);
+
+  // TODO: Da implementare nel servizio di monitoraggio
+  function sendHeartbeat() {
+    $.ajax({
+      url: `/api/monitoring/heartbeat/${DISTRIBUTOR_ID}`,
+      type: "POST",
+      success: function () {
+        console.log(`Heartbeat inviato per ${DISTRIBUTOR_ID}`);
+      },
+      error: function (xhr, status, error) {
+        console.error("Errore invio heartbeat:", error);
+      },
+    });
+  }
 
   function loadBeverages() {
     $.ajax({
+      // url: `/api/distributor/${DISTRIBUTOR_ID}/beverages`, // URL futuro
+      // Per ora usa ancora il file statico:
       url: "/xml/beverages.xml",
       type: "GET",
       dataType: "xml",
@@ -50,7 +71,9 @@ $(function () {
         const price = parseFloat($(this).find("price").text());
 
         const beverageCard = `
-          <div class="beverage-card" data-beverage="${id}" data-price="${price.toFixed(2)}">
+          <div class="beverage-card" data-beverage="${id}" data-price="${price.toFixed(
+          2
+        )}">
             <div class="beverage-icon">${icon}</div>
             <div class="beverage-name">${name}</div>
             <div class="beverage-price">€ ${price.toFixed(2)}</div>
@@ -70,6 +93,8 @@ $(function () {
 
   function checkConnectedUser() {
     $.ajax({
+      // url: `/api/distributor/${DISTRIBUTOR_ID}/connected-user`, // URL futuro
+      // Per ora usa ancora il file statico:
       url: "/xml/connected_user.xml",
       type: "GET",
       dataType: "xml",
@@ -132,10 +157,7 @@ $(function () {
 
   // per mostrare il messaggio riguardante l'erogazione della bevanda
   function showDispensingMessage(text, duration = 4000) {
-    $("#dispensing-message")
-      .removeClass("hidden")
-      .addClass("show")
-      .html(text);
+    $("#dispensing-message").removeClass("hidden").addClass("show").html(text);
 
     $("html, body").animate(
       {
@@ -156,11 +178,11 @@ $(function () {
     const $progress = $("#dispensing-progress");
     const $fill = $("#progressBarFill");
     const $time = $("#progressTime");
-    
+
     // Mostra la barra
     $progress.removeClass("hidden");
     $fill.css("width", "0%");
-    
+
     // Scroll verso la barra
     $("html, body").animate(
       {
@@ -168,28 +190,31 @@ $(function () {
       },
       300
     );
-    
+
     const startTime = Date.now();
     const totalSeconds = Math.ceil(durationMs / 1000);
-    
+
     // Aggiorna la barra ogni 100ms
-    const intervalId = setInterval(function() {
+    const intervalId = setInterval(function () {
       const elapsed = Date.now() - startTime;
       const progress = Math.min((elapsed / durationMs) * 100, 100);
-      const remainingSeconds = Math.max(0, Math.ceil((durationMs - elapsed) / 1000));
-      
+      const remainingSeconds = Math.max(
+        0,
+        Math.ceil((durationMs - elapsed) / 1000)
+      );
+
       $fill.css("width", progress + "%");
       $time.text(remainingSeconds + "s rimanenti");
-      
+
       if (elapsed >= durationMs) {
         clearInterval(intervalId);
         $time.text("Completato!");
-        
+
         // Nascondi la barra dopo un breve ritardo
-        setTimeout(function() {
+        setTimeout(function () {
           $progress.addClass("hidden");
           $fill.css("width", "0%");
-          
+
           // Esegui il callback se fornito
           if (typeof onComplete === "function") {
             onComplete();
@@ -211,7 +236,7 @@ $(function () {
     }
 
     $("#message").removeClass("show error").addClass("hidden");
-    console.log(`Utente connesso: ${user.name} ${user.surname}. Credito disponibile: ${credit}`)
+    console.log(`Utente connesso a ${DISTRIBUTOR_ID}: ${user.name} ${user.surname}. Credito: ${credit}`);
   }
 
   function showNoUserConnected() {
@@ -235,7 +260,11 @@ $(function () {
 
   $("#beveragesGrid").on("click", ".beverage-card", function () {
     if (!currentUser) {
-      showMessage("Nessun utente connesso. Avvicina la tessera al lettore.", "error", 3000);
+      showMessage(
+        "Nessun utente connesso. Avvicina la tessera al lettore.",
+        "error",
+        3000
+      );
       return;
     }
 
@@ -287,8 +316,12 @@ $(function () {
     if (currentCredit < selectedPrice) {
       showMessage(
         "<strong>Credito insufficiente!</strong><br>" +
-          "Credito disponibile: € " + currentCredit.toFixed(2) + "<br>" +
-          "Costo bevanda: € " + selectedPrice.toFixed(2) + "<br>" +
+          "Credito disponibile: € " +
+          currentCredit.toFixed(2) +
+          "<br>" +
+          "Costo bevanda: € " +
+          selectedPrice.toFixed(2) +
+          "<br>" +
           "Ricarica il tuo credito per continuare.",
         "error",
         5000
@@ -314,11 +347,17 @@ $(function () {
     $(".sugar-section").addClass("disabled");
 
     // Mostra la barra di caricamento
-    showDispensingProgress(dispensingTime, function() {
+    showDispensingProgress(dispensingTime, function () {
       // Callback eseguito al completamento dell'erogazione
       showDispensingMessage(
-        "<strong>" + beverageName + "</strong> erogato con " + sugarAmount + " cucchiaini di zucchero. " +
-          "Credito diminuito di <strong>€ " + selectedPrice.toFixed(2) + "</strong>.",
+        "<strong>" +
+          beverageName +
+          "</strong> erogato con " +
+          sugarAmount +
+          " cucchiaini di zucchero. " +
+          "Credito diminuito di <strong>€ " +
+          selectedPrice.toFixed(2) +
+          "</strong>.",
         4000
       );
 
