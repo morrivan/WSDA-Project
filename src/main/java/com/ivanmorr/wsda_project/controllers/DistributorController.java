@@ -1,6 +1,7 @@
 package com.ivanmorr.wsda_project.controllers;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
@@ -11,8 +12,10 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.ivanmorr.wsda_project.models.Beverage;
 import com.ivanmorr.wsda_project.models.Customer;
 import com.ivanmorr.wsda_project.models.Distributor;
+import com.ivanmorr.wsda_project.services.BeverageService;
 import com.ivanmorr.wsda_project.services.DistributorService;
 import org.springframework.web.bind.annotation.GetMapping;
 
@@ -20,9 +23,12 @@ import org.springframework.web.bind.annotation.GetMapping;
 @RequestMapping("/api/distributor")
 public class DistributorController {
     private final DistributorService distributorService;
+    private final BeverageService beverageService;
 
-    public DistributorController(DistributorService distributorService) {
+    public DistributorController(DistributorService distributorService,
+                                BeverageService beverageService) {
         this.distributorService = distributorService;
+        this.beverageService = beverageService;
     }
 
     // Endpoint GET /api/distributor/{id}
@@ -119,6 +125,80 @@ public class DistributorController {
         return ResponseEntity.ok()
                 .header("Content-Type", "application/xml; charset=UTF-8")
                 .body(xml);
+    }
+
+    // Endpoint GET: /api/distributor/{id}/beverages
+    // Restituisce la lista delle bevande disponibili (formato XML)
+    @GetMapping(value = "/{id}/beverages", produces = "application/xml")
+    public ResponseEntity<String> getBeverages(@PathVariable String id) {
+        
+        // Verifica che il distributore esista
+        Optional<Distributor> distributor = distributorService.findDistributorById(id);
+        if (distributor.isEmpty()) {
+            String xml = """
+                    <?xml version="1.0" encoding="UTF-8"?>
+                    <beveragesResponse success="false"
+                                       xmlns="http://www.coffeesystem.unipa.it/beverages"
+                                       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                                       xsi:schemaLocation="http://www.coffeesystem.unipa.it/beverages beverages_schema.xsd">
+                      <message>Distributore non trovato</message>
+                    </beveragesResponse>
+                    """;
+            return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                    .header("Content-Type", "application/xml; charset=UTF-8")
+                    .body(xml);
+        }
+
+        // Recupera tutte le bevande dal database
+        List<Beverage> beverages = beverageService.findAllBeverages();
+
+        if (beverages.isEmpty()) {
+            String xml = """
+                    <?xml version="1.0" encoding="UTF-8"?>
+                    <beveragesResponse success="false"
+                                       xmlns="http://www.coffeesystem.unipa.it/beverages"
+                                       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                                       xsi:schemaLocation="http://www.coffeesystem.unipa.it/beverages beverages_schema.xsd">
+                      <message>Nessuna bevanda disponibile</message>
+                    </beveragesResponse>
+                    """;
+            return ResponseEntity.ok()
+                    .header("Content-Type", "application/xml; charset=UTF-8")
+                    .body(xml);
+        }
+
+        // Costruisci l'XML con tutte le bevande
+        StringBuilder xmlBuilder = new StringBuilder();
+        xmlBuilder.append("""
+                <?xml version="1.0" encoding="UTF-8"?>
+                <beveragesResponse success="true"
+                                   xmlns="http://www.coffeesystem.unipa.it/beverages"
+                                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                                   xsi:schemaLocation="http://www.coffeesystem.unipa.it/beverages beverages_schema.xsd">
+                """);
+
+        for (Beverage beverage : beverages) {
+            xmlBuilder.append(String.format(Locale.US, """
+                  <beverage id="%s">
+                    <name>%s</name>
+                    <icon>%s</icon>
+                    <price>%.2f</price>
+                    <dispensingTime>%d</dispensingTime>
+                  </beverage>
+                """,
+                beverage.getId(),
+                beverage.getName(),
+                beverage.getIcon(),
+                beverage.getPrice(),
+                beverage.getDispensingTime()
+            ));
+        }
+
+        xmlBuilder.append("</beveragesResponse>");
+
+        return ResponseEntity.ok()
+                .header("Content-Type", "application/xml; charset=UTF-8")
+                .body(xmlBuilder.toString());
     }
 
 }

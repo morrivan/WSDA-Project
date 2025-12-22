@@ -84,9 +84,7 @@ $(function () {
 
   function loadBeverages() {
     $.ajax({
-      // url: `/api/distributor/${DISTRIBUTOR_ID}/beverages`, // URL futuro
-      // Per ora usa ancora il file statico:
-      url: "/xml/beverages.xml",
+      url: `/api/distributor/${DISTRIBUTOR_ID}/beverages`,
       type: "GET",
       dataType: "xml",
       success: function (xml) {
@@ -114,14 +112,15 @@ $(function () {
       $beverages.each(function () {
         const id = $(this).attr("id");
         const name = $(this).find("name").text();
-        const icon = $(this).find("icon").text();
+        const iconName = $(this).find("icon").text();
         const price = parseFloat($(this).find("price").text());
+        
+        // Converti il nome dell'icona in emoji usando la funzione di mappatura
+        const iconEmoji = getIconEmoji(iconName);
 
         const beverageCard = `
-          <div class="beverage-card" data-beverage="${id}" data-price="${price.toFixed(
-          2
-        )}">
-            <div class="beverage-icon">${icon}</div>
+          <div class="beverage-card" data-beverage="${id}" data-price="${price.toFixed(2)}">
+            <div class="beverage-icon">${iconEmoji}</div>
             <div class="beverage-name">${name}</div>
             <div class="beverage-price">€ ${price.toFixed(2)}</div>
           </div>
@@ -130,10 +129,11 @@ $(function () {
         $grid.append(beverageCard);
       });
 
-      console.log(`Caricate ${$beverages.length} bevande`);
+      console.log(`Caricate ${$beverages.length} bevande dal database`);
     } else {
+      const message = $xml.find("message").text() || "Nessuna bevanda disponibile";
       $("#beveragesGrid").html(
-        '<div class="loading-beverages error">Nessuna bevanda disponibile</div>'
+        `<div class="loading-beverages error">${message}</div>`
       );
     }
   }
