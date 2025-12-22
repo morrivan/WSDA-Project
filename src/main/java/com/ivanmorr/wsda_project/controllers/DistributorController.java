@@ -99,7 +99,7 @@ public class DistributorController {
             user.getCredito()
         );
 
-        System.out.println("Credito: " + user.getCredito());
+        // System.out.println("Credito: " + user.getCredito());
         
         return ResponseEntity.ok()
                 .header("Content-Type", "application/xml; charset=UTF-8")

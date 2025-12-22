@@ -60,7 +60,7 @@ public class CustomerController {
     public ResponseEntity<String> getCustomerData(HttpSession session) {
         String customerId = (String) session.getAttribute("customerId");
 
-        System.out.println("Customer ID: " + customerId);
+        // System.out.println("Customer ID: " + customerId);
         
         if (customerId == null) {
             // Nessun cliente loggato - risposta XML
@@ -167,45 +167,45 @@ public class CustomerController {
      * Endpoint POST: /api/customer/connect/{distributorId}
      * Connessione a un distributore
      */
-    // @PostMapping(value = "/connect/{distributorId}", produces = MediaType.APPLICATION_JSON_VALUE)
-    // @ResponseBody
-    // public ResponseEntity<?> connectToDistributor(@PathVariable String distributorId,
-    //                                               HttpSession session) {
-    //     String customerId = (String) session.getAttribute("customerId");
+    @PostMapping(value = "/connect/{distributorId}", produces = MediaType.APPLICATION_JSON_VALUE)
+    @ResponseBody
+    public ResponseEntity<?> connectToDistributor(@PathVariable String distributorId,
+                                                  HttpSession session) {
+        String customerId = (String) session.getAttribute("customerId");
         
-    //     if (customerId == null) {
-    //         Map<String, Object> error = new HashMap<>();
-    //         error.put("success", false);
-    //         error.put("message", "Utente non autenticato");
-    //         return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(error);
-    //     }
+        if (customerId == null) {
+            Map<String, Object> error = new HashMap<>();
+            error.put("success", false);
+            error.put("message", "Utente non autenticato");
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(error);
+        }
         
-    //     Optional<Customer> customer = customerService.findByCardId(customerId);
+        Optional<Customer> customer = customerService.findById(customerId);
         
-    //     if (customer.isEmpty()) {
-    //         Map<String, Object> error = new HashMap<>();
-    //         error.put("success", false);
-    //         error.put("message", "Cliente non trovato");
-    //         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(error);
-    //     }
+        if (customer.isEmpty()) {
+            Map<String, Object> error = new HashMap<>();
+            error.put("success", false);
+            error.put("message", "Cliente non trovato");
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(error);
+        }
         
-    //     try {
-    //         customerService.connectToDistributor(customer.get(), distributorId);
+        try {
+            customerService.connectToDistributor(customer.get(), distributorId);
             
-    //         Map<String, Object> response = new HashMap<>();
-    //         response.put("success", true);
-    //         response.put("message", "Connesso al distributore " + distributorId);
-    //         response.put("distributorId", distributorId);
+            Map<String, Object> response = new HashMap<>();
+            response.put("success", true);
+            response.put("message", "Connesso al distributore " + distributorId);
+            response.put("distributorId", distributorId);
             
-    //         return ResponseEntity.ok(response);
+            return ResponseEntity.ok(response);
             
-    //     } catch (IllegalArgumentException e) {
-    //         Map<String, Object> error = new HashMap<>();
-    //         error.put("success", false);
-    //         error.put("message", e.getMessage());
-    //         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(error);
-    //     }
-    // }
+        } catch (IllegalArgumentException e) {
+            Map<String, Object> error = new HashMap<>();
+            error.put("success", false);
+            error.put("message", e.getMessage());
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(error);
+        }
+    }
     
     /**
      * Endpoint POST: /api/customer/disconnect

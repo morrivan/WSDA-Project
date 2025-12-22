@@ -31,11 +31,11 @@ public class DistributorService {
     public Optional<Customer> findConnectedUser(String distributorId) {
         Optional<Distributor> distributor = distributorRepository.findById(distributorId);
 
-        if(distributor.isEmpty()) {
+        if (distributor.isEmpty()) {
             return Optional.empty();
         }
-    
+
         return customerRepository.findByConnectedDistributor(distributor.get());
     }
-    
+
 }
