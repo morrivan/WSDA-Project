@@ -70,7 +70,7 @@ public class CustomerService {
             throw new IllegalArgumentException("Email già registrata");
         }
         
-        String customerId = idGenerator.generateNextId3("customers", "C", "id");
+        String customerId = idGenerator.generateNextId("customers", "C", "id");
         
         Customer customer = new Customer();
         customer.setId(customerId);
