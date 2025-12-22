@@ -1,6 +1,7 @@
 package com.ivanmorr.wsda_project.controllers;
 
 import java.util.HashMap;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
 
@@ -77,7 +78,7 @@ public class DistributorController {
     
         // Utente connesso - risposta XML
         Customer user = connectedUser.get();
-        String xml = String.format("""
+        String xml = String.format(Locale.US, """
             <?xml version="1.0" encoding="UTF-8"?>
             <userResponse success="true" 
                           xmlns="http://www.coffeesystem.unipa.it/users"
@@ -97,6 +98,8 @@ public class DistributorController {
             user.getEmail(),
             user.getCredito()
         );
+
+        System.out.println("Credito: " + user.getCredito());
         
         return ResponseEntity.ok()
                 .header("Content-Type", "application/xml; charset=UTF-8")

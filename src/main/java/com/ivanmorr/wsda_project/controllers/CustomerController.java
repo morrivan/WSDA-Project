@@ -136,34 +136,32 @@ public class CustomerController {
      * Endpoint POST: /api/customer/register
      * Registrazione nuovo cliente
      */
-    // ! inizio commento
-    // @PostMapping(value = "/register", produces = MediaType.APPLICATION_JSON_VALUE)
-    // @ResponseBody
-    // public ResponseEntity<?> register(@RequestParam String name,
-    //                                  @RequestParam String surname,
-    //                                  @RequestParam String email,
-    //                                  @RequestParam String password,
-    //                                  HttpSession session) {
-    //     try {
-    //         Customer customer = customerService.register(name, surname, email, password);
+    @PostMapping(value = "/register", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<?> register(@RequestParam String name,
+                                     @RequestParam String surname,
+                                     @RequestParam String email,
+                                     @RequestParam String password,
+                                     HttpSession session) {
+        try {
+            Customer customer = customerService.register(name, surname, email, password);
             
-    //         // Effettua il login automatico
-    //         session.setAttribute("customerId", customer.getCardId());
+            // Effettua il login automatico
+            session.setAttribute("customerId", customer.getId());
             
-    //         Map<String, Object> response = new HashMap<>();
-    //         response.put("success", true);
-    //         response.put("message", "Registrazione effettuata con successo");
-    //         response.put("customerId", customer.getCardId());
+            Map<String, Object> response = new HashMap<>();
+            response.put("success", true);
+            response.put("message", "Registrazione effettuata con successo");
+            response.put("customerId", customer.getId());
             
-    //         return ResponseEntity.ok(response);
+            return ResponseEntity.ok(response);
             
-    //     } catch (IllegalArgumentException e) {
-    //         Map<String, Object> error = new HashMap<>();
-    //         error.put("success", false);
-    //         error.put("message", e.getMessage());
-    //         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(error);
-    //     }
-    // }
+        } catch (IllegalArgumentException e) {
+            Map<String, Object> error = new HashMap<>();
+            error.put("success", false);
+            error.put("message", e.getMessage());
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(error);
+        }
+    }
     
     // /**
     //  * Endpoint POST: /api/customer/connect/{distributorId}

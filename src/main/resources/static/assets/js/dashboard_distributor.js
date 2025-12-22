@@ -176,6 +176,7 @@ $(function () {
           surname: surname,
         };
         currentCredit = credito;
+        console.log("current credit: " + credito)
 
         showUserConnected(currentUser, currentCredit);
       } else {

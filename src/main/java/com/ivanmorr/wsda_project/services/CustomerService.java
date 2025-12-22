@@ -4,6 +4,8 @@ import com.ivanmorr.wsda_project.models.Customer;
 import com.ivanmorr.wsda_project.models.Distributor;
 import com.ivanmorr.wsda_project.repositories.CustomerRepository;
 import com.ivanmorr.wsda_project.repositories.DistributorRepository;
+import com.ivanmorr.wsda_project.utils.IdGenerator;
+
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -13,14 +15,16 @@ import java.util.Optional;
 
 @Service
 public class CustomerService {
-    
+
+    private final IdGenerator idGenerator;
     private final CustomerRepository customerRepository;
     private final DistributorRepository distributorRepository;
     
     public CustomerService(CustomerRepository customerRepository, 
-                          DistributorRepository distributorRepository) {
+                          DistributorRepository distributorRepository, IdGenerator idGenerator) {
         this.customerRepository = customerRepository;
         this.distributorRepository = distributorRepository;
+        this.idGenerator = idGenerator;
     }
     
     /**
@@ -66,7 +70,10 @@ public class CustomerService {
             throw new IllegalArgumentException("Email già registrata");
         }
         
+        String customerId = idGenerator.generateNextId3("customers", "C", "id");
+        
         Customer customer = new Customer();
+        customer.setId(customerId);
         customer.setName(name);
         customer.setSurname(surname);
         customer.setEmail(email);
