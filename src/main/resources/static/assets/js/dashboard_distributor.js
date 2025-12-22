@@ -15,11 +15,58 @@ $(function () {
   // Intervallo di polling per verificare l'utente connesso (ogni 15 secondi)
   const POLLING_INTERVAL = 15000;
 
-  loadBeverages();
+  // 1. PRIMA DI TUTTO: Verifica che il distributore esista
+  verifyDistributor();
 
-  // simula un tempo di attesa prima che si collega un utente
-  setTimeout(checkConnectedUser, 2000);
-  setInterval(checkConnectedUser, POLLING_INTERVAL);
+  function verifyDistributor() {
+    // Mostra ID nel loading screen
+    $("#loading-distributor-id").text(DISTRIBUTOR_ID);
+
+    $.ajax({
+      url: `/api/distributor/${DISTRIBUTOR_ID}`,
+      type: "GET",
+      dataType: "json",
+      success: function (response) {
+        if (response.success) {
+          console.log("Distributore trovato:", response);
+          
+          // Aggiorna le informazioni del distributore nella UI
+          $("#location").text(response.location || "---");
+          
+          // Nascondi loading e mostra la dashboard
+          $("#loading-container").addClass("hidden");
+          $("#distributor-container").show();
+          
+          // Inizia il caricamento normale della dashboard
+          initDashboard();
+        } else {
+          showDistributorNotFound();
+        }
+      },
+      error: function (xhr, status, error) {
+        console.error("Errore verifica distributore:", error);
+        showDistributorNotFound();
+      },
+    });
+  }
+
+  function showDistributorNotFound() {
+    $("#error-distributor-id").text(DISTRIBUTOR_ID);
+    $("#loading-container").addClass("hidden");
+    $("#error-container").removeClass("hidden");
+  }
+
+  function initDashboard() {
+    // Inizializza la dashboard solo dopo aver verificato il distributore
+    loadBeverages();
+
+    // simula un tempo di attesa prima che si collega un utente
+    setTimeout(checkConnectedUser, 2000);
+    setInterval(checkConnectedUser, POLLING_INTERVAL);
+
+    // Invia heartbeat ogni 60 secondi
+    setInterval(sendHeartbeat, 60000);
+  }
 
   // TODO: Da implementare nel servizio di monitoraggio
   function sendHeartbeat() {

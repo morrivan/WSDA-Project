@@ -26,7 +26,25 @@
     <script src="/assets/js/dashboard_distributor.js"></script>
   </head>
   <body>
-    <div class="distributor-container">
+    <!-- Messaggio di errore se il distributore non esiste -->
+    <div id="error-container" class="error-container hidden">
+      <div class="error-content">
+        <div class="error-icon">⚠️</div>
+        <h1>Distributore non trovato</h1>
+        <p>Il distributore con ID <strong id="error-distributor-id"></strong> non esiste nel sistema.</p>
+        <p class="error-hint">Verifica l'ID del distributore e riprova.</p>
+      </div>
+    </div>
+
+    <!-- Loading screen durante la verifica -->
+    <div id="loading-container" class="loading-container">
+      <div class="loading-content">
+        <div class="loading-spinner"></div>
+        <p>Caricamento distributore <strong id="loading-distributor-id"></strong>...</p>
+      </div>
+    </div>
+
+    <div class="distributor-container" id="distributor-container" style="display: none;">
       <div class="distributor-header">
         <div class="header-left">
           <div class="coffee-icon">
@@ -72,8 +90,8 @@
 
         <div class="user-info">
           <div class="info-item">
-            <label>ID Distributore</label>
-            <div class="value" id="id_distributore">#DX6520</div>
+            <label>Ubicazione</label>
+            <div class="value" id="location">---</div>
           </div>
           <div class="info-divider"></div>
           <div class="info-item">
