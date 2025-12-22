@@ -13,7 +13,7 @@ $(function () {
   console.log("JS: Dashboard distributore:", DISTRIBUTOR_ID);
 
   // Intervallo di polling per verificare l'utente connesso (ogni 15 secondi)
-  const POLLING_INTERVAL = 15000;
+  const POLLING_INTERVAL = 5000;
 
   // 1. PRIMA DI TUTTO: Verifica che il distributore esista
   verifyDistributor();

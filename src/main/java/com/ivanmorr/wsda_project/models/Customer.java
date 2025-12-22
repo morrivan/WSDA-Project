@@ -94,7 +94,7 @@ public class Customer {
         return connectedDistributor;
     }
 
-    public void getConnectedDistributor(Distributor connectedDistributor) {
+    public void setConnectedDistributor(Distributor connectedDistributor) {
         this.connectedDistributor = connectedDistributor;
     }
 

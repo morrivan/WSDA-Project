@@ -86,47 +86,50 @@ public class CustomerService {
     /**
      * Connessione a un distributore
      */
-
-    // ! inizio commento
-    // @Transactional
-    // public void connectToDistributor(Customer customer, String distributorId) {
-    //     Optional<Distributor> distributor = distributorRepository.findById(distributorId);
+    @Transactional
+    public void connectToDistributor(Customer customer, String distributorId) {
+        Optional<Distributor> distributor = distributorRepository.findById(distributorId);
         
-    //     if (distributor.isEmpty()) {
-    //         throw new IllegalArgumentException("Distributore non trovato");
-    //     }
+        if (distributor.isEmpty()) {
+            throw new IllegalArgumentException("Distributore non trovato");
+        }
         
-    //     // Disconnetti da eventuale distributore precedente
-    //     if (customer.getConnectedDistributor() != null) {
-    //         disconnect(customer);
-    //     }
+        // Verifica se il distributore ha già un altro utente connesso
+        Optional<Customer> alreadyConnected = customerRepository.findByConnectedDistributor(distributor.get());
+        if (alreadyConnected.isPresent() && !alreadyConnected.get().getId().equals(customer.getId())) {
+            throw new IllegalArgumentException("Distributore già occupato da un altro utente");
+        }
         
-    //     customer.setConnectedDistributor(distributor.get());
-    //     customer.setConnectedAt(LocalDateTime.now());
-    //     customerRepository.save(customer);
-    // }
+        // Disconnetti da eventuale distributore precedente
+        if (customer.getConnectedDistributor() != null) {
+            disconnect(customer);
+        }
+        
+        customer.setConnectedDistributor(distributor.get());
+        customer.setConnectedAt(LocalDateTime.now());
+        customerRepository.save(customer);
+    }
     
-    // /**
-    //  * Disconnessione dal distributore
-    //  */
-    // @Transactional
-    // public void disconnect(Customer customer) {
-    //     customer.setConnectedDistributor(null);
-    //     customer.setConnectedAt(null);
-    //     customerRepository.save(customer);
-    // }
+    /**
+     * Disconnessione dal distributore
+     */
+    @Transactional
+    public void disconnect(Customer customer) {
+        customer.setConnectedDistributor(null);
+        customer.setConnectedAt(null);
+        customerRepository.save(customer);
+    }
     
-    // /**
-    //  * Ricarica credito
-    //  */
-    // @Transactional
-    // public void rechargeCredit(Customer customer, BigDecimal amount) {
-    //     if (amount.compareTo(BigDecimal.ZERO) <= 0) {
-    //         throw new IllegalArgumentException("L'importo deve essere positivo");
-    //     }
+    /**
+     * Ricarica credito
+     */
+    @Transactional
+    public void rechargeCredit(Customer customer, BigDecimal amount) {
+        if (amount.compareTo(BigDecimal.ZERO) <= 0) {
+            throw new IllegalArgumentException("L'importo deve essere positivo");
+        }
         
-    //     customer.setCredito(customer.getCredito().add(amount));
-    //     customerRepository.save(customer);
-    // }
-    // ! fine commento
+        customer.setCredito(customer.getCredito().add(amount));
+        customerRepository.save(customer);
+    }
 }

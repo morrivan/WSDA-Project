@@ -8,7 +8,9 @@ import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.math.BigDecimal;
 import java.util.HashMap;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
 
@@ -104,7 +106,7 @@ public class CustomerController {
             ? user.getConnectedDistributor().getId() 
             : "---";
             
-        String xml = String.format("""
+        String xml = String.format(Locale.US, """
             <?xml version="1.0" encoding="UTF-8"?>
             <userResponse success="true" 
                           xmlns="http://www.coffeesystem.unipa.it/customers"
@@ -211,83 +213,81 @@ public class CustomerController {
      * Endpoint POST: /api/customer/disconnect
      * Disconnessione dal distributore
      */
-    // @PostMapping(value = "/disconnect", produces = MediaType.APPLICATION_JSON_VALUE)
-    // @ResponseBody
-    // public ResponseEntity<?> disconnect(HttpSession session) {
-    //     String customerId = (String) session.getAttribute("customerId");
+    @PostMapping(value = "/disconnect", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<?> disconnect(HttpSession session) {
+        String customerId = (String) session.getAttribute("customerId");
         
-    //     if (customerId == null) {
-    //         Map<String, Object> error = new HashMap<>();
-    //         error.put("success", false);
-    //         error.put("message", "Utente non autenticato");
-    //         return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(error);
-    //     }
+        if (customerId == null) {
+            Map<String, Object> error = new HashMap<>();
+            error.put("success", false);
+            error.put("message", "Utente non autenticato");
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(error);
+        }
         
-    //     Optional<Customer> customer = customerService.findByCardId(customerId);
+        Optional<Customer> customer = customerService.findById(customerId);
         
-    //     if (customer.isEmpty()) {
-    //         Map<String, Object> error = new HashMap<>();
-    //         error.put("success", false);
-    //         error.put("message", "Cliente non trovato");
-    //         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(error);
-    //     }
+        if (customer.isEmpty()) {
+            Map<String, Object> error = new HashMap<>();
+            error.put("success", false);
+            error.put("message", "Cliente non trovato");
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(error);
+        }
         
-    //     customerService.disconnect(customer.get());
+        customerService.disconnect(customer.get());
         
-    //     Map<String, Object> response = new HashMap<>();
-    //     response.put("success", true);
-    //     response.put("message", "Disconnesso dal distributore");
+        Map<String, Object> response = new HashMap<>();
+        response.put("success", true);
+        response.put("message", "Disconnesso dal distributore");
         
-    //     return ResponseEntity.ok(response);
-    // }
+        return ResponseEntity.ok(response);
+    }
     
     /**
      * Endpoint POST: /api/customer/recharge
      * Ricarica credito
      */
-    // @PostMapping(value = "/recharge", produces = MediaType.APPLICATION_JSON_VALUE)
-    // @ResponseBody
-    // public ResponseEntity<?> rechargeCredit(@RequestParam BigDecimal amount,
-    //                                        HttpSession session) {
-    //     String customerId = (String) session.getAttribute("customerId");
+    @PostMapping(value = "/recharge", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<?> rechargeCredit(@RequestParam BigDecimal amount,
+                                           HttpSession session) {
+        String customerId = (String) session.getAttribute("customerId");
         
-    //     if (customerId == null) {
-    //         Map<String, Object> error = new HashMap<>();
-    //         error.put("success", false);
-    //         error.put("message", "Utente non autenticato");
-    //         return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(error);
-    //     }
+        if (customerId == null) {
+            Map<String, Object> error = new HashMap<>();
+            error.put("success", false);
+            error.put("message", "Utente non autenticato");
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(error);
+        }
         
-    //     Optional<Customer> customer = customerService.findByCardId(customerId);
+        Optional<Customer> customer = customerService.findById(customerId);
         
-    //     if (customer.isEmpty()) {
-    //         Map<String, Object> error = new HashMap<>();
-    //         error.put("success", false);
-    //         error.put("message", "Cliente non trovato");
-    //         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(error);
-    //     }
+        if (customer.isEmpty()) {
+            Map<String, Object> error = new HashMap<>();
+            error.put("success", false);
+            error.put("message", "Cliente non trovato");
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(error);
+        }
         
-    //     try {
-    //         customerService.rechargeCredit(customer.get(), amount);
+        try {
+            customerService.rechargeCredit(customer.get(), amount);
             
-    //         // Ricarica i dati aggiornati
-    //         Customer updatedCustomer = customerService.findByCardId(customerId).get();
+            // Ricarica i dati aggiornati
+            Customer updatedCustomer = customerService.findById(customerId).get();
             
-    //         Map<String, Object> response = new HashMap<>();
-    //         response.put("success", true);
-    //         response.put("message", "Ricarica effettuata con successo");
-    //         response.put("amount", amount);
-    //         response.put("newCredit", updatedCustomer.getCredito());
+            Map<String, Object> response = new HashMap<>();
+            response.put("success", true);
+            response.put("message", "Ricarica effettuata con successo");
+            response.put("amount", amount);
+            response.put("newCredit", updatedCustomer.getCredito());
             
-    //         return ResponseEntity.ok(response);
+            return ResponseEntity.ok(response);
             
-    //     } catch (IllegalArgumentException e) {
-    //         Map<String, Object> error = new HashMap<>();
-    //         error.put("success", false);
-    //         error.put("message", e.getMessage());
-    //         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(error);
-    //     }
-    // }
+        } catch (IllegalArgumentException e) {
+            Map<String, Object> error = new HashMap<>();
+            error.put("success", false);
+            error.put("message", e.getMessage());
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(error);
+        }
+    }
     
     /**
      * Endpoint POST: /api/customer/logout
