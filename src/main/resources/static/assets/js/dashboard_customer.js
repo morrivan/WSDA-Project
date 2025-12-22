@@ -207,7 +207,24 @@ $(function () {
   });
 
   $("#logoutBtn").on("click", function() {
-    window.location.href = "/customer/login.html";
+    // Disabilita il pulsante durante il logout
+    $(this).prop("disabled", true).text("Disconnessione...");
+    
+    // Chiamata API di logout
+    $.ajax({
+      url: "/api/customer/logout",
+      type: "POST",
+      success: function(response) {
+        console.log("Logout effettuato:", response);
+        // Reindirizza al login
+        window.location.href = "/customer/login.html";
+      },
+      error: function(xhr, status, error) {
+        console.error("Errore durante il logout:", error);
+        // Anche in caso di errore, reindirizza al login
+        window.location.href = "/customer/login.html";
+      }
+    });
   });
 
 });

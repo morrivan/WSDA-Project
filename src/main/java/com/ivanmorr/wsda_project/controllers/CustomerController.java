@@ -163,10 +163,10 @@ public class CustomerController {
         }
     }
     
-    // /**
-    //  * Endpoint POST: /api/customer/connect/{distributorId}
-    //  * Connessione a un distributore
-    //  */
+    /**
+     * Endpoint POST: /api/customer/connect/{distributorId}
+     * Connessione a un distributore
+     */
     // @PostMapping(value = "/connect/{distributorId}", produces = MediaType.APPLICATION_JSON_VALUE)
     // @ResponseBody
     // public ResponseEntity<?> connectToDistributor(@PathVariable String distributorId,
@@ -207,10 +207,10 @@ public class CustomerController {
     //     }
     // }
     
-    // /**
-    //  * Endpoint POST: /api/customer/disconnect
-    //  * Disconnessione dal distributore
-    //  */
+    /**
+     * Endpoint POST: /api/customer/disconnect
+     * Disconnessione dal distributore
+     */
     // @PostMapping(value = "/disconnect", produces = MediaType.APPLICATION_JSON_VALUE)
     // @ResponseBody
     // public ResponseEntity<?> disconnect(HttpSession session) {
@@ -241,10 +241,10 @@ public class CustomerController {
     //     return ResponseEntity.ok(response);
     // }
     
-    // /**
-    //  * Endpoint POST: /api/customer/recharge
-    //  * Ricarica credito
-    //  */
+    /**
+     * Endpoint POST: /api/customer/recharge
+     * Ricarica credito
+     */
     // @PostMapping(value = "/recharge", produces = MediaType.APPLICATION_JSON_VALUE)
     // @ResponseBody
     // public ResponseEntity<?> rechargeCredit(@RequestParam BigDecimal amount,
@@ -289,20 +289,20 @@ public class CustomerController {
     //     }
     // }
     
-    // /**
-    //  * Endpoint POST: /api/customer/logout
-    //  * Logout del cliente
-    //  */
-    // @PostMapping(value = "/logout", produces = MediaType.APPLICATION_JSON_VALUE)
-    // @ResponseBody
-    // public ResponseEntity<?> logout(HttpSession session) {
-    //     session.invalidate();
+    /**
+     * Endpoint POST: /api/customer/logout
+     * Logout del cliente
+     */
+    @PostMapping(value = "/logout", produces = MediaType.APPLICATION_JSON_VALUE)
+    @ResponseBody
+    public ResponseEntity<?> logout(HttpSession session) {
+        session.invalidate();
         
-    //     Map<String, Object> response = new HashMap<>();
-    //     response.put("success", true);
-    //     response.put("message", "Logout effettuato con successo");
+        Map<String, Object> response = new HashMap<>();
+        response.put("success", true);
+        response.put("message", "Logout effettuato con successo");
         
-    //     return ResponseEntity.ok(response);
-    // }
+        return ResponseEntity.ok(response);
+    }
     // ! fine commento
 }
