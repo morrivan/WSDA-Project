@@ -1,15 +1,13 @@
 -- Script per popolare la tabella beverages con bevande di esempio
 -- Esegui questo script nel tuo database MySQL
+-- NOTA: L'ID è auto-generato, quindi non va specificato
 
-INSERT INTO beverages (id, name, icon, price, dispensing_time) VALUES
-('caffe-espresso', 'Caffè Espresso', 'coffee', 1.00, 8000),
-('caffe-lungo', 'Caffè Lungo', 'coffee', 1.20, 10000),
-('cappuccino', 'Cappuccino', 'coffee', 1.50, 12000),
-('latte-macchiato', 'Latte Macchiato', 'milk', 1.80, 10000),
-('cioccolata-calda', 'Cioccolata Calda', 'chocolate', 2.00, 15000),
-('te-verde', 'Tè Verde', 'coffee', 1.00, 8000)
-ON DUPLICATE KEY UPDATE
-  name = VALUES(name),
-  icon = VALUES(icon),
-  price = VALUES(price),
-  dispensing_time = VALUES(dispensing_time);
+INSERT INTO beverages (name, icon, price, dispensing_time) VALUES
+('Caffè Espresso', 'coffee', 0.40, 10000),
+('Caffè Lungo', 'coffee', 0.40, 15000),
+('Cappuccino', 'coffee', 0.60, 15000),
+('Latte', 'milk', 0.30, 10000),
+('Caffè Latte', 'milk', 0.60, 12000),
+('Caffè Macchiato', 'coffee', 0.60, 12000),
+('Cioccolata Calda', 'choco', 0.50, 10000),
+('Caffè con Cioccolata', 'choco', 0.60, 15000);

@@ -12,6 +12,7 @@ const BEVERAGE_ICONS = {
   "latte": "🥛",
   
   // Cioccolata
+  "choco": "🍫",
   "chocolate": "🍫",
   "cioccolata": "🍫",
   "hot-chocolate": "🍫",

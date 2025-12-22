@@ -6,7 +6,6 @@ import org.springframework.stereotype.Repository;
 import com.ivanmorr.wsda_project.models.Beverage;
 
 @Repository
-public interface BeverageRepository extends JpaRepository<Beverage, String> {
-    // String perché l'ID è "caffe-espresso", etc.
-
+public interface BeverageRepository extends JpaRepository<Beverage, Long> {
+    // Long perché l'ID è auto-generato
 }

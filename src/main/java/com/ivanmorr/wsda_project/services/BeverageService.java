@@ -26,7 +26,7 @@ public class BeverageService {
     /**
      * Trova una bevanda per ID
      */
-    public Optional<Beverage> findById(String id) {
+    public Optional<Beverage> findById(Long id) {
         return beverageRepository.findById(id);
     }
 }
