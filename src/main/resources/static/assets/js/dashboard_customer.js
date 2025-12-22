@@ -25,40 +25,68 @@ $(function () {
     }
   }
 
-  // richiesta per il file xml
-  $.ajax({
-    url: "/xml/connected_user.xml",
-    type: "GET",
-    dataType: "xml",
-    success: function (xml) {
-      const $response = $(xml).find("userResponse");
-      console.log($response.attr("success"))
-      const success = $response.attr("success") === "true";
+  // Funzione per caricare i dati dell'utente connesso
+  function loadUserData() {
+    $.ajax({
+      url: "/api/customer/data",
+      type: "GET",
+      dataType: "xml",
+      success: function (xml) {
+        const $response = $(xml).find("userResponse");
+        const success = $response.attr("success") === "true";
 
-      if (!success) {
-        const message = $response.find("message").text();
-        console.log(message || "Errore: Nessun utente trovato");
-        return;
-      }
+        console.log("Risposta XML ricevuta - success:", success);
 
-      const $user = $response.find("user");
-      const id = $user.attr("id");
-      const nome = $user.find("name").text();
-      const cognome = $user.find("surname").text();
-      const credito = $user.find("credito").text();
+        if (!success) {
+          const message = $response.find("message").text();
+          console.error("Errore caricamento dati:", message);
+          
+          showMessage(
+            "Errore: " + (message || "Impossibile caricare i dati. Effettua nuovamente il login."),
+            "error"
+          );
+          
+          // Reindirizza al login dopo 2 secondi
+          // setTimeout(function () {
+          //   window.location.href = "/customer/login.html";
+          // }, 2000);
+          return;
+        }
 
-      userData = {
-        id : id,
-        nome : nome,
-        cognome : cognome,
-        credito : parseFloat(credito),
-      }
+        const $user = $response.find("user");
+        const id = $user.attr("id");
+        const nome = $user.find("name").text();
+        const cognome = $user.find("surname").text();
+        const credito = $user.find("credito").text();
 
-      console.log(userData)
+        userData = {
+          id: id,
+          nome: nome,
+          cognome: cognome,
+          credito: parseFloat(credito),
+        };
 
-      updateUI(userData);
-    },
-  });
+        console.log("Dati utente caricati:", userData);
+
+        updateUI(userData);
+      },
+      error: function (xhr, status, error) {
+        console.error("Errore AJAX durante il caricamento dei dati:", error);
+        showMessage(
+          "Errore di connessione. Impossibile caricare i dati dell'utente.",
+          "error"
+        );
+        
+        // Reindirizza al login dopo 2 secondi
+        setTimeout(function () {
+          window.location.href = "/customer/login.html";
+        }, 2000);
+      },
+    });
+  }
+
+  // Carica i dati dell'utente all'avvio della dashboard
+  loadUserData();
 
   function updateUI(userData) {
     if(userData) {
