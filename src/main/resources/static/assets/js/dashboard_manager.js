@@ -2,10 +2,26 @@ $(function () {
     // Variabile globale per memorizzare tutte le macchine
     let allMachines = [];
     
+    // Verifica se il gestore è autenticato
+    checkAuthentication();
+    
+    // Carica i dati del gestore
+    loadManagerData();
+    
     loadAllMachines();
     
     $("#logoutBtn").on("click", function() {
-        window.location.href = "/manager/login.html";
+        $.ajax({
+            url: '/api/manager/logout',
+            method: 'POST',
+            success: function() {
+                window.location.href = "/manager/login.html";
+            },
+            error: function() {
+                // Anche in caso di errore, reindirizza al login
+                window.location.href = "/manager/login.html";
+            }
+        });
     });
     
     $("#searchForm").on("submit", function(e) {
@@ -16,6 +32,38 @@ $(function () {
     $("#resetBtn").on("click", function() {
         resetSearch();
     });
+    
+    function checkAuthentication() {
+        $.ajax({
+            url: '/api/manager/check-session',
+            method: 'GET',
+            success: function(response) {
+                if (!response.authenticated) {
+                    // Non autenticato - reindirizza al login
+                    window.location.href = '/manager/login.html';
+                }
+            },
+            error: function() {
+                // Errore nella verifica - reindirizza al login per sicurezza
+                window.location.href = '/manager/login.html';
+            }
+        });
+    }
+    
+    function loadManagerData() {
+        $.ajax({
+            url: '/api/manager/check-session',
+            method: 'GET',
+            success: function(response) {
+                if (response.authenticated) {
+                    $('#username').text(response.name + ' ' + response.surname);
+                }
+            },
+            error: function() {
+                console.error('Errore nel caricamento dei dati del gestore');
+            }
+        });
+    }
     
     function loadAllMachines() {
         $.ajax({
