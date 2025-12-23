@@ -44,7 +44,6 @@ $(function () {
         if (response.authenticated) {
           $('#techId').text(response.technicianId);
           $('#techName').text(response.name + ' ' + response.surname);
-          // TODO: caricare il numero di macchine gestite dal backend
         }
       },
       error: function() {
