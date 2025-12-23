@@ -14,6 +14,7 @@ import com.ivanmorr.wsda_project.models.DistributorSupply;
 import com.ivanmorr.wsda_project.models.SupplyType;
 import com.ivanmorr.wsda_project.repositories.CustomerRepository;
 import com.ivanmorr.wsda_project.repositories.DistributorRepository;
+import com.ivanmorr.wsda_project.repositories.PurchaseRepository;
 import com.ivanmorr.wsda_project.repositories.SupplyTypeRepository;
 import com.ivanmorr.wsda_project.utils.IdGenerator;
 
@@ -23,15 +24,18 @@ public class DistributorService {
     private final DistributorRepository distributorRepository;
     private final CustomerRepository customerRepository;
     private final SupplyTypeRepository supplyTypeRepository;
+    private final PurchaseRepository purchaseRepository;
     private final IdGenerator idGenerator;
 
     public DistributorService(DistributorRepository distributorRepository, 
                              CustomerRepository customerRepository,
                              SupplyTypeRepository supplyTypeRepository,
+                             PurchaseRepository purchaseRepository,
                              IdGenerator idGenerator) {
         this.distributorRepository = distributorRepository;
         this.customerRepository = customerRepository;
         this.supplyTypeRepository = supplyTypeRepository;
+        this.purchaseRepository = purchaseRepository;
         this.idGenerator = idGenerator;
     }
 
@@ -84,6 +88,59 @@ public class DistributorService {
         
         // Salva di nuovo il distributore con i rifornimenti
         return distributorRepository.save(distributor);
+    }
+
+    /**
+     * Trova tutti i distributori
+     */
+    public List<Distributor> findAllDistributors() {
+        return distributorRepository.findAll();
+    }
+
+    /**
+     * Conta il numero di erogazioni di un distributore nella data di oggi
+     */
+    public Long countTodayDispenses(String distributorId) {
+        LocalDateTime startOfDay = LocalDateTime.now().withHour(0).withMinute(0).withSecond(0).withNano(0);
+        LocalDateTime endOfDay = LocalDateTime.now().withHour(23).withMinute(59).withSecond(59).withNano(999999999);
+        
+        return purchaseRepository.countByDistributorAndTimestampBetween(distributorId, startOfDay, endOfDay);
+    }
+
+    /**
+     * Elimina un distributore dato l'ID
+     */
+    @Transactional
+    public boolean deleteDistributor(String id) {
+        Optional<Distributor> distributor = distributorRepository.findById(id);
+        if (distributor.isPresent()) {
+            distributorRepository.delete(distributor.get());
+            return true;
+        }
+        return false;
+    }
+
+    /**
+     * Cambia lo stato di un distributore (ACTIVE/INACTIVE)
+     */
+    @Transactional
+    public Optional<Distributor> toggleDistributorStatus(String id) {
+        Optional<Distributor> optionalDistributor = distributorRepository.findById(id);
+        
+        if (optionalDistributor.isEmpty()) {
+            return Optional.empty();
+        }
+        
+        Distributor distributor = optionalDistributor.get();
+        
+        // Toggle tra ACTIVE e INACTIVE
+        if (distributor.getStatus() == DistributorStatus.ACTIVE) {
+            distributor.setStatus(DistributorStatus.INACTIVE);
+        } else {
+            distributor.setStatus(DistributorStatus.ACTIVE);
+        }
+        
+        return Optional.of(distributorRepository.save(distributor));
     }
 
 }

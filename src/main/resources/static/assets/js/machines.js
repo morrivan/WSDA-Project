@@ -42,7 +42,7 @@ $(function () {
     
     function loadMachines() {
         $.ajax({
-            url: "/xml/machines_status.xml",
+            url: "/api/distributor/machines-status",
             type: "GET",
             dataType: "xml",
             success: function(xml) {
@@ -204,44 +204,92 @@ $(function () {
     }
     
     // Funzione per eliminare una macchina
-    // TODO: con server spring
     function deleteMachine(machineId) {
-        if (confirm(`Sei sicuro di voler eliminare la macchina ${machineId}?\n\nNOTA: L'eliminazione è temporanea e i dati torneranno al refresh della pagina.`)) {
-            const $row = $(`tr[data-machine-id="${machineId}"]`);
-            
-            $row.fadeOut(400, function() {
-                $(this).remove();
-                
-                if ($("#machinesTableBody tr").length === 0) {
-                    $("#machinesTableBody").html(`
-                        <tr>
-                            <td colspan="7" style="text-align: center; padding: 2rem; color: #666;">
-                                Nessuna macchina presente nel sistema
-                            </td>
-                        </tr>
-                    `);
+        if (confirm(`Sei sicuro di voler eliminare definitivamente la macchina ${machineId}?`)) {
+            $.ajax({
+                url: `/api/distributor/${machineId}`,
+                type: 'DELETE',
+                success: function(response) {
+                    if (response.success) {
+                        showMessage(`Macchina ${machineId} eliminata con successo`, "success");
+                        
+                        // Rimuovi la riga dalla tabella con animazione
+                        const $row = $(`tr[data-machine-id="${machineId}"]`);
+                        $row.fadeOut(400, function() {
+                            $(this).remove();
+                            
+                            if ($("#machinesTableBody tr").length === 0) {
+                                $("#machinesTableBody").html(`
+                                    <tr>
+                                        <td colspan="7" style="text-align: center; padding: 2rem; color: #666;">
+                                            Nessuna macchina presente nel sistema
+                                        </td>
+                                    </tr>
+                                `);
+                            }
+                        });
+                    } else {
+                        showMessage(response.message || "Errore durante l'eliminazione", "error");
+                    }
+                },
+                error: function(xhr, status, error) {
+                    console.error("Errore durante l'eliminazione:", error);
+                    let errorMessage = "Errore durante l'eliminazione della macchina";
+                    if (xhr.responseJSON && xhr.responseJSON.message) {
+                        errorMessage = xhr.responseJSON.message;
+                    }
+                    showMessage(errorMessage, "error");
                 }
             });
-            
-            showMessage(`Macchina ${machineId} eliminata (temporaneamente)`, "success");
         }
     }
     
     // Funzione per cambiare lo stato di attivazione
-    // ! successivamente da fare con chiamata al server
     function toggleMachineStatus(machineId, isActive) {
-        const $row = $(`tr[data-machine-id="${machineId}"]`);
-        const $statusBadge = $row.find(".status-badge");
-        
-        if (isActive) {
-            $statusBadge.removeClass("inactive error").addClass("active");
-            $statusBadge.text("Attivo");
-            showMessage(`Macchina ${machineId} attivata`, "success");
-        } else {
-            $statusBadge.removeClass("active error").addClass("inactive");
-            $statusBadge.text("Inattivo");
-            showMessage(`Macchina ${machineId} disattivata`, "info");
-        }
+        $.ajax({
+            url: `/api/distributor/${machineId}/toggle-status`,
+            type: 'POST',
+            success: function(response) {
+                if (response.success) {
+                    const $row = $(`tr[data-machine-id="${machineId}"]`);
+                    const $statusBadge = $row.find(".status-badge");
+                    const $toggle = $row.find(".machine-toggle");
+                    
+                    // Aggiorna il badge di stato
+                    const isNowActive = response.status === "ACTIVE";
+                    
+                    if (isNowActive) {
+                        $statusBadge.removeClass("inactive error").addClass("active");
+                        $statusBadge.text("Attivo");
+                        $toggle.prop("checked", true);
+                        showMessage(`Macchina ${machineId} attivata`, "success");
+                    } else {
+                        $statusBadge.removeClass("active error").addClass("inactive");
+                        $statusBadge.text("Inattivo");
+                        $toggle.prop("checked", false);
+                        showMessage(`Macchina ${machineId} disattivata`, "info");
+                    }
+                } else {
+                    showMessage(response.message || "Errore durante il cambio di stato", "error");
+                    // Ripristina lo stato del toggle in caso di errore
+                    const $row = $(`tr[data-machine-id="${machineId}"]`);
+                    const $toggle = $row.find(".machine-toggle");
+                    $toggle.prop("checked", !isActive);
+                }
+            },
+            error: function(xhr, status, error) {
+                console.error("Errore durante il cambio di stato:", error);
+                let errorMessage = "Errore durante il cambio di stato";
+                if (xhr.responseJSON && xhr.responseJSON.message) {
+                    errorMessage = xhr.responseJSON.message;
+                }
+                showMessage(errorMessage, "error");
+                // Ripristina lo stato del toggle in caso di errore
+                const $row = $(`tr[data-machine-id="${machineId}"]`);
+                const $toggle = $row.find(".machine-toggle");
+                $toggle.prop("checked", !isActive);
+            }
+        });
     }
     
     function addMachine() {

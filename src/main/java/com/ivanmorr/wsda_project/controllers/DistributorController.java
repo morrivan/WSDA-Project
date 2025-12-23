@@ -8,6 +8,7 @@ import java.util.Optional;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -250,6 +251,155 @@ public class DistributorController {
             response.put("success", false);
             response.put("message", "Errore durante la creazione del distributore: " + e.getMessage());
             
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(response);
+        }
+    }
+
+    /**
+     * Endpoint GET: /api/distributor/machines-status
+     * Restituisce lo stato di tutti i distributori in formato XML
+     */
+    @GetMapping(value = "/machines-status", produces = "application/xml")
+    public ResponseEntity<String> getMachinesStatus() {
+        try {
+            // Recupera tutti i distributori
+            List<Distributor> distributors = distributorService.findAllDistributors();
+            
+            // Costruisci l'XML
+            StringBuilder xmlBuilder = new StringBuilder();
+            xmlBuilder.append("""
+                    <?xml version="1.0" encoding="UTF-8"?>
+                    <machinesResponse success="true" 
+                                      xmlns="http://www.coffeesystem.unipa.it/machines"
+                                      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                                      xsi:schemaLocation="http://www.coffeesystem.unipa.it/machines machines_status_schema.xsd">
+                        <machines>
+                    """);
+            
+            for (Distributor distributor : distributors) {
+                // Conta le erogazioni di oggi
+                Long dispensedToday = distributorService.countTodayDispenses(distributor.getId());
+                
+                xmlBuilder.append(String.format(Locale.US, """
+                            <machine id="%s">
+                                <location>%s</location>
+                                <status>%s</status>
+                                <lastConnection>%s</lastConnection>
+                                <dispensedToday>%d</dispensedToday>
+                                <supplies>
+                    """,
+                    distributor.getId(),
+                    distributor.getLocation(),
+                    distributor.getStatus().getDisplayName(),
+                    distributor.getLastConnection() != null ? distributor.getLastConnection().toString() : "",
+                    dispensedToday
+                ));
+                
+                // Aggiungi i rifornimenti
+                for (var supply : distributor.getSupplies()) {
+                    xmlBuilder.append(String.format(Locale.US, """
+                                    <supply>
+                                        <name>%s</name>
+                                        <icon>%s</icon>
+                                        <level>%d</level>
+                                    </supply>
+                    """,
+                        supply.getSupplyType().getName(),
+                        supply.getSupplyType().getIcon(),
+                        supply.getLevel()
+                    ));
+                }
+                
+                xmlBuilder.append("""
+                                </supplies>
+                            </machine>
+                    """);
+            }
+            
+            xmlBuilder.append("""
+                        </machines>
+                    </machinesResponse>
+                    """);
+            
+            return ResponseEntity.ok()
+                    .header("Content-Type", "application/xml; charset=UTF-8")
+                    .body(xmlBuilder.toString());
+                    
+        } catch (Exception e) {
+            String errorXml = String.format("""
+                    <?xml version="1.0" encoding="UTF-8"?>
+                    <machinesResponse success="false" 
+                                      xmlns="http://www.coffeesystem.unipa.it/machines"
+                                      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                                      xsi:schemaLocation="http://www.coffeesystem.unipa.it/machines machines_status_schema.xsd">
+                        <message>Errore nel caricamento delle macchine: %s</message>
+                    </machinesResponse>
+                    """,
+                e.getMessage()
+            );
+            
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .header("Content-Type", "application/xml; charset=UTF-8")
+                    .body(errorXml);
+        }
+    }
+
+    /**
+     * Endpoint DELETE: /api/distributor/{id}
+     * Elimina un distributore dato l'ID
+     */
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Map<String, Object>> deleteDistributor(@PathVariable String id) {
+        Map<String, Object> response = new HashMap<>();
+        
+        try {
+            boolean deleted = distributorService.deleteDistributor(id);
+            
+            if (deleted) {
+                response.put("success", true);
+                response.put("message", "Distributore eliminato con successo");
+                return ResponseEntity.ok(response);
+            } else {
+                response.put("success", false);
+                response.put("message", "Distributore non trovato");
+                return ResponseEntity.status(HttpStatus.NOT_FOUND).body(response);
+            }
+            
+        } catch (Exception e) {
+            response.put("success", false);
+            response.put("message", "Errore durante l'eliminazione: " + e.getMessage());
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(response);
+        }
+    }
+
+    /**
+     * Endpoint POST: /api/distributor/{id}/toggle-status
+     * Cambia lo stato del distributore tra ACTIVE e INACTIVE
+     */
+    @PostMapping("/{id}/toggle-status")
+    public ResponseEntity<Map<String, Object>> toggleDistributorStatus(@PathVariable String id) {
+        Map<String, Object> response = new HashMap<>();
+        
+        try {
+            Optional<Distributor> updatedDistributor = distributorService.toggleDistributorStatus(id);
+            
+            if (updatedDistributor.isPresent()) {
+                Distributor distributor = updatedDistributor.get();
+                response.put("success", true);
+                response.put("message", "Stato distributore aggiornato");
+                response.put("distributorId", distributor.getId());
+                response.put("status", distributor.getStatus().name());
+                response.put("statusDisplay", distributor.getStatus().getDisplayName());
+                return ResponseEntity.ok(response);
+            } else {
+                response.put("success", false);
+                response.put("message", "Distributore non trovato");
+                return ResponseEntity.status(HttpStatus.NOT_FOUND).body(response);
+            }
+            
+        } catch (Exception e) {
+            response.put("success", false);
+            response.put("message", "Errore durante il cambio di stato: " + e.getMessage());
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(response);
         }
     }
