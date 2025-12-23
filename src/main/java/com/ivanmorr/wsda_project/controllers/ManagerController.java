@@ -1,7 +1,9 @@
 package com.ivanmorr.wsda_project.controllers;
 
 import com.ivanmorr.wsda_project.models.Manager;
+import com.ivanmorr.wsda_project.models.Technician;
 import com.ivanmorr.wsda_project.services.ManagerService;
+import com.ivanmorr.wsda_project.services.TechnicianService;
 import jakarta.servlet.http.HttpSession;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -16,9 +18,11 @@ import java.util.Optional;
 public class ManagerController {
 
     private final ManagerService managerService;
+    private final TechnicianService technicianService;
 
-    public ManagerController(ManagerService managerService) {
+    public ManagerController(ManagerService managerService, TechnicianService technicianService) {
         this.managerService = managerService;
+        this.technicianService = technicianService;
     }
 
     /**
@@ -97,5 +101,55 @@ public class ManagerController {
         response.put("authenticated", false);
         
         return ResponseEntity.ok(response);
+    }
+
+    /**
+     * Crea un nuovo tecnico
+     * POST /api/manager/technicians/create
+     */
+    @PostMapping("/technicians/create")
+    public ResponseEntity<Map<String, Object>> createTechnician(
+            @RequestParam String name,
+            @RequestParam String surname,
+            @RequestParam String email,
+            @RequestParam String password,
+            @RequestParam(required = false) String phoneNumber,
+            HttpSession session) {
+        
+        Map<String, Object> response = new HashMap<>();
+        
+        // Verifica che il gestore sia autenticato
+        Long managerId = (Long) session.getAttribute("managerId");
+        if (managerId == null) {
+            response.put("success", false);
+            response.put("message", "Non autenticato");
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(response);
+        }
+        
+        try {
+            // Crea il nuovo tecnico
+            Technician technician = technicianService.register(name, surname, email, password, phoneNumber);
+            
+            response.put("success", true);
+            response.put("message", "Tecnico creato con successo");
+            response.put("technicianId", technician.getId());
+            response.put("name", technician.getName());
+            response.put("surname", technician.getSurname());
+            response.put("email", technician.getEmail());
+            response.put("phoneNumber", technician.getPhoneNumber());
+            response.put("createdAt", technician.getCreatedAt().toString());
+            
+            return ResponseEntity.ok(response);
+            
+        } catch (IllegalArgumentException e) {
+            response.put("success", false);
+            response.put("message", e.getMessage());
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(response);
+            
+        } catch (Exception e) {
+            response.put("success", false);
+            response.put("message", "Errore durante la creazione del tecnico: " + e.getMessage());
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(response);
+        }
     }
 }

@@ -58,7 +58,7 @@ public class TechnicianService {
      * Verrà usato dal gestore
      */
     @Transactional
-    public Technician register(String name, String surname, String email, String password) {
+    public Technician register(String name, String surname, String email, String password, String phoneNumber) {
         // Verifica che l'email non sia già in uso
         if (technicianRepository.findByEmail(email).isPresent()) {
             throw new IllegalArgumentException("Email già in uso");
@@ -73,6 +73,7 @@ public class TechnicianService {
         technician.setSurname(surname);
         technician.setEmail(email);
         technician.setPassword(password); // TODO: mettere encrypt
+        technician.setPhoneNumber(phoneNumber);
         technician.setCreatedAt(LocalDateTime.now());
         
         return technicianRepository.save(technician);

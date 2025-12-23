@@ -188,9 +188,8 @@ $(function () {
         }
     }
     
-    // TODO Sarà poi fatta tramite richieste al controller/db
+    // Funzione per aggiungere un nuovo tecnico
     function addTechnician() {
-        const techId = $("#techId").val().trim().toUpperCase();
         const techName = $("#techName").val().trim();
         const techSurname = $("#techSurname").val().trim();
         const techEmail = $("#techEmail").val().trim();
@@ -198,7 +197,7 @@ $(function () {
         const techPassword = $("#techPassword").val();
         
         // Validazione base
-        if (!techId || !techName || !techSurname || !techEmail || !techPassword) {
+        if (!techName || !techSurname || !techEmail || !techPassword) {
             showMessage("Compila tutti i campi obbligatori", "error");
             return;
         }
@@ -210,70 +209,48 @@ $(function () {
             return;
         }
         
-        // Controlla se l'ID esiste già
-        if ($(`tr[data-tech-id="${techId}"]`).length > 0) {
-            showMessage(`Il tecnico con ID ${techId} esiste già`, "error");
-            return;
-        }
+        // Disabilita il pulsante durante la creazione
+        const $submitBtn = $("#addTechnicianForm button[type='submit']");
+        const originalText = $submitBtn.text();
+        $submitBtn.prop("disabled", true).text("Creazione in corso...");
         
-        // Controlla se l'email esiste già
-        let emailExists = false;
-        $("#techniciansTableBody tr").each(function() {
-            const rowEmail = $(this).find("td:eq(2)").text();
-            if (rowEmail === techEmail) {
-                emailExists = true;
-                return false; // break
+        // Chiamata AJAX al backend
+        $.ajax({
+            url: "/api/manager/technicians/create",
+            type: "POST",
+            data: {
+                name: techName,
+                surname: techSurname,
+                email: techEmail,
+                password: techPassword,
+                phoneNumber: techPhone
+            },
+            success: function(response) {
+                if (response.success) {
+                    showMessage(`Tecnico ${response.technicianId} creato con successo!`, "success");
+                    
+                    // Reset del form
+                    $("#addTechnicianForm")[0].reset();
+                    
+                    // Ricarica la lista dei tecnici
+                    loadTechnicians();
+                } else {
+                    showMessage(response.message || "Errore durante la creazione del tecnico", "error");
+                }
+                $submitBtn.prop("disabled", false).text(originalText);
+            },
+            error: function(xhr, status, error) {
+                console.error("Errore durante la creazione del tecnico:", error);
+                
+                let errorMessage = "Errore durante la creazione del tecnico";
+                if (xhr.responseJSON && xhr.responseJSON.message) {
+                    errorMessage = xhr.responseJSON.message;
+                }
+                
+                showMessage(errorMessage, "error");
+                $submitBtn.prop("disabled", false).text(originalText);
             }
         });
-        
-        if (emailExists) {
-            showMessage("Un tecnico con questa email esiste già", "error");
-            return;
-        }
-        
-        const today = new Date();
-        const dataFormattata = formatDate(today.toISOString());
-        
-        const rowHtml = `
-            <tr data-tech-id="${techId}" class="new-row">
-                <td><strong>${techId}</strong></td>
-                <td>${techName} ${techSurname}</td>
-                <td>${techEmail}</td>
-                <td>${techPhone || "-"}</td>
-                <td>${dataFormattata}</td>
-                <td>
-                    <div class="table-actions">
-                        <button class="btn-icon btn-view" data-tech-id="${techId}" title="Visualizza Stato">
-                            <img src="/assets/icons/view.svg" alt="View" />
-                        </button>
-                        <button class="btn-icon btn-edit" data-tech-id="${techId}" title="Modifica">
-                            <img src="/assets/icons/edit.svg" alt="Edit" />
-                        </button>
-                        <button class="btn-danger btn-icon btn-delete" data-tech-id="${techId}" title="Elimina">
-                            <img src="/assets/icons/delete.svg" alt="Delete" />
-                        </button>
-                    </div>
-                </td>
-            </tr>
-        `;
-        
-        // Rimuove il messaggio "Nessun tecnico presente" se esiste
-        $("#techniciansTableBody").find('td[colspan="6"]').closest('tr').remove();
-        
-        const $newRow = $(rowHtml);
-        $newRow.hide();
-        $("#techniciansTableBody").append($newRow);
-        $newRow.fadeIn(600);
-        
-        attachButtonHandlers();
-        
-        showMessage(`Tecnico ${techId} aggiunto con successo! (I dati saranno persi al refresh della pagina)`, "success");
-        
-        $("#addTechnicianForm")[0].reset();
-        
-        $('html, body').animate({
-            scrollTop: $("#techniciansTableBody").offset().top - 100
-        }, 500);
     }
     
     function showMessage(text, type) {
