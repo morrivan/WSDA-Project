@@ -42,7 +42,7 @@ $(function () {
     
     function loadTechnicians() {
         $.ajax({
-            url: "/xml/technicians_status.xml",
+            url: "/api/manager/technicians-status",
             type: "GET",
             dataType: "xml",
             success: function(xml) {

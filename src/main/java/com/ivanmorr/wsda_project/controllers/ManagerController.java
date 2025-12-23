@@ -10,6 +10,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
@@ -189,6 +190,62 @@ public class ManagerController {
             response.put("success", false);
             response.put("message", "Errore durante l'eliminazione: " + e.getMessage());
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(response);
+        }
+    }
+
+    /**
+     * Ottiene la lista di tutti i tecnici in formato XML
+     * GET /api/manager/technicians-status
+     */
+    @GetMapping(value = "/technicians-status", produces = "application/xml")
+    public ResponseEntity<String> getTechniciansStatus() {
+        try {
+            // Recupera tutti i tecnici
+            List<Technician> technicians = technicianService.findAllTechnicians();
+            
+            // Costruisci l'XML
+            StringBuilder xmlBuilder = new StringBuilder();
+            xmlBuilder.append("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n");
+            xmlBuilder.append("<tech_response success=\"true\">\n");
+            xmlBuilder.append("  <technicians>\n");
+            
+            for (Technician technician : technicians) {
+                xmlBuilder.append(String.format(
+                    "    <tech id=\"%s\">\n" +
+                    "      <nome>%s</nome>\n" +
+                    "      <cognome>%s</cognome>\n" +
+                    "      <email>%s</email>\n" +
+                    "      <n_telefono>%s</n_telefono>\n" +
+                    "      <data_registrazione>%s</data_registrazione>\n" +
+                    "    </tech>\n",
+                    technician.getId(),
+                    technician.getName(),
+                    technician.getSurname(),
+                    technician.getEmail(),
+                    technician.getPhoneNumber() != null ? technician.getPhoneNumber() : "",
+                    technician.getCreatedAt() != null ? technician.getCreatedAt().toString() : ""
+                ));
+            }
+            
+            xmlBuilder.append("  </technicians>\n");
+            xmlBuilder.append("</tech_response>");
+            
+            return ResponseEntity.ok()
+                    .header("Content-Type", "application/xml; charset=UTF-8")
+                    .body(xmlBuilder.toString());
+                    
+        } catch (Exception e) {
+            String errorXml = String.format(
+                "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n" +
+                "<tech_response success=\"false\">\n" +
+                "  <message>Errore nel caricamento dei tecnici: %s</message>\n" +
+                "</tech_response>",
+                e.getMessage()
+            );
+            
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .header("Content-Type", "application/xml; charset=UTF-8")
+                    .body(errorXml);
         }
     }
 }
