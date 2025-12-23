@@ -165,26 +165,43 @@ $(function () {
     }
     
     // Funzione per eliminare un tecnico
-    // TODO: fare con spring
     function deleteTechnician(techId) {
-        if (confirm(`Sei sicuro di voler eliminare il tecnico ${techId}?\n\nNOTA: L'eliminazione è temporanea e i dati torneranno al refresh della pagina.`)) {
-            const $row = $(`tr[data-tech-id="${techId}"]`);
-            
-            $row.fadeOut(400, function() {
-                $(this).remove();
-                
-                if ($("#techniciansTableBody tr").length === 0) {
-                    $("#techniciansTableBody").html(`
-                        <tr>
-                            <td colspan="6" style="text-align: center; padding: 2rem; color: #666;">
-                                Nessun tecnico presente nel sistema
-                            </td>
-                        </tr>
-                    `);
+        if (confirm(`Sei sicuro di voler eliminare definitivamente il tecnico ${techId}?`)) {
+            $.ajax({
+                url: `/api/manager/technicians/${techId}`,
+                type: 'DELETE',
+                success: function(response) {
+                    if (response.success) {
+                        showMessage(`Tecnico ${techId} eliminato con successo`, "success");
+                        
+                        // Rimuovi la riga dalla tabella con animazione
+                        const $row = $(`tr[data-tech-id="${techId}"]`);
+                        $row.fadeOut(400, function() {
+                            $(this).remove();
+                            
+                            if ($("#techniciansTableBody tr").length === 0) {
+                                $("#techniciansTableBody").html(`
+                                    <tr>
+                                        <td colspan="6" style="text-align: center; padding: 2rem; color: #666;">
+                                            Nessun tecnico presente nel sistema
+                                        </td>
+                                    </tr>
+                                `);
+                            }
+                        });
+                    } else {
+                        showMessage(response.message || "Errore durante l'eliminazione", "error");
+                    }
+                },
+                error: function(xhr, status, error) {
+                    console.error("Errore durante l'eliminazione:", error);
+                    let errorMessage = "Errore durante l'eliminazione del tecnico";
+                    if (xhr.responseJSON && xhr.responseJSON.message) {
+                        errorMessage = xhr.responseJSON.message;
+                    }
+                    showMessage(errorMessage, "error");
                 }
             });
-            
-            showMessage(`Tecnico ${techId} eliminato (temporaneamente)`, "success");
         }
     }
     

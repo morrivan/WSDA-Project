@@ -78,4 +78,17 @@ public class TechnicianService {
         
         return technicianRepository.save(technician);
     }
+
+    /**
+     * Elimina un tecnico dato l'ID
+     */
+    @Transactional
+    public boolean deleteTechnician(String id) {
+        Optional<Technician> technician = technicianRepository.findById(id);
+        if (technician.isPresent()) {
+            technicianRepository.delete(technician.get());
+            return true;
+        }
+        return false;
+    }
 }

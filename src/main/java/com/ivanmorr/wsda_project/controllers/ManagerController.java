@@ -152,4 +152,43 @@ public class ManagerController {
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(response);
         }
     }
+
+    /**
+     * Elimina un tecnico
+     * DELETE /api/manager/technicians/{id}
+     */
+    @DeleteMapping("/technicians/{id}")
+    public ResponseEntity<Map<String, Object>> deleteTechnician(
+            @PathVariable String id,
+            HttpSession session) {
+        
+        Map<String, Object> response = new HashMap<>();
+        
+        // Verifica che il gestore sia autenticato
+        Long managerId = (Long) session.getAttribute("managerId");
+        if (managerId == null) {
+            response.put("success", false);
+            response.put("message", "Non autenticato");
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(response);
+        }
+        
+        try {
+            boolean deleted = technicianService.deleteTechnician(id);
+            
+            if (deleted) {
+                response.put("success", true);
+                response.put("message", "Tecnico eliminato con successo");
+                return ResponseEntity.ok(response);
+            } else {
+                response.put("success", false);
+                response.put("message", "Tecnico non trovato");
+                return ResponseEntity.status(HttpStatus.NOT_FOUND).body(response);
+            }
+            
+        } catch (Exception e) {
+            response.put("success", false);
+            response.put("message", "Errore durante l'eliminazione: " + e.getMessage());
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(response);
+        }
+    }
 }
