@@ -17,6 +17,20 @@ const BEVERAGE_ICONS = {
   "cioccolata": "🍫",
   "hot-chocolate": "🍫",
   
+  // Bicchieri
+  "cup": "🥤",
+  "cups": "🥤",
+  "bicchiere": "🥤",
+  "bicchieri": "🥤",
+  
+  // Zucchero
+  "sugar": "🧂",
+  "zucchero": "🧂",
+  
+  // Acqua
+  "water": "💧",
+  "acqua": "💧",
+  
   // Default fallback
   "default": "🥤"
 };
