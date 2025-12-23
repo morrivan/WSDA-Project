@@ -7,6 +7,7 @@ import com.ivanmorr.wsda_project.utils.IdGenerator;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.LocalDateTime;
 import java.util.Optional;
 
 @Service
@@ -45,11 +46,6 @@ public class TechnicianService {
             return Optional.empty();
         }
         
-        // Verifica che il tecnico sia attivo
-        if (!technician.get().isActive()) {
-            return Optional.empty();
-        }
-        
         // if (!technician.get().getPassword().equals(password)) {
         //     return Optional.empty();
         // }
@@ -77,7 +73,7 @@ public class TechnicianService {
         technician.setSurname(surname);
         technician.setEmail(email);
         technician.setPassword(password); // TODO: mettere encrypt
-        technician.setActive(true);
+        technician.setCreatedAt(LocalDateTime.now());
         
         return technicianRepository.save(technician);
     }
