@@ -66,7 +66,7 @@ $(function () {
 
   function loadMachineData(machineId) {
     $.ajax({
-      url: "/xml/machines_status.xml",
+      url: "/api/distributor/machines-status",
       type: "GET",
       dataType: "xml",
       success: function (xml) {
@@ -152,8 +152,11 @@ $(function () {
 
     $machine.find("supply").each(function () {
       const name = $(this).find("name").text();
-      const icon = $(this).find("icon").text();
+      const iconName = $(this).find("icon").text();
       const level = parseInt($(this).find("level").text());
+
+      // Converte il nome dell'icona in emoji
+      const icon = getIconEmoji(iconName);
 
       // in base al livello, sceglie la classe css per applicare un deteminato stile
       let levelClass = "high";

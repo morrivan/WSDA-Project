@@ -4,7 +4,6 @@ import com.ivanmorr.wsda_project.models.Manager;
 import com.ivanmorr.wsda_project.repositories.ManagerRepository;
 
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Optional;
 
@@ -48,25 +47,5 @@ public class ManagerService {
         
         return manager;
     }
-    
-    /**
-     * Registra un nuovo gestore
-     * 
-     */
-    // TODO: da eliminare
-    // @Transactional
-    // public Manager register(String name, String surname, String email, String password) {
-    //     // Verifica che l'email non sia già in uso
-    //     if (managerRepository.findByEmail(email).isPresent()) {
-    //         throw new IllegalArgumentException("Email già in uso");
-    //     }
-        
-    //     Manager manager = new Manager();
-    //     manager.setName(name);
-    //     manager.setSurname(surname);
-    //     manager.setEmail(email);
-    //     manager.setPassword(password); // TODO: encypt della password
-        
-    //     return managerRepository.save(manager);
-    // }
+
 }
