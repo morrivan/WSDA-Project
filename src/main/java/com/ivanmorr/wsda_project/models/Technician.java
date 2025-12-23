@@ -11,7 +11,7 @@ public class Technician {
     @Id
     // @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(length = 10)
-    private String id;
+    private String id; // es T001, T002, ecc..
 
     @NotBlank
     @Column(nullable = false)

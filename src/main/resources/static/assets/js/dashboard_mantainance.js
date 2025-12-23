@@ -1,6 +1,58 @@
 $(function () {
   $("#statusSection").hide();
 
+  // Verifica se il tecnico è autenticato
+  checkAuthentication();
+
+  // Carica i dati del tecnico
+  loadTechnicianData();
+
+  $("#searchForm").on("submit", function (e) {
+    e.preventDefault();
+    const machineId = $("#searchInput").val().trim().toUpperCase();
+
+    if (!machineId) {
+      showMessage("Inserisci un ID distributore valido", "error");
+      return;
+    }
+
+    loadMachineData(machineId);
+  });
+
+  function checkAuthentication() {
+    $.ajax({
+      url: '/api/maintenance/check-session',
+      method: 'GET',
+      success: function(response) {
+        if (!response.authenticated) {
+          // Non autenticato - reindirizza al login
+          window.location.href = '/maintenance/login.html';
+        }
+      },
+      error: function() {
+        // Errore nella verifica - reindirizza al login per sicurezza
+        window.location.href = '/maintenance/login.html';
+      }
+    });
+  }
+
+  function loadTechnicianData() {
+    $.ajax({
+      url: '/api/maintenance/check-session',
+      method: 'GET',
+      success: function(response) {
+        if (response.authenticated) {
+          $('#techId').text(response.technicianId);
+          $('#techName').text(response.name + ' ' + response.surname);
+          // TODO: caricare il numero di macchine gestite dal backend
+        }
+      },
+      error: function() {
+        console.error('Errore nel caricamento dei dati del tecnico');
+      }
+    });
+  }
+
   $("#searchForm").on("submit", function (e) {
     e.preventDefault();
     const machineId = $("#searchInput").val().trim().toUpperCase();
@@ -195,6 +247,16 @@ $(function () {
   }
 
   $("#logoutBtn").on("click", function () {
-    window.location.href = "/maintenance/login.html";
+    $.ajax({
+      url: '/api/maintenance/logout',
+      method: 'POST',
+      success: function() {
+        window.location.href = "/maintenance/login.html";
+      },
+      error: function() {
+        // Anche in caso di errore, reindirizza al login
+        window.location.href = "/maintenance/login.html";
+      }
+    });
   });
 });

@@ -114,12 +114,16 @@ $(function () {
         const name = $(this).find("name").text();
         const iconName = $(this).find("icon").text();
         const price = parseFloat($(this).find("price").text());
+        const dispensingTime = parseInt($(this).find("dispensingTime").text()) || 8000;
         
         // Converti il nome dell'icona in emoji usando la funzione di mappatura
         const iconEmoji = getIconEmoji(iconName);
 
         const beverageCard = `
-          <div class="beverage-card" data-beverage="${id}" data-price="${price.toFixed(2)}">
+          <div class="beverage-card" 
+               data-beverage="${id}" 
+               data-price="${price.toFixed(2)}"
+               data-dispensing-time="${dispensingTime}">
             <div class="beverage-icon">${iconEmoji}</div>
             <div class="beverage-name">${name}</div>
             <div class="beverage-price">€ ${price.toFixed(2)}</div>
@@ -382,9 +386,9 @@ $(function () {
     const previousCredit = currentCredit;
     currentCredit = currentCredit - selectedPrice;
 
-    const beverageName = $(".beverage-card.selected .beverage-name").text();
-    // TODO: prendere questo dato dal file xml dei prodotti
-    const dispensingTime = 8000; // Tempo di erogazione in millisecondi (3 secondi)
+    const $selectedCard = $(".beverage-card.selected");
+    const beverageName = $selectedCard.find(".beverage-name").text();
+    const dispensingTime = parseInt($selectedCard.data("dispensing-time")) || 8000;
 
     // Disabilita il pulsante durante l'erogazione
     $("#purchaseBtn").prop("disabled", true).text("Erogazione in corso...");
