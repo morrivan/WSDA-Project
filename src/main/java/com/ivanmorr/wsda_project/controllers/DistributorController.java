@@ -18,8 +18,10 @@ import org.springframework.web.bind.annotation.RestController;
 import com.ivanmorr.wsda_project.models.Beverage;
 import com.ivanmorr.wsda_project.models.Customer;
 import com.ivanmorr.wsda_project.models.Distributor;
+import com.ivanmorr.wsda_project.models.Purchase;
 import com.ivanmorr.wsda_project.services.BeverageService;
 import com.ivanmorr.wsda_project.services.DistributorService;
+import com.ivanmorr.wsda_project.services.PurchaseService;
 import org.springframework.web.bind.annotation.GetMapping;
 
 @RestController
@@ -27,11 +29,14 @@ import org.springframework.web.bind.annotation.GetMapping;
 public class DistributorController {
     private final DistributorService distributorService;
     private final BeverageService beverageService;
+    private final PurchaseService purchaseService;
 
     public DistributorController(DistributorService distributorService,
-                                BeverageService beverageService) {
+                                BeverageService beverageService,
+                                PurchaseService purchaseService) {
         this.distributorService = distributorService;
         this.beverageService = beverageService;
+        this.purchaseService = purchaseService;
     }
 
     // Endpoint GET /api/distributor/{id}
@@ -400,6 +405,44 @@ public class DistributorController {
         } catch (Exception e) {
             response.put("success", false);
             response.put("message", "Errore durante il cambio di stato: " + e.getMessage());
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(response);
+        }
+    }
+
+    /**
+     * Endpoint POST: /api/distributor/{id}/dispense
+     * Eroga una bevanda, decrementa credito e rifornimenti
+     */
+    @PostMapping("/{id}/dispense")
+    public ResponseEntity<Map<String, Object>> dispenseBeverage(
+            @PathVariable String id,
+            @RequestParam String customerId,
+            @RequestParam Long beverageId,
+            @RequestParam(defaultValue = "0") Integer sugarAmount) {
+        
+        Map<String, Object> response = new HashMap<>();
+        
+        try {
+            // Processa l'acquisto
+            Purchase purchase = purchaseService.processPurchase(customerId, beverageId, id, sugarAmount);
+            
+            response.put("success", true);
+            response.put("message", "Erogazione completata con successo");
+            response.put("purchaseId", purchase.getId());
+            response.put("beverageName", purchase.getBeverage().getName());
+            response.put("price", purchase.getPrice());
+            response.put("dispensingTime", purchase.getBeverage().getDispensingTime());
+            
+            return ResponseEntity.ok(response);
+            
+        } catch (IllegalArgumentException e) {
+            response.put("success", false);
+            response.put("message", e.getMessage());
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(response);
+            
+        } catch (Exception e) {
+            response.put("success", false);
+            response.put("message", "Errore durante l'erogazione: " + e.getMessage());
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(response);
         }
     }

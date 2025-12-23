@@ -383,9 +383,6 @@ $(function () {
       return;
     }
 
-    const previousCredit = currentCredit;
-    currentCredit = currentCredit - selectedPrice;
-
     const $selectedCard = $(".beverage-card.selected");
     const beverageName = $selectedCard.find(".beverage-name").text();
     const dispensingTime = parseInt($selectedCard.data("dispensing-time")) || 8000;
@@ -400,34 +397,74 @@ $(function () {
     $(".beverages-section").addClass("disabled");
     $(".sugar-section").addClass("disabled");
 
-    // Mostra la barra di caricamento
-    showDispensingProgress(dispensingTime, function () {
-      // Callback eseguito al completamento dell'erogazione
-      showDispensingMessage(
-        "<strong>" +
-          beverageName +
-          "</strong> erogato con " +
-          sugarAmount +
-          " cucchiaini di zucchero. " +
-          "Credito diminuito di <strong>€ " +
-          selectedPrice.toFixed(2) +
-          "</strong>.",
-        4000
-      );
+    // Chiama l'endpoint di erogazione
+    $.ajax({
+      url: `/api/distributor/${DISTRIBUTOR_ID}/dispense`,
+      type: "POST",
+      data: {
+        customerId: currentUser.id,
+        beverageId: selectedBeverage,
+        sugarAmount: sugarAmount
+      },
+      success: function(response) {
+        if (response.success) {
+          console.log("Erogazione completata:", response);
+          
+          // Usa il tempo di erogazione dalla risposta del server
+          const actualDispensingTime = response.dispensingTime || dispensingTime;
+          
+          // Mostra la barra di caricamento
+          showDispensingProgress(actualDispensingTime, function () {
+            // Callback eseguito al completamento dell'erogazione
+            showDispensingMessage(
+              "<strong>" +
+                response.beverageName +
+                "</strong> erogato con " +
+                sugarAmount +
+                " cucchiaini di zucchero. " +
+                "Credito diminuito di <strong>€ " +
+                response.price.toFixed(2) +
+                "</strong>.",
+              4000
+            );
 
-      $("#credit").text("€ " + currentCredit.toFixed(2));
+            // Aggiorna il credito (ricarica i dati dell'utente per essere sicuri)
+            checkConnectedUser();
 
-      $("#credit").addClass("credit-updated");
-      setTimeout(function () {
-        $("#credit").removeClass("credit-updated");
-      }, 1000);
+            // Riabilita la selezione dei prodotti e dello zucchero
+            isDispensing = false;
+            $(".beverages-section").removeClass("disabled");
+            $(".sugar-section").removeClass("disabled");
 
-      // Riabilita la selezione dei prodotti e dello zucchero
-      isDispensing = false;
-      $(".beverages-section").removeClass("disabled");
-      $(".sugar-section").removeClass("disabled");
-
-      resetSelection();
+            resetSelection();
+          });
+        } else {
+          // Errore nell'erogazione
+          showMessage("❌ " + (response.message || "Errore durante l'erogazione"), "error", 5000);
+          
+          // Riabilita tutto
+          isDispensing = false;
+          $(".beverages-section").removeClass("disabled");
+          $(".sugar-section").removeClass("disabled");
+          $("#purchaseBtn").prop("disabled", false).text("Acquista per € " + selectedPrice.toFixed(2));
+        }
+      },
+      error: function(xhr, status, error) {
+        console.error("Errore durante l'erogazione:", error);
+        
+        let errorMessage = "Errore durante l'erogazione";
+        if (xhr.responseJSON && xhr.responseJSON.message) {
+          errorMessage = xhr.responseJSON.message;
+        }
+        
+        showMessage("❌ " + errorMessage, "error", 5000);
+        
+        // Riabilita tutto
+        isDispensing = false;
+        $(".beverages-section").removeClass("disabled");
+        $(".sugar-section").removeClass("disabled");
+        $("#purchaseBtn").prop("disabled", false).text("Acquista per € " + selectedPrice.toFixed(2));
+      }
     });
   });
 
