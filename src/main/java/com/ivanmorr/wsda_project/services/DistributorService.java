@@ -1,23 +1,38 @@
 package com.ivanmorr.wsda_project.services;
 
+import java.time.LocalDateTime;
+import java.util.List;
 import java.util.Optional;
 
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
+import com.ivanmorr.wsda_project.enums.DistributorStatus;
 import com.ivanmorr.wsda_project.models.Customer;
 import com.ivanmorr.wsda_project.models.Distributor;
+import com.ivanmorr.wsda_project.models.DistributorSupply;
+import com.ivanmorr.wsda_project.models.SupplyType;
 import com.ivanmorr.wsda_project.repositories.CustomerRepository;
 import com.ivanmorr.wsda_project.repositories.DistributorRepository;
+import com.ivanmorr.wsda_project.repositories.SupplyTypeRepository;
+import com.ivanmorr.wsda_project.utils.IdGenerator;
 
 @Service
 public class DistributorService {
 
     private final DistributorRepository distributorRepository;
     private final CustomerRepository customerRepository;
+    private final SupplyTypeRepository supplyTypeRepository;
+    private final IdGenerator idGenerator;
 
-    public DistributorService(DistributorRepository distributorRepository, CustomerRepository customerRepository) {
+    public DistributorService(DistributorRepository distributorRepository, 
+                             CustomerRepository customerRepository,
+                             SupplyTypeRepository supplyTypeRepository,
+                             IdGenerator idGenerator) {
         this.distributorRepository = distributorRepository;
         this.customerRepository = customerRepository;
+        this.supplyTypeRepository = supplyTypeRepository;
+        this.idGenerator = idGenerator;
     }
 
     // Metodi
@@ -36,6 +51,39 @@ public class DistributorService {
         }
 
         return customerRepository.findByConnectedDistributor(distributor.get());
+    }
+
+    /**
+     * Crea un nuovo distributore con ID auto-generato e inizializza tutti i rifornimenti a 100%
+     * Nota: latitude e longitude NON vengono salvati nel DB di Spring Boot,
+     * servono solo per la registrazione nel servizio di monitoraggio JakartaEE
+     */
+    @Transactional
+    public Distributor createDistributor(String location, Double latitude, Double longitude) {
+        // Genera un nuovo ID per il distributore
+        String newId = idGenerator.generateNextId("distributors", "D", "id");
+        
+        // Crea il distributore (senza lat/lon - quelli vanno solo al servizio di monitoraggio)
+        Distributor distributor = new Distributor();
+        distributor.setId(newId);
+        distributor.setLocation(location);
+        distributor.setStatus(DistributorStatus.ACTIVE);
+        distributor.setLastConnection(LocalDateTime.now());
+        
+        // Salva il distributore
+        distributor = distributorRepository.save(distributor);
+        
+        // Carica tutti i tipi di rifornimento
+        List<SupplyType> allSupplyTypes = supplyTypeRepository.findAll();
+        
+        // Crea un DistributorSupply per ogni SupplyType con livello 100
+        for (SupplyType supplyType : allSupplyTypes) {
+            DistributorSupply supply = new DistributorSupply(distributor, supplyType, 100);
+            distributor.getSupplies().add(supply);
+        }
+        
+        // Salva di nuovo il distributore con i rifornimenti
+        return distributorRepository.save(distributor);
     }
 
 }

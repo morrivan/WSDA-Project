@@ -1,14 +1,44 @@
 $(function () {
+    // Verifica se il gestore è autenticato
+    checkAuthentication();
+    
     loadMachines();
     
     $("#logoutBtn").on("click", function() {
-        window.location.href = "../../manager/login.html";
+        $.ajax({
+            url: '/api/manager/logout',
+            method: 'POST',
+            success: function() {
+                window.location.href = "/manager/login.html";
+            },
+            error: function() {
+                // Anche in caso di errore, reindirizza al login
+                window.location.href = "/manager/login.html";
+            }
+        });
     });
     
     $("#addMachineForm").on("submit", function(e) {
         e.preventDefault();
         addMachine();
     });
+    
+    function checkAuthentication() {
+        $.ajax({
+            url: '/api/manager/check-session',
+            method: 'GET',
+            success: function(response) {
+                if (!response.authenticated) {
+                    // Non autenticato - reindirizza al login
+                    window.location.href = '/manager/login.html';
+                }
+            },
+            error: function() {
+                // Errore nella verifica - reindirizza al login per sicurezza
+                window.location.href = '/manager/login.html';
+            }
+        });
+    }
     
     function loadMachines() {
         $.ajax({
@@ -215,73 +245,65 @@ $(function () {
     }
     
     function addMachine() {
-        const machineId = $("#machineId").val().trim().toUpperCase();
         const location = $("#location").val().trim();
+        const latitude = $("#latitude").val().trim();
+        const longitude = $("#longitude").val().trim();
         
         // Validazione base
-        if (!machineId || !location) {
-            showMessage("Compila tutti i campi obbligatori", "error");
+        if (!location) {
+            showMessage("La posizione è obbligatoria", "error");
             return;
         }
         
-        if ($(`tr[data-machine-id="${machineId}"]`).length > 0) {
-            showMessage(`La macchina con ID ${machineId} esiste già`, "error");
-            return;
+        // Disabilita il pulsante durante la creazione
+        const $submitBtn = $("#addMachineForm button[type='submit']");
+        const originalText = $submitBtn.text();
+        $submitBtn.prop("disabled", true).text("Creazione in corso...");
+        
+        // Prepara i dati da inviare
+        const data = {
+            location: location
+        };
+        
+        // Aggiungi latitudine e longitudine solo se forniti
+        if (latitude) {
+            data.latitude = parseFloat(latitude);
+        }
+        if (longitude) {
+            data.longitude = parseFloat(longitude);
         }
         
-        const now = new Date();
-        const lastConnectionFormatted = formatDateTime(now.toISOString());
-        
-        const rowHtml = `
-            <tr data-machine-id="${machineId}" class="new-row">
-                <td><strong>${machineId}</strong></td>
-                <td>${location}</td>
-                <td>${lastConnectionFormatted}</td>
-                <td>0</td>
-                <td>
-                    <span class="status-badge active">Attivo</span>
-                </td>
-                <td>
-                    <label class="switch">
-                        <input type="checkbox" checked data-machine-id="${machineId}" class="machine-toggle" />
-                        <span class="slider"></span>
-                    </label>
-                </td>
-                <td>
-                    <div class="table-actions">
-                        <button class="btn-icon btn-view" data-machine-id="${machineId}" title="Visualizza Stato">
-                            <img src="/assets/icons/view.svg" alt="View" />
-                        </button>
-                        <button class="btn-icon btn-edit" data-machine-id="${machineId}" title="Modifica">
-                            <img src="/assets/icons/edit.svg" alt="Edit" />
-                        </button>
-                        <button class="btn-danger btn-icon btn-delete" data-machine-id="${machineId}" title="Elimina">
-                            <img src="/assets/icons/delete.svg" alt="Delete" />
-                        </button>
-                    </div>
-                </td>
-            </tr>
-        `;
-        
-        // Rimuove il messaggio "Nessuna macchina presente" se esiste
-        $("#machinesTableBody").find('td[colspan="7"]').closest('tr').remove();
-        
-        const $newRow = $(rowHtml);
-        $newRow.hide();
-        $("#machinesTableBody").append($newRow);
-        $newRow.fadeIn(600);
-        
-        // Aggiungi event handlers per i pulsanti e toggle della nuova riga
-        attachButtonHandlers();
-        attachToggleHandlers();
-        
-        showMessage(`Macchina ${machineId} aggiunta con successo! (I dati saranno persi al refresh della pagina)`, "success");
-        
-        $("#addMachineForm")[0].reset();
-        
-        $('html, body').animate({
-            scrollTop: $("#machinesTableBody").offset().top - 100
-        }, 500);
+        // Chiamata AJAX al backend
+        $.ajax({
+            url: "/api/distributor/create",
+            type: "POST",
+            data: data,
+            success: function(response) {
+                if (response.success) {
+                    showMessage(`Distributore ${response.distributorId} creato con successo!`, "success");
+                    
+                    // Reset del form
+                    $("#addMachineForm")[0].reset();
+                    
+                    // Ricarica la lista delle macchine
+                    loadMachines();
+                } else {
+                    showMessage(response.message || "Errore durante la creazione del distributore", "error");
+                }
+                $submitBtn.prop("disabled", false).text(originalText);
+            },
+            error: function(xhr, status, error) {
+                console.error("Errore durante la creazione del distributore:", error);
+                
+                let errorMessage = "Errore durante la creazione del distributore";
+                if (xhr.responseJSON && xhr.responseJSON.message) {
+                    errorMessage = xhr.responseJSON.message;
+                }
+                
+                showMessage(errorMessage, "error");
+                $submitBtn.prop("disabled", false).text(originalText);
+            }
+        });
     }
     
     function showMessage(text, type) {

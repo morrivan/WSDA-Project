@@ -9,7 +9,9 @@ import java.util.Optional;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.ivanmorr.wsda_project.models.Beverage;
@@ -199,6 +201,57 @@ public class DistributorController {
         return ResponseEntity.ok()
                 .header("Content-Type", "application/xml; charset=UTF-8")
                 .body(xmlBuilder.toString());
+    }
+
+    /**
+     * Endpoint POST: /api/distributor/create
+     * Crea un nuovo distributore con rifornimenti inizializzati a 100%
+     * e registra il distributore nel servizio di monitoraggio JakartaEE
+     */
+    @PostMapping("/create")
+    public ResponseEntity<Map<String, Object>> createDistributor(
+            @RequestParam String location,
+            @RequestParam(required = false) Double latitude,
+            @RequestParam(required = false) Double longitude) {
+        
+        Map<String, Object> response = new HashMap<>();
+        
+        try {
+            // Crea il distributore nel database Spring Boot
+            Distributor distributor = distributorService.createDistributor(location, latitude, longitude);
+            
+            // TODO: Registra il distributore nel servizio di monitoraggio JakartaEE
+            // Fare una chiamata HTTP POST al servizio JakartaEE passando:
+            // - distributorId: distributor.getId()
+            // - location: distributor.getLocation()
+            // - latitude: latitude (se fornita)
+            // - longitude: longitude (se fornita)
+            //
+            // Esempio con RestTemplate o WebClient:
+            // String monitoringServiceUrl = "http://localhost:8081/api/monitoring/distributors/register";
+            // Map<String, Object> monitoringData = new HashMap<>();
+            // monitoringData.put("distributorId", distributor.getId());
+            // monitoringData.put("location", location);
+            // if (latitude != null) monitoringData.put("latitude", latitude);
+            // if (longitude != null) monitoringData.put("longitude", longitude);
+            // restTemplate.postForObject(monitoringServiceUrl, monitoringData, Map.class);
+            
+            response.put("success", true);
+            response.put("message", "Distributore creato con successo");
+            response.put("distributorId", distributor.getId());
+            response.put("location", distributor.getLocation());
+            // Restituisci lat/lon nella risposta anche se non salvati nel DB
+            if (latitude != null) response.put("latitude", latitude);
+            if (longitude != null) response.put("longitude", longitude);
+            
+            return ResponseEntity.ok(response);
+            
+        } catch (Exception e) {
+            response.put("success", false);
+            response.put("message", "Errore durante la creazione del distributore: " + e.getMessage());
+            
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(response);
+        }
     }
 
 }

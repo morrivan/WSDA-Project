@@ -1,14 +1,44 @@
 $(function () {
+    // Verifica se il gestore è autenticato
+    checkAuthentication();
+    
     loadTechnicians();
     
     $("#logoutBtn").on("click", function() {
-        window.location.href = "/manager/login.html";
+        $.ajax({
+            url: '/api/manager/logout',
+            method: 'POST',
+            success: function() {
+                window.location.href = "/manager/login.html";
+            },
+            error: function() {
+                // Anche in caso di errore, reindirizza al login
+                window.location.href = "/manager/login.html";
+            }
+        });
     });
     
     $("#addTechnicianForm").on("submit", function(e) {
         e.preventDefault();
         addTechnician();
     });
+    
+    function checkAuthentication() {
+        $.ajax({
+            url: '/api/manager/check-session',
+            method: 'GET',
+            success: function(response) {
+                if (!response.authenticated) {
+                    // Non autenticato - reindirizza al login
+                    window.location.href = '/manager/login.html';
+                }
+            },
+            error: function() {
+                // Errore nella verifica - reindirizza al login per sicurezza
+                window.location.href = '/manager/login.html';
+            }
+        });
+    }
     
     function loadTechnicians() {
         $.ajax({
