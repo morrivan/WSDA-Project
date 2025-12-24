@@ -410,7 +410,80 @@ public class DistributorController {
     }
 
     /**
-     * Endpoint POST: /api/distributor/{id}/dispense
+     * Endpoint POST: /api/distributor/{id}/dispense/verify
+     * Verifica la fattibilità dell'erogazione SENZA modificare i dati
+     */
+    @PostMapping("/{id}/dispense/verify")
+    public ResponseEntity<Map<String, Object>> verifyDispense(
+            @PathVariable String id,
+            @RequestParam String customerId,
+            @RequestParam Long beverageId,
+            @RequestParam(defaultValue = "0") Integer sugarAmount) {
+        
+        Map<String, Object> response = new HashMap<>();
+        
+        try {
+            // Verifica l'acquisto senza modificare nulla
+            Map<String, Object> verificationResult = purchaseService.verifyPurchase(customerId, beverageId, id, sugarAmount);
+            
+            response.put("success", true);
+            response.put("message", "Erogazione verificata, procedere");
+            response.putAll(verificationResult);
+            
+            return ResponseEntity.ok(response);
+            
+        } catch (IllegalArgumentException e) {
+            response.put("success", false);
+            response.put("message", e.getMessage());
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(response);
+            
+        } catch (Exception e) {
+            response.put("success", false);
+            response.put("message", "Errore durante la verifica: " + e.getMessage());
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(response);
+        }
+    }
+
+    /**
+     * Endpoint POST: /api/distributor/{id}/dispense/complete
+     * Completa l'erogazione DOPO che quella fisica è avvenuta
+     * Modifica il database: decrementa credito e rifornimenti, salva l'acquisto
+     */
+    @PostMapping("/{id}/dispense/complete")
+    public ResponseEntity<Map<String, Object>> completeDispense(
+            @PathVariable String id,
+            @RequestParam String customerId,
+            @RequestParam Long beverageId,
+            @RequestParam(defaultValue = "0") Integer sugarAmount) {
+        
+        Map<String, Object> response = new HashMap<>();
+        
+        try {
+            // Completa l'acquisto modificando il database
+            Purchase purchase = purchaseService.completePurchase(customerId, beverageId, id, sugarAmount);
+            
+            response.put("success", true);
+            response.put("message", "Erogazione completata e registrata");
+            response.put("purchaseId", purchase.getId());
+            response.put("beverageName", purchase.getBeverage().getName());
+            response.put("price", purchase.getPrice());
+            
+            return ResponseEntity.ok(response);
+            
+        } catch (IllegalArgumentException e) {
+            response.put("success", false);
+            response.put("message", e.getMessage());
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(response);
+            
+        } catch (Exception e) {
+            response.put("success", false);
+            response.put("message", "Errore durante il completamento: " + e.getMessage());
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(response);
+        }
+    }
+
+    /**
+     * Endpoint POST: /api/distributor/{id}/dispense (DEPRECATO - usa verify + complete)
      * Eroga una bevanda, decrementa credito e rifornimenti
      */
     @PostMapping("/{id}/dispense")
@@ -424,7 +497,7 @@ public class DistributorController {
         
         try {
             // Processa l'acquisto
-            Purchase purchase = purchaseService.processPurchase(customerId, beverageId, id, sugarAmount);
+            Purchase purchase = purchaseService.completePurchase(customerId, beverageId, id, sugarAmount);
             
             response.put("success", true);
             response.put("message", "Erogazione completata con successo");

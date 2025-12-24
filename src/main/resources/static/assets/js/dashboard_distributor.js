@@ -388,7 +388,7 @@ $(function () {
     const dispensingTime = parseInt($selectedCard.data("dispensing-time")) || 8000;
 
     // Disabilita il pulsante durante l'erogazione
-    $("#purchaseBtn").prop("disabled", true).text("Erogazione in corso...");
+    $("#purchaseBtn").prop("disabled", true).text("Verifica in corso...");
 
     // Imposta il flag di erogazione in corso
     isDispensing = true;
@@ -397,50 +397,94 @@ $(function () {
     $(".beverages-section").addClass("disabled");
     $(".sugar-section").addClass("disabled");
 
-    // Chiama l'endpoint di erogazione
+    // FASE 1: Verifica la fattibilità dell'erogazione
     $.ajax({
-      url: `/api/distributor/${DISTRIBUTOR_ID}/dispense`,
+      url: `/api/distributor/${DISTRIBUTOR_ID}/dispense/verify`,
       type: "POST",
       data: {
         customerId: currentUser.id,
         beverageId: selectedBeverage,
         sugarAmount: sugarAmount
       },
-      success: function(response) {
-        if (response.success) {
-          console.log("Erogazione completata:", response);
+      success: function(verifyResponse) {
+        if (verifyResponse.success) {
+          console.log("Verifica completata, inizio erogazione fisica:", verifyResponse);
+          
+          // Aggiorna il testo del pulsante
+          $("#purchaseBtn").text("Erogazione in corso...");
           
           // Usa il tempo di erogazione dalla risposta del server
-          const actualDispensingTime = response.dispensingTime || dispensingTime;
+          const actualDispensingTime = verifyResponse.dispensingTime || dispensingTime;
           
-          // Mostra la barra di caricamento
+          // FASE 2: Mostra la barra di caricamento (simulazione erogazione fisica)
           showDispensingProgress(actualDispensingTime, function () {
-            // Callback eseguito al completamento dell'erogazione
-            showDispensingMessage(
-              "<strong>" +
-                response.beverageName +
-                "</strong> erogato con " +
-                sugarAmount +
-                " cucchiaini di zucchero. " +
-                "Credito diminuito di <strong>€ " +
-                response.price.toFixed(2) +
-                "</strong>.",
-              4000
-            );
+            // FASE 3: Al termine dell'erogazione fisica, completa l'acquisto nel database
+            $.ajax({
+              url: `/api/distributor/${DISTRIBUTOR_ID}/dispense/complete`,
+              type: "POST",
+              data: {
+                customerId: currentUser.id,
+                beverageId: selectedBeverage,
+                sugarAmount: sugarAmount
+              },
+              success: function(completeResponse) {
+                if (completeResponse.success) {
+                  console.log("Erogazione completata e registrata:", completeResponse);
+                  
+                  // Mostra messaggio di successo
+                  showDispensingMessage(
+                    "<strong>" +
+                      completeResponse.beverageName +
+                      "</strong> erogato con " +
+                      sugarAmount +
+                      " cucchiaini di zucchero. " +
+                      "Credito diminuito di <strong>€ " +
+                      completeResponse.price.toFixed(2) +
+                      "</strong>.",
+                    4000
+                  );
 
-            // Aggiorna il credito (ricarica i dati dell'utente per essere sicuri)
-            checkConnectedUser();
+                  // Aggiorna il credito ricaricando i dati dell'utente
+                  checkConnectedUser();
 
-            // Riabilita la selezione dei prodotti e dello zucchero
-            isDispensing = false;
-            $(".beverages-section").removeClass("disabled");
-            $(".sugar-section").removeClass("disabled");
+                  // Riabilita la selezione dei prodotti e dello zucchero
+                  isDispensing = false;
+                  $(".beverages-section").removeClass("disabled");
+                  $(".sugar-section").removeClass("disabled");
 
-            resetSelection();
+                  resetSelection();
+                } else {
+                  // Errore nel completamento
+                  showMessage("❌ " + (completeResponse.message || "Errore durante la registrazione dell'acquisto"), "error", 5000);
+                  
+                  // Riabilita tutto
+                  isDispensing = false;
+                  $(".beverages-section").removeClass("disabled");
+                  $(".sugar-section").removeClass("disabled");
+                  $("#purchaseBtn").prop("disabled", false).text("Acquista per € " + selectedPrice.toFixed(2));
+                }
+              },
+              error: function(xhr, status, error) {
+                console.error("Errore durante il completamento:", error);
+                
+                let errorMessage = "Errore durante la registrazione dell'acquisto";
+                if (xhr.responseJSON && xhr.responseJSON.message) {
+                  errorMessage = xhr.responseJSON.message;
+                }
+                
+                showMessage("❌ " + errorMessage, "error", 5000);
+                
+                // Riabilita tutto
+                isDispensing = false;
+                $(".beverages-section").removeClass("disabled");
+                $(".sugar-section").removeClass("disabled");
+                $("#purchaseBtn").prop("disabled", false).text("Acquista per € " + selectedPrice.toFixed(2));
+              }
+            });
           });
         } else {
-          // Errore nell'erogazione
-          showMessage("❌ " + (response.message || "Errore durante l'erogazione"), "error", 5000);
+          // Errore nella verifica
+          showMessage("❌ " + (verifyResponse.message || "Errore durante la verifica"), "error", 5000);
           
           // Riabilita tutto
           isDispensing = false;
@@ -450,9 +494,9 @@ $(function () {
         }
       },
       error: function(xhr, status, error) {
-        console.error("Errore durante l'erogazione:", error);
+        console.error("Errore durante la verifica:", error);
         
-        let errorMessage = "Errore durante l'erogazione";
+        let errorMessage = "Errore durante la verifica";
         if (xhr.responseJSON && xhr.responseJSON.message) {
           errorMessage = xhr.responseJSON.message;
         }
