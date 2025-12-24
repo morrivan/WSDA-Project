@@ -37,6 +37,7 @@ public class PurchaseService {
     /**
      * Verifica la fattibilità di un acquisto senza modificare i dati
      * - Verifica che cliente, bevanda e distributore esistano
+     * - Verifica che il distributore sia attivo
      * - Verifica che il cliente sia connesso a questo distributore
      * - Verifica che il cliente abbia credito sufficiente
      * - Verifica che ci siano rifornimenti sufficienti
@@ -54,6 +55,11 @@ public class PurchaseService {
         // Verifica distributore
         Distributor distributor = distributorRepository.findById(distributorId)
                 .orElseThrow(() -> new IllegalArgumentException("Distributore non trovato"));
+
+        // VERIFICA STATO: Il distributore deve essere attivo
+        if (distributor.getStatus() != com.ivanmorr.wsda_project.enums.DistributorStatus.ACTIVE) {
+            throw new IllegalArgumentException("Distributore non disponibile. Stato attuale: " + distributor.getStatus().getDisplayName());
+        }
 
         // VERIFICA CONNESSIONE: Il cliente deve essere connesso a questo distributore
         if (customer.getConnectedDistributor() == null) {
@@ -112,6 +118,7 @@ public class PurchaseService {
 
     /**
      * Completa un acquisto di una bevanda DOPO l'erogazione fisica
+     * - Verifica che il distributore sia attivo
      * - Verifica che il cliente sia connesso a questo distributore
      * - Decrementa il credito del cliente
      * - Decrementa i rifornimenti del distributore
@@ -130,6 +137,11 @@ public class PurchaseService {
         // Verifica distributore
         Distributor distributor = distributorRepository.findById(distributorId)
                 .orElseThrow(() -> new IllegalArgumentException("Distributore non trovato"));
+
+        // VERIFICA STATO: Il distributore deve essere attivo
+        if (distributor.getStatus() != com.ivanmorr.wsda_project.enums.DistributorStatus.ACTIVE) {
+            throw new IllegalArgumentException("Distributore non disponibile. Stato attuale: " + distributor.getStatus().getDisplayName());
+        }
 
         // VERIFICA CONNESSIONE: Il cliente deve essere connesso a questo distributore
         if (customer.getConnectedDistributor() == null) {
