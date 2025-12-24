@@ -143,4 +143,59 @@ public class DistributorService {
         return Optional.of(distributorRepository.save(distributor));
     }
 
+    /**
+     * Ripristina tutti i livelli di fornitura di un distributore al 100%
+     */
+    @Transactional
+    public Optional<Distributor> refillSupplies(String id) {
+        Optional<Distributor> optionalDistributor = distributorRepository.findById(id);
+        
+        if (optionalDistributor.isEmpty()) {
+            return Optional.empty();
+        }
+        
+        Distributor distributor = optionalDistributor.get();
+        
+        // Imposta tutti i supplies a 100
+        for (DistributorSupply supply : distributor.getSupplies()) {
+            supply.setLevel(100);
+        }
+        
+        return Optional.of(distributorRepository.save(distributor));
+    }
+
+    /**
+     * Cambia lo stato del distributore da MAINTENANCE ad ACTIVE
+     */
+    @Transactional
+    public Optional<Distributor> setActiveStatus(String id) {
+        Optional<Distributor> optionalDistributor = distributorRepository.findById(id);
+        
+        if (optionalDistributor.isEmpty()) {
+            return Optional.empty();
+        }
+        
+        Distributor distributor = optionalDistributor.get();
+        distributor.setStatus(DistributorStatus.ACTIVE);
+        
+        return Optional.of(distributorRepository.save(distributor));
+    }
+
+    /**
+     * Cambia lo stato del distributore ad MAINTENANCE
+     */
+    @Transactional
+    public Optional<Distributor> setMaintenanceStatus(String id) {
+        Optional<Distributor> optionalDistributor = distributorRepository.findById(id);
+        
+        if (optionalDistributor.isEmpty()) {
+            return Optional.empty();
+        }
+        
+        Distributor distributor = optionalDistributor.get();
+        distributor.setStatus(DistributorStatus.SUSPENDED);
+        
+        return Optional.of(distributorRepository.save(distributor));
+    }
+
 }

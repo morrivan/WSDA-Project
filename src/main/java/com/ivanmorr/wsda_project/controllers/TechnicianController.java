@@ -1,6 +1,8 @@
 package com.ivanmorr.wsda_project.controllers;
 
+import com.ivanmorr.wsda_project.models.Distributor;
 import com.ivanmorr.wsda_project.models.Technician;
+import com.ivanmorr.wsda_project.services.DistributorService;
 import com.ivanmorr.wsda_project.services.TechnicianService;
 import jakarta.servlet.http.HttpSession;
 import org.springframework.http.HttpStatus;
@@ -16,9 +18,11 @@ import java.util.Optional;
 public class TechnicianController {
 
     private final TechnicianService technicianService;
+    private final DistributorService distributorService;
 
-    public TechnicianController(TechnicianService technicianService) {
+    public TechnicianController(TechnicianService technicianService, DistributorService distributorService) {
         this.technicianService = technicianService;
+        this.distributorService = distributorService;
     }
 
     /**
@@ -97,5 +101,112 @@ public class TechnicianController {
         response.put("authenticated", false);
         
         return ResponseEntity.ok(response);
+    }
+
+    /**
+     * Ripristina tutti i livelli di fornitura di un distributore al 100%
+     * POST /api/maintenance/distributor/{id}/refill
+     */
+    @PostMapping("/distributor/{id}/refill")
+    public ResponseEntity<Map<String, Object>> refillDistributor(
+            @PathVariable String id,
+            HttpSession session) {
+        
+        Map<String, Object> response = new HashMap<>();
+        
+        // Verifica autenticazione
+        String technicianId = (String) session.getAttribute("technicianId");
+        if (technicianId == null) {
+            response.put("success", false);
+            response.put("message", "Autenticazione richiesta");
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(response);
+        }
+        
+        Optional<Distributor> distributor = distributorService.refillSupplies(id);
+        
+        if (distributor.isPresent()) {
+            response.put("success", true);
+            response.put("message", "Rifornimenti ripristinati con successo");
+            response.put("distributorId", distributor.get().getId());
+            
+            return ResponseEntity.ok(response);
+        } else {
+            response.put("success", false);
+            response.put("message", "Distributore non trovato");
+            
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(response);
+        }
+    }
+
+    /**
+     * Cambia lo stato del distributore da MAINTENANCE ad ACTIVE
+     * POST /api/maintenance/distributor/{id}/activate
+     */
+    @PostMapping("/distributor/{id}/activate")
+    public ResponseEntity<Map<String, Object>> activateDistributor(
+            @PathVariable String id,
+            HttpSession session) {
+        
+        Map<String, Object> response = new HashMap<>();
+        
+        // Verifica autenticazione
+        String technicianId = (String) session.getAttribute("technicianId");
+        if (technicianId == null) {
+            response.put("success", false);
+            response.put("message", "Autenticazione richiesta");
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(response);
+        }
+        
+        Optional<Distributor> distributor = distributorService.setActiveStatus(id);
+        
+        if (distributor.isPresent()) {
+            response.put("success", true);
+            response.put("message", "Distributore attivato con successo");
+            response.put("distributorId", distributor.get().getId());
+            response.put("status", distributor.get().getStatus().toString());
+            
+            return ResponseEntity.ok(response);
+        } else {
+            response.put("success", false);
+            response.put("message", "Distributore non trovato");
+            
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(response);
+        }
+    }
+
+    /**
+     * Cambia lo stato del distributore ad MAINTENANCE
+     * POST /api/maintenance/distributor/{id}/maintenance
+     */
+    @PostMapping("/distributor/{id}/maintenance")
+    public ResponseEntity<Map<String, Object>> setMaintenanceDistributor(
+            @PathVariable String id,
+            HttpSession session) {
+        
+        Map<String, Object> response = new HashMap<>();
+        
+        // Verifica autenticazione
+        String technicianId = (String) session.getAttribute("technicianId");
+        if (technicianId == null) {
+            response.put("success", false);
+            response.put("message", "Autenticazione richiesta");
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(response);
+        }
+        
+        Optional<Distributor> distributor = distributorService.setMaintenanceStatus(id);
+        
+        if (distributor.isPresent()) {
+            response.put("success", true);
+            response.put("message", "Distributore messo in manutenzione con successo");
+            response.put("distributorId", distributor.get().getId());
+            response.put("status", distributor.get().getStatus().toString());
+            
+            return ResponseEntity.ok(response);
+        } else {
+            response.put("success", false);
+            response.put("message", "Distributore non trovato");
+            
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(response);
+        }
     }
 }

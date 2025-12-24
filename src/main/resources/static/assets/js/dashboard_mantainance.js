@@ -144,6 +144,9 @@ $(function () {
     displaySupplies($machine);
 
     displayFaults($machine);
+
+    // Mostra i pulsanti di azione
+    displayActionButtons(machineId, status);
   }
 
   function displaySupplies($machine) {
@@ -246,6 +249,106 @@ $(function () {
     setTimeout(function () {
       $message.fadeOut();
     }, 5000);
+  }
+
+  function displayActionButtons(machineId, status) {
+    const $actionsContainer = $("#actionsContainer");
+    $actionsContainer.empty();
+
+    // Determina il pulsante di cambio stato in base allo stato corrente
+    let statusBtnText = "";
+    let statusBtnClass = "";
+    
+    if (status === "In Manutenzione") {
+      statusBtnText = "Attiva Distributore";
+      statusBtnClass = "activate-btn";
+    } else {
+      statusBtnText = "Metti in Manutenzione";
+      statusBtnClass = "maintenance-btn";
+    }
+
+    let buttonsHtml = `
+      <button class="btn-action refill-btn" data-machine-id="${machineId}">
+        Ricarica Forniture
+      </button>
+      <button class="btn-action ${statusBtnClass}" data-machine-id="${machineId}" data-current-status="${status}">
+        ${statusBtnText}
+      </button>
+    `;
+
+    $actionsContainer.html(buttonsHtml);
+
+    // Event handlers per i pulsanti
+    $(".refill-btn").on("click", function() {
+      const machineId = $(this).data("machine-id");
+      refillSupplies(machineId);
+    });
+
+    $(".activate-btn, .maintenance-btn").on("click", function() {
+      const machineId = $(this).data("machine-id");
+      const currentStatus = $(this).data("current-status");
+      toggleDistributorStatus(machineId, currentStatus);
+    });
+  }
+
+  function refillSupplies(machineId) {
+    if (!confirm(`Confermi il ripristino delle forniture per il distributore ${machineId}?`)) {
+      return;
+    }
+
+    $.ajax({
+      url: `/api/maintenance/distributor/${machineId}/refill`,
+      method: "POST",
+      success: function(response) {
+        if (response.success) {
+          showMessage("✅ Forniture ripristinate con successo!", "success");
+          // Ricarica i dati della macchina
+          setTimeout(() => loadMachineData(machineId), 1000);
+        } else {
+          showMessage("❌ " + (response.message || "Errore durante il ripristino"), "error");
+        }
+      },
+      error: function(xhr) {
+        let errorMessage = "Errore durante il ripristino delle forniture";
+        if (xhr.responseJSON && xhr.responseJSON.message) {
+          errorMessage = xhr.responseJSON.message;
+        }
+        showMessage("❌ " + errorMessage, "error");
+      }
+    });
+  }
+
+  function toggleDistributorStatus(machineId, currentStatus) {
+    const action = currentStatus === "In Manutenzione" ? "attivare" : "mettere in manutenzione";
+    const endpoint = currentStatus === "In Manutenzione" ? "activate" : "maintenance";
+    
+    if (!confirm(`Confermi di ${action} il distributore ${machineId}?`)) {
+      return;
+    }
+
+    $.ajax({
+      url: `/api/maintenance/distributor/${machineId}/${endpoint}`,
+      method: "POST",
+      success: function(response) {
+        if (response.success) {
+          const message = currentStatus === "In Manutenzione" 
+            ? "✅ Distributore attivato con successo!" 
+            : "🔧 Distributore messo in manutenzione con successo!";
+          showMessage(message, "success");
+          // Ricarica i dati della macchina
+          setTimeout(() => loadMachineData(machineId), 1000);
+        } else {
+          showMessage("❌ " + (response.message || "Errore durante il cambio stato"), "error");
+        }
+      },
+      error: function(xhr) {
+        let errorMessage = "Errore durante il cambio stato del distributore";
+        if (xhr.responseJSON && xhr.responseJSON.message) {
+          errorMessage = xhr.responseJSON.message;
+        }
+        showMessage("❌ " + errorMessage, "error");
+      }
+    });
   }
 
   $("#logoutBtn").on("click", function () {
