@@ -374,6 +374,11 @@ body {
   color: var(--error);
 }
 
+.status-badge.maintenance {
+  background: #fff3e0;
+  color: #f57c00;
+}
+
 .machine-body {
   padding: 20px;
 }

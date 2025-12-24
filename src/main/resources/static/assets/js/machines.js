@@ -87,6 +87,8 @@ $(function () {
                     let statusText = status;
                     if (status === "Inattivo") {
                         statusClass = "inactive";
+                    } else if (status === "In Manutenzione" || status === "Manutenzione") {
+                        statusClass = "maintenance";
                     }
                     // else if (status === "Errore" || status === "Guasto") {
                     //     statusClass = "error";
@@ -112,12 +114,12 @@ $(function () {
                             </td>
                             <td>
                                 <div class="table-actions">
-                                    <button class="btn-icon btn-view" data-machine-id="${id}" title="Visualizza Stato">
+                                    <!-- <button class="btn-icon btn-view" data-machine-id="${id}" title="Visualizza Stato">
                                         <img src="/assets/icons/view.svg" alt="View" />
                                     </button>
                                     <button class="btn-icon btn-edit" data-machine-id="${id}" title="Modifica">
                                         <img src="/assets/icons/edit.svg" alt="Edit" />
-                                    </button>
+                                    </button> -->
                                     <button class="btn-danger btn-icon btn-delete" data-machine-id="${id}" title="Elimina">
                                         <img src="/assets/icons/delete.svg" alt="Delete" />
                                     </button>

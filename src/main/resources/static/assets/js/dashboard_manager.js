@@ -67,7 +67,7 @@ $(function () {
     
     function loadAllMachines() {
         $.ajax({
-            url: "/xml/machines_status.xml",
+            url: "/api/distributor/machines-status",
             type: "GET",
             dataType: "xml",
             success: function(xml) {
@@ -131,7 +131,7 @@ $(function () {
                 showMessage(`${allMachines.length} macchine caricate con successo`, "success");
             },
             error: function(xhr, status, error) {
-                showMessage("Errore nel caricamento del file XML: " + error, "error");
+                showMessage("Errore nel caricamento dei dati: " + error, "error");
                 $("#machinesList").html(`
                     <div style="text-align: center; padding: 3rem; color: #d32f2f;">
                         <p style="font-size: 1.2rem;">Errore nel caricamento dei dati</p>
@@ -220,7 +220,9 @@ $(function () {
         let statusClass = "active";
         if (machine.status === "Inattivo") {
             statusClass = "inactive";
-        } 
+        } else if (machine.status === "In Manutenzione" || machine.status === "Manutenzione") {
+            statusClass = "maintenance";
+        }
         // else if (machine.status === "Errore" || machine.status === "Guasto") {
         //     statusClass = "error";
         // }

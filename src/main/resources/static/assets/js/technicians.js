@@ -90,12 +90,12 @@ $(function () {
                             <td>${dataFormattata}</td>
                             <td>
                                 <div class="table-actions">
-                                    <button class="btn-icon btn-view" data-tech-id="${id}" title="Visualizza Stato">
+                                    <!-- <button class="btn-icon btn-view" data-tech-id="${id}" title="Visualizza Stato">
                                         <img src="/assets/icons/view.svg" alt="View" />
                                     </button>
                                     <button class="btn-icon btn-edit" data-tech-id="${id}" title="Modifica">
                                         <img src="/assets/icons/edit.svg" alt="Edit" />
-                                    </button>
+                                    </button> -->
                                     <button class="btn-danger btn-icon btn-delete" data-tech-id="${id}" title="Elimina">
                                         <img src="/assets/icons/delete.svg" alt="Delete" />
                                     </button>
