@@ -14,6 +14,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.client.RestTemplate;
 
 import com.ivanmorr.wsda_project.models.Beverage;
 import com.ivanmorr.wsda_project.models.Customer;
@@ -30,6 +31,10 @@ public class DistributorController {
     private final DistributorService distributorService;
     private final BeverageService beverageService;
     private final PurchaseService purchaseService;
+    private final RestTemplate restTemplate;
+    
+    // URL del servizio di monitoraggio JakartaEE
+    private static final String MONITORING_SERVICE_URL = "http://localhost:8081/wsda_monitoraggio_war_exploded/api/monitoring";
 
     public DistributorController(DistributorService distributorService,
                                 BeverageService beverageService,
@@ -37,6 +42,7 @@ public class DistributorController {
         this.distributorService = distributorService;
         this.beverageService = beverageService;
         this.purchaseService = purchaseService;
+        this.restTemplate = new RestTemplate();
     }
 
     // Endpoint GET /api/distributor/{id}
@@ -226,21 +232,8 @@ public class DistributorController {
             // Crea il distributore nel database Spring Boot
             Distributor distributor = distributorService.createDistributor(location, latitude, longitude);
             
-            // TODO: Registra il distributore nel servizio di monitoraggio JakartaEE
-            // Fare una chiamata HTTP POST al servizio JakartaEE passando:
-            // - distributorId: distributor.getId()
-            // - location: distributor.getLocation()
-            // - latitude: latitude (se fornita)
-            // - longitude: longitude (se fornita)
-            //
-            // Esempio con RestTemplate o WebClient:
-            // String monitoringServiceUrl = "http://localhost:8081/api/monitoring/distributors/register";
-            // Map<String, Object> monitoringData = new HashMap<>();
-            // monitoringData.put("distributorId", distributor.getId());
-            // monitoringData.put("location", location);
-            // if (latitude != null) monitoringData.put("latitude", latitude);
-            // if (longitude != null) monitoringData.put("longitude", longitude);
-            // restTemplate.postForObject(monitoringServiceUrl, monitoringData, Map.class);
+            // Registra il distributore nel servizio di monitoraggio JakartaEE
+            registerInMonitoringService(distributor.getId(), location, latitude, longitude);
             
             response.put("success", true);
             response.put("message", "Distributore creato con successo");
@@ -361,6 +354,9 @@ public class DistributorController {
             boolean deleted = distributorService.deleteDistributor(id);
             
             if (deleted) {
+                // Rimuovi anche dal servizio di monitoraggio
+                removeFromMonitoringService(id);
+                
                 response.put("success", true);
                 response.put("message", "Distributore eliminato con successo");
                 return ResponseEntity.ok(response);
@@ -517,6 +513,74 @@ public class DistributorController {
             response.put("success", false);
             response.put("message", "Errore durante l'erogazione: " + e.getMessage());
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(response);
+        }
+    }
+
+    // ==================== METODI DI INTEGRAZIONE CON JAKARTA EE ====================
+    
+    /**
+     * Registra un distributore nel servizio di monitoraggio JakartaEE
+     */
+    private void registerInMonitoringService(String distributorId, String location, 
+                                            Double latitude, Double longitude) {
+        try {
+            // Costruisci l'URL con i parametri query
+            StringBuilder urlBuilder = new StringBuilder(MONITORING_SERVICE_URL + "/distributors/register");
+            urlBuilder.append("?distributorId=").append(distributorId);
+            urlBuilder.append("&location=").append(java.net.URLEncoder.encode(location, "UTF-8"));
+            
+            if (latitude != null) {
+                urlBuilder.append("&latitude=").append(latitude);
+            }
+            if (longitude != null) {
+                urlBuilder.append("&longitude=").append(longitude);
+            }
+            
+            String url = urlBuilder.toString();
+            
+            // POST senza body (parametri nell'URL)
+            restTemplate.postForObject(url, null, Map.class);
+            
+            System.out.println("Distributore " + distributorId + " registrato nel servizio di monitoraggio");
+            
+        } catch (Exception e) {
+            // Log l'errore ma non bloccare la creazione del distributore
+            System.err.println("Errore durante la registrazione nel servizio di monitoraggio: " + e.getMessage());
+        }
+    }
+    
+    /**
+     * Rimuove un distributore dal servizio di monitoraggio JakartaEE
+     */
+    private void removeFromMonitoringService(String distributorId) {
+        try {
+            String url = MONITORING_SERVICE_URL + "/distributors/remove/" + distributorId;
+            
+            restTemplate.delete(url);
+            
+            System.out.println("Distributore " + distributorId + " rimosso dal servizio di monitoraggio");
+            
+        } catch (Exception e) {
+            // Log l'errore ma non bloccare l'eliminazione
+            System.err.println("Errore durante la rimozione dal servizio di monitoraggio: " + e.getMessage());
+        }
+    }
+    
+    // TODO: non serve qui
+    /**
+     * Aggiorna lo stato di un distributore nel servizio di monitoraggio JakartaEE
+     */
+    private void updateMonitoringStatus(String distributorId, String status) {
+        try {
+            String url = MONITORING_SERVICE_URL + "/distributors/activate/" + distributorId + "?status=" + status;
+            
+            restTemplate.postForObject(url, null, Map.class);
+            
+            System.out.println("Stato distributore " + distributorId + " aggiornato a " + status + " nel servizio di monitoraggio");
+            
+        } catch (Exception e) {
+            // Log l'errore ma non bloccare l'operazione
+            System.err.println("Errore durante l'aggiornamento stato nel servizio di monitoraggio: " + e.getMessage());
         }
     }
 

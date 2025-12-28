@@ -8,6 +8,7 @@ import jakarta.servlet.http.HttpSession;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.client.RestTemplate;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -19,10 +20,15 @@ public class TechnicianController {
 
     private final TechnicianService technicianService;
     private final DistributorService distributorService;
+    private final RestTemplate restTemplate;
+    
+    // URL del servizio di monitoraggio JakartaEE
+    private static final String MONITORING_SERVICE_URL = "http://localhost:8081/wsda_monitoraggio_war_exploded/api/monitoring";
 
     public TechnicianController(TechnicianService technicianService, DistributorService distributorService) {
         this.technicianService = technicianService;
         this.distributorService = distributorService;
+        this.restTemplate = new RestTemplate();
     }
 
     /**
@@ -160,6 +166,9 @@ public class TechnicianController {
         Optional<Distributor> distributor = distributorService.setActiveStatus(id);
         
         if (distributor.isPresent()) {
+            // Sincronizza con il servizio di monitoraggio
+            updateMonitoringStatus(id, "ACTIVE");
+            
             response.put("success", true);
             response.put("message", "Distributore attivato con successo");
             response.put("distributorId", distributor.get().getId());
@@ -196,6 +205,9 @@ public class TechnicianController {
         Optional<Distributor> distributor = distributorService.setMaintenanceStatus(id);
         
         if (distributor.isPresent()) {
+            // Sincronizza con il servizio di monitoraggio (SUSPENDED = manutenzione)
+            updateMonitoringStatus(id, "SUSPENDED");
+            
             response.put("success", true);
             response.put("message", "Distributore messo in manutenzione con successo");
             response.put("distributorId", distributor.get().getId());
@@ -207,6 +219,25 @@ public class TechnicianController {
             response.put("message", "Distributore non trovato");
             
             return ResponseEntity.status(HttpStatus.NOT_FOUND).body(response);
+        }
+    }
+    
+    // ==================== METODI DI INTEGRAZIONE CON JAKARTA EE ====================
+    
+    /**
+     * Aggiorna lo stato di un distributore nel servizio di monitoraggio JakartaEE
+     */
+    private void updateMonitoringStatus(String distributorId, String status) {
+        try {
+            String url = MONITORING_SERVICE_URL + "/distributors/activate/" + distributorId + "?status=" + status;
+            
+            restTemplate.postForObject(url, null, Map.class);
+            
+            System.out.println("Stato distributore " + distributorId + " aggiornato a " + status + " nel servizio di monitoraggio");
+            
+        } catch (Exception e) {
+            // Log l'errore ma non bloccare l'operazione
+            System.err.println("Errore durante l'aggiornamento stato nel servizio di monitoraggio: " + e.getMessage());
         }
     }
 }

@@ -64,20 +64,28 @@ $(function () {
     setTimeout(checkConnectedUser, 2000);
     setInterval(checkConnectedUser, POLLING_INTERVAL);
 
-    // Invia heartbeat ogni 60 secondi
+    // Invia heartbeat ogni 60 secondi al servizio di monitoraggio Jakarta EE
+    sendHeartbeat(); // Invia subito il primo heartbeat
     setInterval(sendHeartbeat, 60000);
   }
 
-  // TODO: Da implementare nel servizio di monitoraggio
+  /**
+   * Invia heartbeat al servizio di monitoraggio Jakarta EE
+   * per segnalare che il distributore è attivo
+   */
   function sendHeartbeat() {
+    // URL del servizio di monitoraggio Jakarta EE (porta 8081)
+    const MONITORING_SERVICE_URL = "http://localhost:8081/wsda_monitoraggio_war_exploded/api/monitoring/heartbeat/" + DISTRIBUTOR_ID;
+    
     $.ajax({
-      url: `/api/monitoring/heartbeat/${DISTRIBUTOR_ID}`,
+      url: MONITORING_SERVICE_URL,
       type: "POST",
-      success: function () {
-        console.log(`Heartbeat inviato per ${DISTRIBUTOR_ID}`);
+      success: function (response) {
+        console.log(`✓ Heartbeat inviato per ${DISTRIBUTOR_ID}`, response);
       },
       error: function (xhr, status, error) {
-        console.error("Errore invio heartbeat:", error);
+        console.error(`✗ Errore invio heartbeat per ${DISTRIBUTOR_ID}:`, error);
+        // Non bloccare l'applicazione se il servizio di monitoraggio non è disponibile
       },
     });
   }
