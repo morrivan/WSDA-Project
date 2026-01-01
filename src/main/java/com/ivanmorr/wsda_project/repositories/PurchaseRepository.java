@@ -11,11 +11,10 @@ import java.time.LocalDateTime;
 @Repository
 public interface PurchaseRepository extends JpaRepository<Purchase, Long> {
 
-    /**
-     * Conta il numero di acquisti effettuati da un distributore in un intervallo di tempo
-     */
+    // Conta il numero di acquisti effettuati da un distributore in un intervallo di
+    // tempo. Serve per poter avere il numero di bevande erogate in un giorno
     @Query("SELECT COUNT(p) FROM Purchase p WHERE p.distributor.id = :distributorId AND p.timestamp BETWEEN :startTime AND :endTime")
     Long countByDistributorAndTimestampBetween(@Param("distributorId") String distributorId,
-                                               @Param("startTime") LocalDateTime startTime,
-                                               @Param("endTime") LocalDateTime endTime);
+            @Param("startTime") LocalDateTime startTime,
+            @Param("endTime") LocalDateTime endTime);
 }

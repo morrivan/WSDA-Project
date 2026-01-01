@@ -11,9 +11,9 @@ import com.ivanmorr.wsda_project.models.Distributor;
 @Repository
 public interface CustomerRepository extends JpaRepository<Customer, String> {
     // String poichè l'ID è del tipo "C001", "C023", ecc...
-    
+
     Optional<Customer> findByConnectedDistributor(Distributor distributor);
 
     Optional<Customer> findByEmail(String email);
-    
+
 }

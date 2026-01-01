@@ -8,7 +8,7 @@ import java.util.List;
 
 @Repository
 public interface BeverageSupplyRequirementRepository extends JpaRepository<BeverageSupplyRequirement, Long> {
-    
+
     /**
      * Trova tutti i rifornimenti necessari per una bevanda
      */

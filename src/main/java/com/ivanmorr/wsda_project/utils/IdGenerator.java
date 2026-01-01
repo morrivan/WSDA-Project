@@ -13,7 +13,9 @@ public class IdGenerator {
     }
 
     /**
-     * Genera il prossimo ID con prefisso per una tabella
+     * Genera il prossimo ID con prefisso per una tabella (poichè gli id hanno un
+     * prefisso che indica il tipo di entita: (C)ustomer, (D)istributor e
+     * (T)echnician)
      * 
      * @param tableName    Nome della tabella
      * @param prefix       Prefisso (es. "C", "D", "T")

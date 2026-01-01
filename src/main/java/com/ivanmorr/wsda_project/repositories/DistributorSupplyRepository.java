@@ -8,7 +8,7 @@ import java.util.Optional;
 
 @Repository
 public interface DistributorSupplyRepository extends JpaRepository<DistributorSupply, Long> {
-    
+
     /**
      * Trova il rifornimento di un distributore per un tipo specifico
      */
