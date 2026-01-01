@@ -26,7 +26,8 @@ public class BeverageSupplyRequirement {
     private Integer quantityToReduce; // Percentuale da ridurre (0-100)
 
     // Costruttori
-    public BeverageSupplyRequirement() {}
+    public BeverageSupplyRequirement() {
+    }
 
     public BeverageSupplyRequirement(Beverage beverage, SupplyType supplyType, Integer quantityToReduce) {
         this.beverage = beverage;

@@ -1,5 +1,7 @@
 package com.ivanmorr.wsda_project.enums;
 
+// enum per gestire gli stati del distributore.
+// Permette solo questi stati
 public enum DistributorStatus {
     ACTIVE("Attivo"),
     INACTIVE("Inattivo"),

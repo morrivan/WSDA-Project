@@ -5,7 +5,8 @@ import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 
 @Entity
-@Table(name = "distributor_supplies", uniqueConstraints = @UniqueConstraint(columnNames = {"distributor_id", "supply_type_id"}))
+@Table(name = "distributor_supplies", uniqueConstraints = @UniqueConstraint(columnNames = { "distributor_id",
+        "supply_type_id" }))
 public class DistributorSupply {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -25,7 +26,8 @@ public class DistributorSupply {
     private Integer level; // Percentuale 0-100
 
     // Costruttori
-    public DistributorSupply() {}
+    public DistributorSupply() {
+    }
 
     public DistributorSupply(Distributor distributor, SupplyType supplyType, Integer level) {
         this.distributor = distributor;

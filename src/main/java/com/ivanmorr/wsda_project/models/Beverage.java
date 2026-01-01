@@ -1,6 +1,5 @@
 package com.ivanmorr.wsda_project.models;
 
-
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -31,7 +30,8 @@ public class Beverage {
     private Integer dispensingTime = 8000; // millisecondi
 
     // Costruttori
-    public Beverage() {}
+    public Beverage() {
+    }
 
     public Beverage(Long id, String name, String icon, BigDecimal price) {
         this.id = id;
@@ -80,6 +80,5 @@ public class Beverage {
     public void setDispensingTime(Integer dispensingTime) {
         this.dispensingTime = dispensingTime;
     }
-
 
 }

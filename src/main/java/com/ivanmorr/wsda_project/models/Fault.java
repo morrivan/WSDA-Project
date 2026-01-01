@@ -29,7 +29,8 @@ public class Fault {
     private boolean resolved = false;
 
     // Costruttori
-    public Fault() {}
+    public Fault() {
+    }
 
     public Fault(String type, String description) {
         this.type = type;
@@ -42,7 +43,7 @@ public class Fault {
         return id;
     }
 
-    public  void setId(Long id) {
+    public void setId(Long id) {
         this.id = id;
     }
 
@@ -85,6 +86,5 @@ public class Fault {
     public void setResolved(boolean resolved) {
         this.resolved = resolved;
     }
-
 
 }
