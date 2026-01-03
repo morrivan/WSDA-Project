@@ -11,40 +11,36 @@ import java.util.Optional;
 public class ManagerService {
 
     private final ManagerRepository managerRepository;
-    
+
     public ManagerService(ManagerRepository managerRepository) {
         this.managerRepository = managerRepository;
     }
-    
-    /**
-     * Trova un gestore per email
-     */
+
+    // trova gestore tramite email
     public Optional<Manager> findByEmail(String email) {
         return managerRepository.findByEmail(email);
     }
-    
-    /**
-     * Trova un gestore per Id
-     */
+
+    // trova gestore per id
     public Optional<Manager> findById(Long id) {
         return managerRepository.findById(id);
     }
-    
+
     /**
      * Login del gestore (verifica email e password)
-     * NOTA: In futuro andrà sostituito con Spring Security
+     * NOTE: In futuro andrà sostituito con Spring Security
      */
     public Optional<Manager> login(String email, String password) {
         Optional<Manager> manager = managerRepository.findByEmail(email);
-        
+
         if (manager.isEmpty()) {
             return Optional.empty();
         }
-        
+
         // if (!manager.get().getPassword().equals(password)) {
-        //     return Optional.empty();
+        // return Optional.empty();
         // }
-        
+
         return manager;
     }
 

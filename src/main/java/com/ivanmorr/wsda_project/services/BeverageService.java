@@ -9,20 +9,20 @@ import java.util.Optional;
 
 @Service
 public class BeverageService {
-    
+
     private final BeverageRepository beverageRepository;
-    
+
     public BeverageService(BeverageRepository beverageRepository) {
         this.beverageRepository = beverageRepository;
     }
-    
+
     /**
      * Trova tutte le bevande disponibili
      */
     public List<Beverage> findAllBeverages() {
         return beverageRepository.findAll();
     }
-    
+
     /**
      * Trova una bevanda per ID
      */

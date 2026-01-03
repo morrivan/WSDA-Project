@@ -21,11 +21,11 @@ public class PurchaseService {
     private final DistributorSupplyRepository distributorSupplyRepository;
 
     public PurchaseService(PurchaseRepository purchaseRepository,
-                          CustomerRepository customerRepository,
-                          BeverageRepository beverageRepository,
-                          DistributorRepository distributorRepository,
-                          BeverageSupplyRequirementRepository beverageSupplyRequirementRepository,
-                          DistributorSupplyRepository distributorSupplyRepository) {
+            CustomerRepository customerRepository,
+            BeverageRepository beverageRepository,
+            DistributorRepository distributorRepository,
+            BeverageSupplyRequirementRepository beverageSupplyRequirementRepository,
+            DistributorSupplyRepository distributorSupplyRepository) {
         this.purchaseRepository = purchaseRepository;
         this.customerRepository = customerRepository;
         this.beverageRepository = beverageRepository;
@@ -41,9 +41,11 @@ public class PurchaseService {
      * - Verifica che il cliente sia connesso a questo distributore
      * - Verifica che il cliente abbia credito sufficiente
      * - Verifica che ci siano rifornimenti sufficienti
+     * 
      * @return Map con le informazioni necessarie per completare l'acquisto
      */
-    public Map<String, Object> verifyPurchase(String customerId, Long beverageId, String distributorId, Integer sugarAmount) {
+    public Map<String, Object> verifyPurchase(String customerId, Long beverageId, String distributorId,
+            Integer sugarAmount) {
         // Verifica cliente
         Customer customer = customerRepository.findById(customerId)
                 .orElseThrow(() -> new IllegalArgumentException("Cliente non trovato"));
@@ -58,7 +60,8 @@ public class PurchaseService {
 
         // VERIFICA STATO: Il distributore deve essere attivo
         if (distributor.getStatus() != com.ivanmorr.wsda_project.enums.DistributorStatus.ACTIVE) {
-            throw new IllegalArgumentException("Distributore non disponibile. Stato attuale: " + distributor.getStatus().getDisplayName());
+            throw new IllegalArgumentException(
+                    "Distributore non disponibile. Stato attuale: " + distributor.getStatus().getDisplayName());
         }
 
         // VERIFICA CONNESSIONE: Il cliente deve essere connesso a questo distributore
@@ -82,7 +85,8 @@ public class PurchaseService {
             DistributorSupply supply = distributorSupplyRepository
                     .findByDistributorIdAndSupplyTypeId(distributorId, requirement.getSupplyType().getId())
                     .orElseThrow(() -> new IllegalArgumentException(
-                            "Rifornimento " + requirement.getSupplyType().getName() + " non trovato per questo distributore"));
+                            "Rifornimento " + requirement.getSupplyType().getName()
+                                    + " non trovato per questo distributore"));
 
             // Verifica che ci sia abbastanza rifornimento
             int newLevel = supply.getLevel() - requirement.getQuantityToReduce();
@@ -96,13 +100,13 @@ public class PurchaseService {
         if (sugarAmount != null && sugarAmount > 0) {
             DistributorSupply sugarSupply = distributor.getSupplies().stream()
                     .filter(s -> s.getSupplyType().getName().equalsIgnoreCase("Zucchero") ||
-                                 s.getSupplyType().getName().equalsIgnoreCase("Sugar"))
+                            s.getSupplyType().getName().equalsIgnoreCase("Sugar"))
                     .findFirst()
                     .orElseThrow(() -> new IllegalArgumentException("Rifornimento zucchero non trovato"));
 
             int sugarReduction = sugarAmount;
             int newSugarLevel = sugarSupply.getLevel() - sugarReduction;
-            
+
             if (newSugarLevel < 0) {
                 throw new IllegalArgumentException("Rifornimento zucchero insufficiente");
             }
@@ -140,7 +144,8 @@ public class PurchaseService {
 
         // VERIFICA STATO: Il distributore deve essere attivo
         if (distributor.getStatus() != com.ivanmorr.wsda_project.enums.DistributorStatus.ACTIVE) {
-            throw new IllegalArgumentException("Distributore non disponibile. Stato attuale: " + distributor.getStatus().getDisplayName());
+            throw new IllegalArgumentException(
+                    "Distributore non disponibile. Stato attuale: " + distributor.getStatus().getDisplayName());
         }
 
         // VERIFICA CONNESSIONE: Il cliente deve essere connesso a questo distributore
@@ -164,7 +169,8 @@ public class PurchaseService {
             DistributorSupply supply = distributorSupplyRepository
                     .findByDistributorIdAndSupplyTypeId(distributorId, requirement.getSupplyType().getId())
                     .orElseThrow(() -> new IllegalArgumentException(
-                            "Rifornimento " + requirement.getSupplyType().getName() + " non trovato per questo distributore"));
+                            "Rifornimento " + requirement.getSupplyType().getName()
+                                    + " non trovato per questo distributore"));
 
             // Verifica che ci sia abbastanza rifornimento
             int newLevel = supply.getLevel() - requirement.getQuantityToReduce();
@@ -183,14 +189,14 @@ public class PurchaseService {
             // Cerca il rifornimento zucchero del distributore
             DistributorSupply sugarSupply = distributor.getSupplies().stream()
                     .filter(s -> s.getSupplyType().getName().equalsIgnoreCase("Zucchero") ||
-                                 s.getSupplyType().getName().equalsIgnoreCase("Sugar"))
+                            s.getSupplyType().getName().equalsIgnoreCase("Sugar"))
                     .findFirst()
                     .orElseThrow(() -> new IllegalArgumentException("Rifornimento zucchero non trovato"));
 
             // Ogni bustina di zucchero riduce del 1% (puoi modificare questo valore)
             int sugarReduction = sugarAmount; // 1 bustina = 1%
             int newSugarLevel = sugarSupply.getLevel() - sugarReduction;
-            
+
             if (newSugarLevel < 0) {
                 throw new IllegalArgumentException("Rifornimento zucchero insufficiente");
             }
