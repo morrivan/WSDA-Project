@@ -1,16 +1,52 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="it">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Schermo Distributore - Coffee cApp UniPa</title>
-    <link rel="icon" type="image/x-icon" href="/assets/icons/favicon.png"/>
+    <link rel="icon" type="image/x-icon" href="/assets/icons/favicon.png" />
     <link rel="stylesheet" href="/assets/css/distributor.css" />
     <script src="/assets/js/jquery-3.7.1.min.js"></script>
+
+    <!-- Script per prendere il'ID del distributore da mostrare dall'URL -->
+    <script>
+      // Estrai l'ID del distributore dall'URL
+      const urlParams = new URLSearchParams(window.location.search);
+      window.DISTRIBUTOR_ID = urlParams.get("id") || "D001";
+      // Mostra l'ID nel header
+      document.addEventListener("DOMContentLoaded", function () {
+        const subtitle = document.querySelector(".subtitle");
+        if (subtitle) {
+          subtitle.textContent = `Distributore ${window.DISTRIBUTOR_ID}`;
+        }
+      });
+      console.log("ID Distributore:", DISTRIBUTOR_ID);
+    </script>
+
+    <!-- Mappatura icone bevande -->
+    <script src="/assets/js/icon-mapper.js"></script>
     <script src="/assets/js/dashboard_distributor.js"></script>
   </head>
   <body>
-    <div class="distributor-container">
+    <!-- Messaggio di errore se il distributore non esiste -->
+    <div id="error-container" class="error-container hidden">
+      <div class="error-content">
+        <div class="error-icon">⚠️</div>
+        <h1>Distributore non trovato</h1>
+        <p>Il distributore con ID <strong id="error-distributor-id"></strong> non esiste nel sistema.</p>
+        <p class="error-hint">Verifica l'ID del distributore e riprova.</p>
+      </div>
+    </div>
+
+    <!-- Loading screen durante la verifica -->
+    <div id="loading-container" class="loading-container">
+      <div class="loading-content">
+        <div class="loading-spinner"></div>
+        <p>Caricamento distributore <strong id="loading-distributor-id"></strong>...</p>
+      </div>
+    </div>
+
+    <div class="distributor-container" id="distributor-container" style="display: none;">
       <div class="distributor-header">
         <div class="header-left">
           <div class="coffee-icon">
@@ -44,7 +80,7 @@
       <div class="distributor-content">
         <div id="message" class="message"></div>
         <div id="dispensing-message" class="message dispensing hidden"></div>
-        
+
         <!-- Barra di caricamento erogazione -->
         <div id="dispensing-progress" class="dispensing-progress hidden">
           <div class="progress-label">Erogazione in corso...</div>
@@ -56,8 +92,8 @@
 
         <div class="user-info">
           <div class="info-item">
-            <label>ID Distributore</label>
-            <div class="value" id="id_distributore">#DX6520</div>
+            <label>Ubicazione</label>
+            <div class="value" id="location">---</div>
           </div>
           <div class="info-divider"></div>
           <div class="info-item">

@@ -450,11 +450,37 @@ body {
   font-style: italic;
 }
 
+/* Personalizzazioni colore per pulsanti specifici */
+.refill-btn {
+  background: linear-gradient(135deg, #4caf50 0%, #66bb6a 100%);
+}
+
+.refill-btn:hover {
+  background: linear-gradient(135deg, #43a047 0%, #5cb860 100%);
+}
+
+.activate-btn {
+  background: linear-gradient(135deg, #2196f3 0%, #42a5f5 100%);
+}
+
+.activate-btn:hover {
+  background: linear-gradient(135deg, #1e88e5 0%, #39a1f4 100%);
+}
+
+.maintenance-btn {
+  background: linear-gradient(135deg, #ff9800 0%, #ffb74d 100%);
+}
+
+.maintenance-btn:hover {
+  background: linear-gradient(135deg, #f57c00 0%, #ffa726 100%);
+}
+
 /* Pulsante azione */
 .action-buttons {
   display: flex;
-  gap: 10px;
+  gap: 15px;
   flex-wrap: wrap;
+  margin-top: 30px;
 }
 
 .btn-action {

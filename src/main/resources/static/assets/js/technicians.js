@@ -1,8 +1,21 @@
 $(function () {
+    // Verifica se il gestore è autenticato
+    checkAuthentication();
+    
     loadTechnicians();
     
     $("#logoutBtn").on("click", function() {
-        window.location.href = "/manager/login.html";
+        $.ajax({
+            url: '/api/manager/logout',
+            method: 'POST',
+            success: function() {
+                window.location.href = "/manager/login.html";
+            },
+            error: function() {
+                // Anche in caso di errore, reindirizza al login
+                window.location.href = "/manager/login.html";
+            }
+        });
     });
     
     $("#addTechnicianForm").on("submit", function(e) {
@@ -10,9 +23,26 @@ $(function () {
         addTechnician();
     });
     
+    function checkAuthentication() {
+        $.ajax({
+            url: '/api/manager/check-session',
+            method: 'GET',
+            success: function(response) {
+                if (!response.authenticated) {
+                    // Non autenticato - reindirizza al login
+                    window.location.href = '/manager/login.html';
+                }
+            },
+            error: function() {
+                // Errore nella verifica - reindirizza al login per sicurezza
+                window.location.href = '/manager/login.html';
+            }
+        });
+    }
+    
     function loadTechnicians() {
         $.ajax({
-            url: "/xml/technicians_status.xml",
+            url: "/api/manager/technicians-status",
             type: "GET",
             dataType: "xml",
             success: function(xml) {
@@ -60,12 +90,12 @@ $(function () {
                             <td>${dataFormattata}</td>
                             <td>
                                 <div class="table-actions">
-                                    <button class="btn-icon btn-view" data-tech-id="${id}" title="Visualizza Stato">
+                                    <!-- <button class="btn-icon btn-view" data-tech-id="${id}" title="Visualizza Stato">
                                         <img src="/assets/icons/view.svg" alt="View" />
                                     </button>
                                     <button class="btn-icon btn-edit" data-tech-id="${id}" title="Modifica">
                                         <img src="/assets/icons/edit.svg" alt="Edit" />
-                                    </button>
+                                    </button> -->
                                     <button class="btn-danger btn-icon btn-delete" data-tech-id="${id}" title="Elimina">
                                         <img src="/assets/icons/delete.svg" alt="Delete" />
                                     </button>
@@ -135,32 +165,48 @@ $(function () {
     }
     
     // Funzione per eliminare un tecnico
-    // TODO: fare con spring
     function deleteTechnician(techId) {
-        if (confirm(`Sei sicuro di voler eliminare il tecnico ${techId}?\n\nNOTA: L'eliminazione è temporanea e i dati torneranno al refresh della pagina.`)) {
-            const $row = $(`tr[data-tech-id="${techId}"]`);
-            
-            $row.fadeOut(400, function() {
-                $(this).remove();
-                
-                if ($("#techniciansTableBody tr").length === 0) {
-                    $("#techniciansTableBody").html(`
-                        <tr>
-                            <td colspan="6" style="text-align: center; padding: 2rem; color: #666;">
-                                Nessun tecnico presente nel sistema
-                            </td>
-                        </tr>
-                    `);
+        if (confirm(`Sei sicuro di voler eliminare definitivamente il tecnico ${techId}?`)) {
+            $.ajax({
+                url: `/api/manager/technicians/${techId}`,
+                type: 'DELETE',
+                success: function(response) {
+                    if (response.success) {
+                        showMessage(`Tecnico ${techId} eliminato con successo`, "success");
+                        
+                        // Rimuovi la riga dalla tabella con animazione
+                        const $row = $(`tr[data-tech-id="${techId}"]`);
+                        $row.fadeOut(400, function() {
+                            $(this).remove();
+                            
+                            if ($("#techniciansTableBody tr").length === 0) {
+                                $("#techniciansTableBody").html(`
+                                    <tr>
+                                        <td colspan="6" style="text-align: center; padding: 2rem; color: #666;">
+                                            Nessun tecnico presente nel sistema
+                                        </td>
+                                    </tr>
+                                `);
+                            }
+                        });
+                    } else {
+                        showMessage(response.message || "Errore durante l'eliminazione", "error");
+                    }
+                },
+                error: function(xhr, status, error) {
+                    console.error("Errore durante l'eliminazione:", error);
+                    let errorMessage = "Errore durante l'eliminazione del tecnico";
+                    if (xhr.responseJSON && xhr.responseJSON.message) {
+                        errorMessage = xhr.responseJSON.message;
+                    }
+                    showMessage(errorMessage, "error");
                 }
             });
-            
-            showMessage(`Tecnico ${techId} eliminato (temporaneamente)`, "success");
         }
     }
     
-    // TODO Sarà poi fatta tramite richieste al controller/db
+    // Funzione per aggiungere un nuovo tecnico
     function addTechnician() {
-        const techId = $("#techId").val().trim().toUpperCase();
         const techName = $("#techName").val().trim();
         const techSurname = $("#techSurname").val().trim();
         const techEmail = $("#techEmail").val().trim();
@@ -168,7 +214,7 @@ $(function () {
         const techPassword = $("#techPassword").val();
         
         // Validazione base
-        if (!techId || !techName || !techSurname || !techEmail || !techPassword) {
+        if (!techName || !techSurname || !techEmail || !techPassword) {
             showMessage("Compila tutti i campi obbligatori", "error");
             return;
         }
@@ -180,70 +226,48 @@ $(function () {
             return;
         }
         
-        // Controlla se l'ID esiste già
-        if ($(`tr[data-tech-id="${techId}"]`).length > 0) {
-            showMessage(`Il tecnico con ID ${techId} esiste già`, "error");
-            return;
-        }
+        // Disabilita il pulsante durante la creazione
+        const $submitBtn = $("#addTechnicianForm button[type='submit']");
+        const originalText = $submitBtn.text();
+        $submitBtn.prop("disabled", true).text("Creazione in corso...");
         
-        // Controlla se l'email esiste già
-        let emailExists = false;
-        $("#techniciansTableBody tr").each(function() {
-            const rowEmail = $(this).find("td:eq(2)").text();
-            if (rowEmail === techEmail) {
-                emailExists = true;
-                return false; // break
+        // Chiamata AJAX al backend
+        $.ajax({
+            url: "/api/manager/technicians/create",
+            type: "POST",
+            data: {
+                name: techName,
+                surname: techSurname,
+                email: techEmail,
+                password: techPassword,
+                phoneNumber: techPhone
+            },
+            success: function(response) {
+                if (response.success) {
+                    showMessage(`Tecnico ${response.technicianId} creato con successo!`, "success");
+                    
+                    // Reset del form
+                    $("#addTechnicianForm")[0].reset();
+                    
+                    // Ricarica la lista dei tecnici
+                    loadTechnicians();
+                } else {
+                    showMessage(response.message || "Errore durante la creazione del tecnico", "error");
+                }
+                $submitBtn.prop("disabled", false).text(originalText);
+            },
+            error: function(xhr, status, error) {
+                console.error("Errore durante la creazione del tecnico:", error);
+                
+                let errorMessage = "Errore durante la creazione del tecnico";
+                if (xhr.responseJSON && xhr.responseJSON.message) {
+                    errorMessage = xhr.responseJSON.message;
+                }
+                
+                showMessage(errorMessage, "error");
+                $submitBtn.prop("disabled", false).text(originalText);
             }
         });
-        
-        if (emailExists) {
-            showMessage("Un tecnico con questa email esiste già", "error");
-            return;
-        }
-        
-        const today = new Date();
-        const dataFormattata = formatDate(today.toISOString());
-        
-        const rowHtml = `
-            <tr data-tech-id="${techId}" class="new-row">
-                <td><strong>${techId}</strong></td>
-                <td>${techName} ${techSurname}</td>
-                <td>${techEmail}</td>
-                <td>${techPhone || "-"}</td>
-                <td>${dataFormattata}</td>
-                <td>
-                    <div class="table-actions">
-                        <button class="btn-icon btn-view" data-tech-id="${techId}" title="Visualizza Stato">
-                            <img src="/assets/icons/view.svg" alt="View" />
-                        </button>
-                        <button class="btn-icon btn-edit" data-tech-id="${techId}" title="Modifica">
-                            <img src="/assets/icons/edit.svg" alt="Edit" />
-                        </button>
-                        <button class="btn-danger btn-icon btn-delete" data-tech-id="${techId}" title="Elimina">
-                            <img src="/assets/icons/delete.svg" alt="Delete" />
-                        </button>
-                    </div>
-                </td>
-            </tr>
-        `;
-        
-        // Rimuove il messaggio "Nessun tecnico presente" se esiste
-        $("#techniciansTableBody").find('td[colspan="6"]').closest('tr').remove();
-        
-        const $newRow = $(rowHtml);
-        $newRow.hide();
-        $("#techniciansTableBody").append($newRow);
-        $newRow.fadeIn(600);
-        
-        attachButtonHandlers();
-        
-        showMessage(`Tecnico ${techId} aggiunto con successo! (I dati saranno persi al refresh della pagina)`, "success");
-        
-        $("#addTechnicianForm")[0].reset();
-        
-        $('html, body').animate({
-            scrollTop: $("#techniciansTableBody").offset().top - 100
-        }, 500);
     }
     
     function showMessage(text, type) {

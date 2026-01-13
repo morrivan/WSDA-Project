@@ -1,8 +1,9 @@
 package com.ivanmorr.wsda_project.models;
 
-
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
@@ -13,7 +14,8 @@ import java.math.BigDecimal;
 public class Beverage {
 
     @Id
-    private String id; // es. "caffe-espresso"
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
 
     @Column(nullable = false)
     private String name;
@@ -28,9 +30,10 @@ public class Beverage {
     private Integer dispensingTime = 8000; // millisecondi
 
     // Costruttori
-    public Beverage() {}
+    public Beverage() {
+    }
 
-    public Beverage(String id, String name, String icon, BigDecimal price) {
+    public Beverage(Long id, String name, String icon, BigDecimal price) {
         this.id = id;
         this.name = name;
         this.icon = icon;
@@ -38,11 +41,11 @@ public class Beverage {
     }
 
     // metodi getter e setter
-    public String getId() {
+    public Long getId() {
         return id;
     }
 
-    public void setId(String id) {
+    public void setId(Long id) {
         this.id = id;
     }
 
@@ -77,6 +80,5 @@ public class Beverage {
     public void setDispensingTime(Integer dispensingTime) {
         this.dispensingTime = dispensingTime;
     }
-
 
 }

@@ -3,7 +3,7 @@ package com.ivanmorr.wsda_project.models;
 import jakarta.persistence.*;
 
 @Entity
-@Table(name = "supplies")
+@Table(name = "supply_types")
 public class SupplyType {
 
     @Id
@@ -17,9 +17,10 @@ public class SupplyType {
     private String icon;
 
     // Costruttori, getter e setter
-    public SupplyType() {}
+    public SupplyType() {
+    }
 
-    public SupplyType(String name, String icon, Integer level) {
+    public SupplyType(String name, String icon) {
         this.name = name;
         this.icon = icon;
     }

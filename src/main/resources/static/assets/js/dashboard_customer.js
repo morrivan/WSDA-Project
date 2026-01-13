@@ -25,40 +25,84 @@ $(function () {
     }
   }
 
-  // richiesta per il file xml
-  $.ajax({
-    url: "/xml/connected_user.xml",
-    type: "GET",
-    dataType: "xml",
-    success: function (xml) {
-      const $response = $(xml).find("userResponse");
-      console.log($response.attr("success"))
-      const success = $response.attr("success") === "true";
+  // Funzione per caricare i dati dell'utente connesso
+  function loadUserData() {
+    $.ajax({
+      url: "/api/customer/data",
+      type: "GET",
+      dataType: "xml",
+      success: function (xml) {
+        const $response = $(xml).find("userResponse");
+        const success = $response.attr("success") === "true";
 
-      if (!success) {
-        const message = $response.find("message").text();
-        console.log(message || "Errore: Nessun utente trovato");
-        return;
-      }
+        console.log("Risposta XML ricevuta - success:", success);
 
-      const $user = $response.find("user");
-      const id = $user.attr("id");
-      const nome = $user.find("name").text();
-      const cognome = $user.find("surname").text();
-      const credito = $user.find("credito").text();
+        if (!success) {
+          const message = $response.find("message").text();
+          console.error("Errore caricamento dati:", message);
+          
+          showMessage(
+            "Errore: " + (message || "Impossibile caricare i dati. Effettua nuovamente il login."),
+            "error"
+          );
+          
+          // Reindirizza al login dopo 2 secondi
+          // setTimeout(function () {
+          //   window.location.href = "/customer/login.html";
+          // }, 2000);
+          return;
+        }
 
-      userData = {
-        id : id,
-        nome : nome,
-        cognome : cognome,
-        credito : parseFloat(credito),
-      }
+        const $user = $response.find("user");
+        const id = $user.attr("id");
+        const nome = $user.find("name").text();
+        const cognome = $user.find("surname").text();
+        const credito = $user.find("credito").text();
+        const distributoreConnesso = $user.find("connectedDistributor").text();
 
-      console.log(userData)
+        userData = {
+          id: id,
+          nome: nome,
+          cognome: cognome,
+          credito: parseFloat(credito),
+        };
+        
+        // Aggiorna la variabile globale connectedDistributor
+        if (distributoreConnesso && distributoreConnesso !== "---") {
+          connectedDistributor = distributoreConnesso;
+        } else {
+          connectedDistributor = null;
+        }
 
-      updateUI(userData);
-    },
-  });
+        console.log("Dati utente caricati:", userData);
+        console.log("Distributore connesso:", connectedDistributor);
+
+        updateUI(userData);
+        
+        // Aggiorna lo stato della connessione
+        if (connectedDistributor) {
+          updateConnectionStatus(true, connectedDistributor);
+        } else {
+          updateConnectionStatus(false);
+        }
+      },
+      error: function (xhr, status, error) {
+        console.error("Errore AJAX durante il caricamento dei dati:", error);
+        showMessage(
+          "Errore di connessione. Impossibile caricare i dati dell'utente.",
+          "error"
+        );
+        
+        // Reindirizza al login dopo 2 secondi
+        setTimeout(function () {
+          window.location.href = "/customer/login.html";
+        }, 2000);
+      },
+    });
+  }
+
+  // Carica i dati dell'utente all'avvio della dashboard
+  loadUserData();
 
   function updateUI(userData) {
     if(userData) {
@@ -74,15 +118,40 @@ $(function () {
     const distributorId = $("#distributorId").val().trim();
     
     if (distributorId) {
+      // Disabilita il pulsante durante la connessione
+      const $submitBtn = $("#distributor-form button[type='submit']");
+      const originalText = $submitBtn.text();
+      $submitBtn.prop("disabled", true).text("Connessione...");
 
-      connectedDistributor = distributorId;
-      
-      showMessage(`Connesso al distributore <strong>${distributorId}</strong>`, "success", 4000);
-      
-      updateConnectionStatus(true, distributorId);
-      
-      // TODO: In futuro, qui invieremo la comunicazione al backend
-      // ajax
+      // Chiamata API per connettersi al distributore
+      $.ajax({
+        url: `/api/customer/connect/${distributorId}`,
+        type: "POST",
+        success: function(response) {
+          if (response.success) {
+            connectedDistributor = distributorId;
+            showMessage(`Connesso al distributore <strong>${distributorId}</strong>`, "success", 4000);
+            updateConnectionStatus(true, distributorId);
+            
+            // Ricarica i dati dell'utente per aggiornare connectedDistributor
+            loadUserData();
+          } else {
+            showMessage(response.message || "Errore durante la connessione", "error", 5000);
+          }
+          $submitBtn.prop("disabled", false).text(originalText);
+        },
+        error: function(xhr, status, error) {
+          console.error("Errore durante la connessione:", error);
+          
+          let errorMessage = "Errore durante la connessione al distributore";
+          if (xhr.responseJSON && xhr.responseJSON.message) {
+            errorMessage = xhr.responseJSON.message;
+          }
+          
+          showMessage(errorMessage, "error", 5000);
+          $submitBtn.prop("disabled", false).text(originalText);
+        }
+      });
     }
   });
 
@@ -91,14 +160,40 @@ $(function () {
     if (connectedDistributor) {
       const distributorId = connectedDistributor;
       
-      showMessage(`Disconnesso dal distributore <strong>${distributorId}</strong>`, "info", 4000);
+      // Disabilita il pulsante durante la disconnessione
+      const $disconnectBtn = $(this);
+      const originalText = $disconnectBtn.text();
+      $disconnectBtn.prop("disabled", true).text("Disconnessione...");
       
-      connectedDistributor = null;
-      
-      updateConnectionStatus(false);
-      
-      // TODO: In futuro, qui invieremo la comunicazione al backend
-      // ajax
+      // Chiamata API per disconnettersi dal distributore
+      $.ajax({
+        url: "/api/customer/disconnect",
+        type: "POST",
+        success: function(response) {
+          if (response.success) {
+            showMessage(`Disconnesso dal distributore <strong>${distributorId}</strong>`, "info", 4000);
+            connectedDistributor = null;
+            updateConnectionStatus(false);
+            
+            // Ricarica i dati dell'utente per aggiornare connectedDistributor
+            loadUserData();
+          } else {
+            showMessage(response.message || "Errore durante la disconnessione", "error", 5000);
+          }
+          $disconnectBtn.prop("disabled", false).text(originalText);
+        },
+        error: function(xhr, status, error) {
+          console.error("Errore durante la disconnessione:", error);
+          
+          let errorMessage = "Errore durante la disconnessione dal distributore";
+          if (xhr.responseJSON && xhr.responseJSON.message) {
+            errorMessage = xhr.responseJSON.message;
+          }
+          
+          showMessage(errorMessage, "error", 5000);
+          $disconnectBtn.prop("disabled", false).text(originalText);
+        }
+      });
     }
   });
 
@@ -158,28 +253,74 @@ $(function () {
 
   $("#rechargeBtn").on("click", function() {
     if (selectedAmount && selectedAmount > 0 && userData) {
-      userData.credito += selectedAmount;
+      // Disabilita il pulsante durante la ricarica
+      const $rechargeBtn = $(this);
+      const originalText = $rechargeBtn.text();
+      $rechargeBtn.prop("disabled", true).text("Ricarica in corso...");
       
-      showMessage(
-        `Ricarica di <strong>€${selectedAmount.toFixed(2)}</strong> eseguita correttamente!`,
-        "success",
-        4000
-      );
-      
-      $("#credit").text(`€${userData.credito.toFixed(2)}`);
-      
-      $(".recharge-option").removeClass("selected");
-      $("#customAmount").val("");
-      selectedAmount = null;
-      updateRechargeButton(null);
-      
-      // TODO: In futuro, qui invieremo la comunicazione al backend
-      // ajax
+      // Chiamata API per ricaricare il credito
+      $.ajax({
+        url: "/api/customer/recharge",
+        type: "POST",
+        data: {
+          amount: selectedAmount
+        },
+        success: function(response) {
+          if (response.success) {
+            // Aggiorna il credito locale
+            userData.credito = response.newCredit;
+            
+            showMessage(
+              `Ricarica di <strong>€${response.amount.toFixed(2)}</strong> eseguita correttamente!`,
+              "success",
+              4000
+            );
+            
+            $("#credit").text(`€${userData.credito.toFixed(2)}`);
+            
+            $(".recharge-option").removeClass("selected");
+            $("#customAmount").val("");
+            selectedAmount = null;
+            updateRechargeButton(null);
+          } else {
+            showMessage(response.message || "Errore durante la ricarica", "error", 5000);
+            $rechargeBtn.prop("disabled", false).text(originalText);
+          }
+        },
+        error: function(xhr, status, error) {
+          console.error("Errore durante la ricarica:", error);
+          
+          let errorMessage = "Errore durante la ricarica del credito";
+          if (xhr.responseJSON && xhr.responseJSON.message) {
+            errorMessage = xhr.responseJSON.message;
+          }
+          
+          showMessage(errorMessage, "error", 5000);
+          $rechargeBtn.prop("disabled", false).text(originalText);
+        }
+      });
     }
   });
 
   $("#logoutBtn").on("click", function() {
-    window.location.href = "/customer/login.html";
+    // Disabilita il pulsante durante il logout
+    $(this).prop("disabled", true).text("Disconnessione...");
+    
+    // Chiamata API di logout
+    $.ajax({
+      url: "/api/customer/logout",
+      type: "POST",
+      success: function(response) {
+        console.log("Logout effettuato:", response);
+        // Reindirizza al login
+        window.location.href = "/customer/login.html";
+      },
+      error: function(xhr, status, error) {
+        console.error("Errore durante il logout:", error);
+        // Anche in caso di errore, reindirizza al login
+        window.location.href = "/customer/login.html";
+      }
+    });
   });
 
 });

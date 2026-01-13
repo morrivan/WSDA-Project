@@ -2,10 +2,26 @@ $(function () {
     // Variabile globale per memorizzare tutte le macchine
     let allMachines = [];
     
+    // Verifica se il gestore è autenticato
+    checkAuthentication();
+    
+    // Carica i dati del gestore
+    loadManagerData();
+    
     loadAllMachines();
     
     $("#logoutBtn").on("click", function() {
-        window.location.href = "/manager/login.html";
+        $.ajax({
+            url: '/api/manager/logout',
+            method: 'POST',
+            success: function() {
+                window.location.href = "/manager/login.html";
+            },
+            error: function() {
+                // Anche in caso di errore, reindirizza al login
+                window.location.href = "/manager/login.html";
+            }
+        });
     });
     
     $("#searchForm").on("submit", function(e) {
@@ -17,9 +33,41 @@ $(function () {
         resetSearch();
     });
     
+    function checkAuthentication() {
+        $.ajax({
+            url: '/api/manager/check-session',
+            method: 'GET',
+            success: function(response) {
+                if (!response.authenticated) {
+                    // Non autenticato - reindirizza al login
+                    window.location.href = '/manager/login.html';
+                }
+            },
+            error: function() {
+                // Errore nella verifica - reindirizza al login per sicurezza
+                window.location.href = '/manager/login.html';
+            }
+        });
+    }
+    
+    function loadManagerData() {
+        $.ajax({
+            url: '/api/manager/check-session',
+            method: 'GET',
+            success: function(response) {
+                if (response.authenticated) {
+                    $('#username').text(response.name + ' ' + response.surname);
+                }
+            },
+            error: function() {
+                console.error('Errore nel caricamento dei dati del gestore');
+            }
+        });
+    }
+    
     function loadAllMachines() {
         $.ajax({
-            url: "/xml/machines_status.xml",
+            url: "/api/distributor/machines-status",
             type: "GET",
             dataType: "xml",
             success: function(xml) {
@@ -83,7 +131,7 @@ $(function () {
                 showMessage(`${allMachines.length} macchine caricate con successo`, "success");
             },
             error: function(xhr, status, error) {
-                showMessage("Errore nel caricamento del file XML: " + error, "error");
+                showMessage("Errore nel caricamento dei dati: " + error, "error");
                 $("#machinesList").html(`
                     <div style="text-align: center; padding: 3rem; color: #d32f2f;">
                         <p style="font-size: 1.2rem;">Errore nel caricamento dei dati</p>
@@ -172,7 +220,9 @@ $(function () {
         let statusClass = "active";
         if (machine.status === "Inattivo") {
             statusClass = "inactive";
-        } 
+        } else if (machine.status === "In Manutenzione" || machine.status === "Manutenzione") {
+            statusClass = "maintenance";
+        }
         // else if (machine.status === "Errore" || machine.status === "Guasto") {
         //     statusClass = "error";
         // }

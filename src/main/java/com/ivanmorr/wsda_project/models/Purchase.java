@@ -36,10 +36,11 @@ public class Purchase {
     private Integer sugarAmount;
 
     // Costruttori
-    public Purchase() {}
+    public Purchase() {
+    }
 
     public Purchase(Customer customer, Beverage beverage, Distributor distributor,
-                    BigDecimal price, Integer sugarAmount) {
+            BigDecimal price, Integer sugarAmount) {
         this.customer = customer;
         this.beverage = beverage;
         this.distributor = distributor;

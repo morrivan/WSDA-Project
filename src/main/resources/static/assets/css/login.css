@@ -224,6 +224,11 @@ body {
   border: 1px solid #c8e6c9;
 }
 
+.btn-login:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
 /* === RESPONSIVE === */
 @media (max-width: 480px) {
   .login-container {

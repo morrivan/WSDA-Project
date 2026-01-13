@@ -4,13 +4,16 @@ import jakarta.persistence.*;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 
+import java.time.LocalDateTime;
+
 @Entity
 @Table(name = "technicians")
 public class Technician {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    // @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(length = 10)
+    private String id; // es T001, T002, ecc..
 
     @NotBlank
     @Column(nullable = false)
@@ -28,20 +31,23 @@ public class Technician {
     @Column(nullable = false)
     private String password;
 
-    @Column(nullable = false)
-    private boolean active = true;
+    @Column(name = "phone_number")
+    private String phoneNumber;
 
+    @Column(name = "created_at", nullable = false)
+    private LocalDateTime createdAt;
 
     // Costruttori
-    public Technician() {}
+    public Technician() {
+    }
 
     // Getter e setter
 
-    public Long getId() {
+    public String getId() {
         return id;
     }
 
-    public void setId(Long id) {
+    public void setId(String id) {
         this.id = id;
     }
 
@@ -77,12 +83,20 @@ public class Technician {
         this.password = password;
     }
 
-    public boolean isActive() {
-        return active;
+    public String getPhoneNumber() {
+        return phoneNumber;
     }
 
-    public void setActive(boolean active) {
-        this.active = active;
+    public void setPhoneNumber(String phoneNumber) {
+        this.phoneNumber = phoneNumber;
+    }
+
+    public LocalDateTime getCreatedAt() {
+        return createdAt;
+    }
+
+    public void setCreatedAt(LocalDateTime createdAt) {
+        this.createdAt = createdAt;
     }
 
 }

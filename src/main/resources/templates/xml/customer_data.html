@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<userResponse th:attr="success=${success}" 
+                  xmlns="http://www.coffeesystem.unipa.it/customers"
+                  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  xmlns:th="http://www.thymeleaf.org"
+                  xsi:schemaLocation="http://www.coffeesystem.unipa.it/customers customer_schema.xsd">
+  
+  <message th:if="${!success}" th:text="${message}">Errore</message>
+  
+  <user th:if="${success}" th:attr="id=${customer.id}">
+    <name th:text="${customer.name}">Nome</name>
+    <surname th:text="${customer.surname}">Cognome</surname>
+    <email th:text="${customer.email}">email@example.com</email>
+    <credito th:text="${#numbers.formatDecimal(customer.credito, 1, 2)}">0.00</credito>
+    <connectedDistributor th:if="${customer.connectedDistributor != null}" th:text="${customer.connectedDistributor.id}">---</connectedDistributor>
+    <connectedDistributor th:if="${customer.connectedDistributor == null}">---</connectedDistributor>
+  </user>
+  
+</userResponse>
