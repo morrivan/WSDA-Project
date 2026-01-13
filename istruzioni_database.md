@@ -8,7 +8,7 @@
 
 ## Istruzioni
 
-1. Localizzare i files "wsda-application.sql" e "wsda-monitoraggio.sql". Essi sono i dump dei database su cui ho lavorato. Su questi dumb è compresa la creazione del database.
+1. Localizzare i files "wsda-application.sql" e "wsda-monitoraggio.sql" nella cartella resources/db/ del progetta principale SpringBoot. Essi sono i dump dei database su cui ho lavorato. Su questi dumb è compresa la creazione del database.
 2. Eseguire i comandi:
 
    ```bash
