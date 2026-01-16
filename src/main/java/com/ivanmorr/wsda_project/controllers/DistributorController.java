@@ -388,6 +388,10 @@ public class DistributorController {
 
             if (updatedDistributor.isPresent()) {
                 Distributor distributor = updatedDistributor.get();
+                
+                // Notifica il servizio di monitoraggio del cambio di stato
+                notifyMonitoringServiceStatusChange(distributor.getId(), distributor.getStatus().name());
+                
                 response.put("success", true);
                 response.put("message", "Stato distributore aggiornato");
                 response.put("distributorId", distributor.getId());
@@ -566,6 +570,19 @@ public class DistributorController {
         } catch (Exception e) {
             // Log l'errore ma non bloccare l'eliminazione
             System.err.println("Errore durante la rimozione dal servizio di monitoraggio: " + e.getMessage());
+        }
+    }
+
+    /**
+     * Notifica il servizio di monitoraggio del cambio di stato di un distributore
+     */
+    private void notifyMonitoringServiceStatusChange(String distributorId, String status) {
+        try {
+            String url = MONITORING_SERVICE_URL + "/distributors/activate/" + distributorId + "?status=" + status;
+            restTemplate.postForEntity(url, null, String.class);
+        } catch (Exception e) {
+            // Log dell'errore ma non blocca l'operazione principale
+            System.err.println("Errore nella notifica al servizio di monitoraggio: " + e.getMessage());
         }
     }
 

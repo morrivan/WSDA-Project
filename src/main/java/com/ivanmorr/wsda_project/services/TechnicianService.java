@@ -4,6 +4,7 @@ import com.ivanmorr.wsda_project.models.Technician;
 import com.ivanmorr.wsda_project.repositories.TechnicianRepository;
 import com.ivanmorr.wsda_project.utils.IdGenerator;
 
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -16,10 +17,13 @@ public class TechnicianService {
 
     private final IdGenerator idGenerator;
     private final TechnicianRepository technicianRepository;
+    private final PasswordEncoder passwordEncoder;
 
-    public TechnicianService(TechnicianRepository technicianRepository, IdGenerator idGenerator) {
+    public TechnicianService(TechnicianRepository technicianRepository, IdGenerator idGenerator,
+            PasswordEncoder passwordEncoder) {
         this.technicianRepository = technicianRepository;
         this.idGenerator = idGenerator;
+        this.passwordEncoder = passwordEncoder;
     }
 
     // trova tecnico per email
@@ -66,7 +70,7 @@ public class TechnicianService {
         technician.setName(name);
         technician.setSurname(surname);
         technician.setEmail(email);
-        technician.setPassword(password); // TODO: mettere encrypt
+        technician.setPassword(passwordEncoder.encode(password));
         technician.setPhoneNumber(phoneNumber);
         technician.setCreatedAt(LocalDateTime.now());
 

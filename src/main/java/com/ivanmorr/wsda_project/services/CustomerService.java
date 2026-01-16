@@ -6,6 +6,7 @@ import com.ivanmorr.wsda_project.repositories.CustomerRepository;
 import com.ivanmorr.wsda_project.repositories.DistributorRepository;
 import com.ivanmorr.wsda_project.utils.IdGenerator;
 
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -19,12 +20,15 @@ public class CustomerService {
     private final IdGenerator idGenerator;
     private final CustomerRepository customerRepository;
     private final DistributorRepository distributorRepository;
+    private final PasswordEncoder passwordEncoder;
 
     public CustomerService(CustomerRepository customerRepository,
-            DistributorRepository distributorRepository, IdGenerator idGenerator) {
+            DistributorRepository distributorRepository, IdGenerator idGenerator,
+            PasswordEncoder passwordEncoder) {
         this.customerRepository = customerRepository;
         this.distributorRepository = distributorRepository;
         this.idGenerator = idGenerator;
+        this.passwordEncoder = passwordEncoder;
     }
 
     // trova un cliente per email
@@ -73,7 +77,7 @@ public class CustomerService {
         customer.setName(name);
         customer.setSurname(surname);
         customer.setEmail(email);
-        customer.setPassword(password); // In futuro: hash
+        customer.setPassword(passwordEncoder.encode(password));
         customer.setCredito(BigDecimal.ZERO);
 
         return customerRepository.save(customer);

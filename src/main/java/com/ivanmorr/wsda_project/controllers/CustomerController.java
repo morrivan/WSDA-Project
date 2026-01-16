@@ -1,11 +1,13 @@
 package com.ivanmorr.wsda_project.controllers;
 
 import com.ivanmorr.wsda_project.models.Customer;
+import com.ivanmorr.wsda_project.security.CustomUserDetails;
 import com.ivanmorr.wsda_project.services.CustomerService;
-import jakarta.servlet.http.HttpSession;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
 import java.math.BigDecimal;
@@ -25,31 +27,22 @@ public class CustomerController {
     }
 
     /**
-     * Endpoint POST: /api/customer/login
-     * pogin del cliente (verifica email e password)
-     * restituisce JSON con esito
+     * Endpoint GET: /api/customer/check-session
+     * Verifica se c'è un cliente autenticato (usato dal frontend)
      */
-    @PostMapping(value = "/login", produces = MediaType.APPLICATION_JSON_VALUE)
-    public ResponseEntity<?> login(@RequestParam String email,
-            @RequestParam String password,
-            HttpSession session) {
-
-        Optional<Customer> customer = customerService.login(email, password);
-
-        if (customer.isEmpty()) {
-            Map<String, Object> error = new HashMap<>();
-            error.put("success", false);
-            error.put("message", "Email o password non corretti");
-            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(error);
-        }
-
-        // Salva l'ID del cliente in sessione
-        session.setAttribute("customerId", customer.get().getId());
-
+    @GetMapping("/check-session")
+    public ResponseEntity<Map<String, Object>> checkSession(@AuthenticationPrincipal CustomUserDetails userDetails) {
         Map<String, Object> response = new HashMap<>();
-        response.put("success", true);
-        response.put("message", "Login effettuato con successo");
-        response.put("customerId", customer.get().getId());
+
+        if (userDetails != null) {
+            response.put("authenticated", true);
+            response.put("customerId", userDetails.getId());
+            response.put("name", userDetails.getName());
+            response.put("surname", userDetails.getSurname());
+            response.put("email", userDetails.getEmail());
+        } else {
+            response.put("authenticated", false);
+        }
 
         return ResponseEntity.ok(response);
     }
@@ -59,13 +52,9 @@ public class CustomerController {
      * restituisce i dati del cliente loggato in formato XML
      */
     @GetMapping(value = "/data", produces = MediaType.APPLICATION_XML_VALUE)
-    public ResponseEntity<String> getCustomerData(HttpSession session) {
-        String customerId = (String) session.getAttribute("customerId");
-
-        // System.out.println("Customer ID: " + customerId);
-
-        if (customerId == null) {
-            // Nessun cliente loggato
+    public ResponseEntity<String> getCustomerData(@AuthenticationPrincipal CustomUserDetails userDetails) {
+        
+        if (userDetails == null) {
             String xml = """
                     <?xml version="1.0" encoding="UTF-8"?>
                     <userResponse success="false"
@@ -81,6 +70,7 @@ public class CustomerController {
                     .body(xml);
         }
 
+        String customerId = userDetails.getId();
         Optional<Customer> customer = customerService.findById(customerId);
 
         if (customer.isEmpty()) {
@@ -135,23 +125,19 @@ public class CustomerController {
 
     /**
      * Endpoint POST: /api/customer/register
-     * registrazione nuovo cliente
+     * registrazione nuovo cliente (accessibile senza autenticazione)
      */
     @PostMapping(value = "/register", produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<?> register(@RequestParam String name,
             @RequestParam String surname,
             @RequestParam String email,
-            @RequestParam String password,
-            HttpSession session) {
+            @RequestParam String password) {
         try {
             Customer customer = customerService.register(name, surname, email, password);
 
-            // effettua il login automatico se nella sessione è presente un utente loggato
-            session.setAttribute("customerId", customer.getId());
-
             Map<String, Object> response = new HashMap<>();
             response.put("success", true);
-            response.put("message", "Registrazione effettuata con successo");
+            response.put("message", "Registrazione effettuata con successo. Effettua il login.");
             response.put("customerId", customer.getId());
 
             return ResponseEntity.ok(response);
@@ -171,15 +157,8 @@ public class CustomerController {
     @PostMapping(value = "/connect/{distributorId}", produces = MediaType.APPLICATION_JSON_VALUE)
     @ResponseBody
     public ResponseEntity<?> connectToDistributor(@PathVariable String distributorId,
-            HttpSession session) {
-        String customerId = (String) session.getAttribute("customerId");
-
-        if (customerId == null) {
-            Map<String, Object> error = new HashMap<>();
-            error.put("success", false);
-            error.put("message", "Utente non autenticato");
-            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(error);
-        }
+            @AuthenticationPrincipal CustomUserDetails userDetails) {
+        String customerId = userDetails.getId();
 
         Optional<Customer> customer = customerService.findById(customerId);
 
@@ -213,15 +192,8 @@ public class CustomerController {
      * disconnessione dal distributore
      */
     @PostMapping(value = "/disconnect", produces = MediaType.APPLICATION_JSON_VALUE)
-    public ResponseEntity<?> disconnect(HttpSession session) {
-        String customerId = (String) session.getAttribute("customerId");
-
-        if (customerId == null) {
-            Map<String, Object> error = new HashMap<>();
-            error.put("success", false);
-            error.put("message", "Utente non autenticato");
-            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(error);
-        }
+    public ResponseEntity<?> disconnect(@AuthenticationPrincipal CustomUserDetails userDetails) {
+        String customerId = userDetails.getId();
 
         Optional<Customer> customer = customerService.findById(customerId);
 
@@ -247,15 +219,8 @@ public class CustomerController {
      */
     @PostMapping(value = "/recharge", produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<?> rechargeCredit(@RequestParam BigDecimal amount,
-            HttpSession session) {
-        String customerId = (String) session.getAttribute("customerId");
-
-        if (customerId == null) {
-            Map<String, Object> error = new HashMap<>();
-            error.put("success", false);
-            error.put("message", "Utente non autenticato");
-            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(error);
-        }
+            @AuthenticationPrincipal CustomUserDetails userDetails) {
+        String customerId = userDetails.getId();
 
         Optional<Customer> customer = customerService.findById(customerId);
 
@@ -286,21 +251,5 @@ public class CustomerController {
             error.put("message", e.getMessage());
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(error);
         }
-    }
-
-    /**
-     * Endpoint POST: /api/customer/logout
-     * logout del cliente
-     */
-    @PostMapping(value = "/logout", produces = MediaType.APPLICATION_JSON_VALUE)
-    @ResponseBody
-    public ResponseEntity<?> logout(HttpSession session) {
-        session.invalidate();
-
-        Map<String, Object> response = new HashMap<>();
-        response.put("success", true);
-        response.put("message", "Logout effettuato con successo");
-
-        return ResponseEntity.ok(response);
     }
 }

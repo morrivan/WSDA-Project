@@ -1,80 +1,26 @@
 package com.ivanmorr.wsda_project.controllers;
 
-import com.ivanmorr.wsda_project.models.Manager;
 import com.ivanmorr.wsda_project.models.Technician;
-import com.ivanmorr.wsda_project.services.ManagerService;
+import com.ivanmorr.wsda_project.security.CustomUserDetails;
 import com.ivanmorr.wsda_project.services.TechnicianService;
 
-import jakarta.servlet.http.HttpSession;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Optional;
 
 @RestController
 @RequestMapping("/api/manager")
 public class ManagerController {
 
-    private final ManagerService managerService;
     private final TechnicianService technicianService;
 
-    public ManagerController(ManagerService managerService, TechnicianService technicianService) {
-        this.managerService = managerService;
+    public ManagerController(TechnicianService technicianService) {
         this.technicianService = technicianService;
-    }
-
-    /**
-     * Login del gestore
-     * POST /api/manager/login
-     */
-    @PostMapping("/login")
-    public ResponseEntity<Map<String, Object>> login(
-            @RequestParam String email,
-            @RequestParam String password,
-            HttpSession session) {
-
-        Map<String, Object> response = new HashMap<>();
-
-        Optional<Manager> manager = managerService.login(email, password);
-
-        if (manager.isPresent()) {
-            // Salva l'ID del gestore nella sessione
-            session.setAttribute("managerId", manager.get().getId());
-
-            response.put("success", true);
-            response.put("message", "Login effettuato con successo");
-            response.put("managerId", manager.get().getId());
-            response.put("name", manager.get().getName());
-            response.put("surname", manager.get().getSurname());
-
-            return ResponseEntity.ok(response);
-        } else {
-            response.put("success", false);
-            response.put("message", "Credenziali non valide");
-
-            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(response);
-        }
-    }
-
-    /**
-     * Logout del gestore
-     * POST /api/manager/logout
-     */
-    @PostMapping("/logout")
-    public ResponseEntity<Map<String, Object>> logout(HttpSession session) {
-        Map<String, Object> response = new HashMap<>();
-
-        session.removeAttribute("managerId");
-        session.invalidate();
-
-        response.put("success", true);
-        response.put("message", "Logout effettuato con successo");
-
-        return ResponseEntity.ok(response);
     }
 
     /**
@@ -82,25 +28,17 @@ public class ManagerController {
      * GET /api/manager/check-session
      */
     @GetMapping("/check-session")
-    public ResponseEntity<Map<String, Object>> checkSession(HttpSession session) {
+    public ResponseEntity<Map<String, Object>> checkSession(@AuthenticationPrincipal CustomUserDetails userDetails) {
         Map<String, Object> response = new HashMap<>();
 
-        Long managerId = (Long) session.getAttribute("managerId");
-
-        if (managerId != null) {
-            Optional<Manager> manager = managerService.findById(managerId);
-
-            if (manager.isPresent()) {
-                response.put("authenticated", true);
-                response.put("managerId", manager.get().getId());
-                response.put("name", manager.get().getName());
-                response.put("surname", manager.get().getSurname());
-
-                return ResponseEntity.ok(response);
-            }
+        if (userDetails != null) {
+            response.put("authenticated", true);
+            response.put("managerId", userDetails.getId());
+            response.put("name", userDetails.getName());
+            response.put("surname", userDetails.getSurname());
+        } else {
+            response.put("authenticated", false);
         }
-
-        response.put("authenticated", false);
 
         return ResponseEntity.ok(response);
     }
@@ -115,18 +53,9 @@ public class ManagerController {
             @RequestParam String surname,
             @RequestParam String email,
             @RequestParam String password,
-            @RequestParam(required = false) String phoneNumber,
-            HttpSession session) {
+            @RequestParam(required = false) String phoneNumber) {
 
         Map<String, Object> response = new HashMap<>();
-
-        // Verifica che il gestore sia autenticato
-        Long managerId = (Long) session.getAttribute("managerId");
-        if (managerId == null) {
-            response.put("success", false);
-            response.put("message", "Non autenticato");
-            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(response);
-        }
 
         try {
             // Crea il nuovo tecnico
@@ -161,18 +90,9 @@ public class ManagerController {
      */
     @DeleteMapping("/technicians/{id}")
     public ResponseEntity<Map<String, Object>> deleteTechnician(
-            @PathVariable String id,
-            HttpSession session) {
+            @PathVariable String id) {
 
         Map<String, Object> response = new HashMap<>();
-
-        // Verifica che il gestore sia autenticato
-        Long managerId = (Long) session.getAttribute("managerId");
-        if (managerId == null) {
-            response.put("success", false);
-            response.put("message", "Non autenticato");
-            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(response);
-        }
 
         try {
             boolean deleted = technicianService.deleteTechnician(id);

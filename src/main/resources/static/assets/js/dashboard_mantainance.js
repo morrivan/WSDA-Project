@@ -1,10 +1,7 @@
 $(function () {
   $("#statusSection").hide();
 
-  // Verifica se il tecnico è autenticato
-  checkAuthentication();
-
-  // Carica i dati del tecnico
+  // Verifica autenticazione e carica i dati del tecnico in un'unica chiamata
   loadTechnicianData();
 
   $("#searchForm").on("submit", function (e) {
@@ -19,12 +16,15 @@ $(function () {
     loadMachineData(machineId);
   });
 
-  function checkAuthentication() {
+  function loadTechnicianData() {
     $.ajax({
       url: '/api/maintenance/check-session',
       method: 'GET',
       success: function(response) {
-        if (!response.authenticated) {
+        if (response.authenticated) {
+          $('#techId').text(response.technicianId);
+          $('#techName').text(response.name + ' ' + response.surname);
+        } else {
           // Non autenticato - reindirizza al login
           window.location.href = '/maintenance/login.html';
         }
@@ -35,34 +35,6 @@ $(function () {
       }
     });
   }
-
-  function loadTechnicianData() {
-    $.ajax({
-      url: '/api/maintenance/check-session',
-      method: 'GET',
-      success: function(response) {
-        if (response.authenticated) {
-          $('#techId').text(response.technicianId);
-          $('#techName').text(response.name + ' ' + response.surname);
-        }
-      },
-      error: function() {
-        console.error('Errore nel caricamento dei dati del tecnico');
-      }
-    });
-  }
-
-  $("#searchForm").on("submit", function (e) {
-    e.preventDefault();
-    const machineId = $("#searchInput").val().trim().toUpperCase();
-
-    if (!machineId) {
-      showMessage("Inserisci un ID distributore valido", "error");
-      return;
-    }
-
-    loadMachineData(machineId);
-  });
 
   function loadMachineData(machineId) {
     $.ajax({

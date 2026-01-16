@@ -6,8 +6,6 @@
     <title>Login Cliente - Coffee cApp UniPa</title>
     <link rel="icon" type="image/x-icon" href="/assets/icons/favicon.png"/>
     <link rel="stylesheet" href="/assets/css/login.css" />
-    <script src="/assets/js/jquery-3.7.1.min.js"></script>
-    <script src="/assets/js/login_customer.js"></script>
   </head>
   <body>
     <div class="login-container">
@@ -37,17 +35,17 @@
         <p>Accedi al tuo account cliente.</p>
       </div>
 
-      <form class="login-form" id="loginForm">
-        <div class="alert error" id="alertMessage">
+      <form class="login-form" id="loginForm" method="post" action="/api/customer/login">
+        <div class="alert error" id="alertMessage" style="display: none;">
           Credenziali non valide. Riprova.
         </div>
 
         <div class="form-group">
-          <label for="email">Email</label>
+          <label for="username">Email</label>
           <input
             type="email"
-            name="email"
-            id="email"
+            name="username"
+            id="username"
             placeholder="Inserisci la tua email"
             required
             autocomplete="email"
@@ -85,5 +83,23 @@
         </div>
       </form>
     </div>
+    <script>
+      // Mostra messaggio di errore se presente nell'URL
+      document.addEventListener('DOMContentLoaded', function() {
+        const urlParams = new URLSearchParams(window.location.search);
+        const alertDiv = document.getElementById('alertMessage');
+        if (urlParams.get('error') === 'access_denied') {
+          alertDiv.textContent = 'Accesso negato. Effettua il login con un account cliente.';
+          alertDiv.style.display = 'block';
+        } else if (urlParams.has('error')) {
+          alertDiv.textContent = 'Email o password non corretti. Riprova.';
+          alertDiv.style.display = 'block';
+        } else if (urlParams.has('logout')) {
+          alertDiv.textContent = 'Logout effettuato con successo.';
+          alertDiv.className = 'alert success';
+          alertDiv.style.display = 'block';
+        }
+      });
+    </script>
   </body>
 </html>
