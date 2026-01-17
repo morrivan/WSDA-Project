@@ -47,7 +47,7 @@ CREATE TABLE `monitoraggio_distributori` (
 
 LOCK TABLES `monitoraggio_distributori` WRITE;
 /*!40000 ALTER TABLE `monitoraggio_distributori` DISABLE KEYS */;
-INSERT INTO `monitoraggio_distributori` VALUES ('D001','Edificio 6 - Terzo Piano',4.3234,49.33,'ACTIVE','2026-01-03 20:27:35'),('D002','Edificio 8 - Primo Piano Scala F',12.574,23.834,'ACTIVE','2026-01-03 20:27:47'),('D003','Edificio 9 - Piano Terra',11.231,21.432,'ACTIVE','2026-01-03 20:28:00'),('D004','Edificio 19 - Piano Terra',11.918,22.391,'ACTIVE','2026-01-03 20:28:00');
+INSERT INTO `monitoraggio_distributori` VALUES ('D001','Edificio 6 - Terzo Piano',4.3234,49.33,'ACTIVE','2026-01-16 22:36:56'),('D002','Edificio 8 - Primo Piano Scala F',12.574,23.834,'ACTIVE','2026-01-16 18:58:10'),('D003','Edificio 9 - Piano Terra',11.231,21.432,'ACTIVE','2026-01-13 14:44:30'),('D004','Edificio 19 - Piano Terra',11.918,22.391,'ACTIVE','2026-01-13 14:44:26'),('D005','Edificio 7 - Piano Terra',12.689,34.291,'ACTIVE','2026-01-16 18:58:16');
 /*!40000 ALTER TABLE `monitoraggio_distributori` ENABLE KEYS */;
 UNLOCK TABLES;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
@@ -60,4 +60,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-01-04 14:12:28
+-- Dump completed on 2026-01-17 18:09:44
