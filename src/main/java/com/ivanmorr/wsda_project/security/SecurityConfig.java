@@ -5,9 +5,14 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.core.annotation.Order;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
+import org.springframework.security.core.Authentication;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.authentication.AuthenticationSuccessHandler;
+
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 
 @Configuration
 @EnableWebSecurity
@@ -19,6 +24,30 @@ public class SecurityConfig {
     @Bean
     public PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
+    }
+
+    // ==================== AUTHENTICATION SUCCESS HANDLERS ====================
+    // Handler personalizzati che verificano il ruolo corretto dopo l'autenticazione.
+    // Se l'utente non ha il ruolo appropriato per l'area, la sessione viene invalidata.
+
+    /**
+     * Crea un AuthenticationSuccessHandler che verifica se l'utente ha il ruolo richiesto.
+     * Se non lo ha, invalida la sessione e reindirizza alla pagina di login con errore.
+     */
+    private AuthenticationSuccessHandler roleCheckingSuccessHandler(String requiredRole, String successUrl, String loginUrl) {
+        return (HttpServletRequest request, HttpServletResponse response, Authentication authentication) -> {
+            boolean hasRole = authentication.getAuthorities().stream()
+                .anyMatch(auth -> auth.getAuthority().equals("ROLE_" + requiredRole));
+            
+            if (hasRole) {
+                // Ruolo corretto, reindirizza alla dashboard
+                response.sendRedirect(successUrl);
+            } else {
+                // Ruolo sbagliato: invalida la sessione e reindirizza al login con errore
+                request.getSession().invalidate();
+                response.sendRedirect(loginUrl + "?error=wrong_role");
+            }
+        };
     }
 
     // ==================== SECURITY FILTER CHAINS ====================
@@ -42,7 +71,7 @@ public class SecurityConfig {
             .formLogin(form -> form
                 .loginPage("/manager/login.html") // pagina html del form di login
                 .loginProcessingUrl("/api/manager/login") // sostituisce l'endpoint nel controller (che è stato cancellato)
-                .defaultSuccessUrl("/manager/dashboard.html", true) // dove reinderizza con login riuscito
+                .successHandler(roleCheckingSuccessHandler("MANAGER", "/manager/dashboard.html", "/manager/login.html")) // verifica ruolo prima di reindirizzare
                 .failureUrl("/manager/login.html?error=true") // in caso di errore manda alla stessa pagina con un paramentro errore nell'url
                 .permitAll()
             )
@@ -81,7 +110,7 @@ public class SecurityConfig {
             .formLogin(form -> form
                 .loginPage("/maintenance/login.html")
                 .loginProcessingUrl("/api/maintenance/login")
-                .defaultSuccessUrl("/maintenance/dashboard.html", true)
+                .successHandler(roleCheckingSuccessHandler("TECHNICIAN", "/maintenance/dashboard.html", "/maintenance/login.html")) // verifica ruolo prima di reindirizzare
                 .failureUrl("/maintenance/login.html?error=true")
                 .permitAll()
             )
@@ -121,7 +150,7 @@ public class SecurityConfig {
             .formLogin(form -> form
                 .loginPage("/customer/login.html")
                 .loginProcessingUrl("/api/customer/login")
-                .defaultSuccessUrl("/customer/dashboard.html", true)
+                .successHandler(roleCheckingSuccessHandler("CUSTOMER", "/customer/dashboard.html", "/customer/login.html")) // verifica ruolo prima di reindirizzare
                 .failureUrl("/customer/login.html?error=true")
                 .permitAll()
             )
