@@ -1,3 +1,4 @@
+// ! Dopo l'implementazione di security - NON SERVE PIÙ
 $(function () {
   $("#loginForm").on("submit", function (e) {
     e.preventDefault(); // Previene il submit standard del form

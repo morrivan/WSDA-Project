@@ -52,6 +52,7 @@ public class CustomerController {
      * restituisce i dati del cliente loggato in formato XML
      */
     @GetMapping(value = "/data", produces = MediaType.APPLICATION_XML_VALUE)
+    // Con @AuthenticationPrincipal otteniamo i dati dell'utente autenticato (in automatico con spring security)
     public ResponseEntity<String> getCustomerData(@AuthenticationPrincipal CustomUserDetails userDetails) {
         
         if (userDetails == null) {

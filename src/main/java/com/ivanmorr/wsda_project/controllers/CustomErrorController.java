@@ -12,6 +12,8 @@ public class CustomErrorController implements ErrorController {
 
     @RequestMapping("/error")
     public String handleError(HttpServletRequest request) {
+        // RequestDispatcher.ERROR_STATUS_CODE: si tratta di una costante che contiene il nome dell'attributo
+        // della request dove viene memorizzato il codice di stato HTTP quando si verifica un errore
         Object status = request.getAttribute(RequestDispatcher.ERROR_STATUS_CODE);
 
         if (status != null) {

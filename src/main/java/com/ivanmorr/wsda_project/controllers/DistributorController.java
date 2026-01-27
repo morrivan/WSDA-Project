@@ -31,7 +31,7 @@ public class DistributorController {
     private final DistributorService distributorService;
     private final BeverageService beverageService;
     private final PurchaseService purchaseService;
-    private final RestTemplate restTemplate;
+    private final RestTemplate restTemplate; // per effettuare chiamate api all'interno di spring boot
 
     // URL del servizio di monitoraggio JakartaEE
     private static final String MONITORING_SERVICE_URL = "http://localhost:8081/wsda_monitoraggio_war_exploded/api/monitoring";

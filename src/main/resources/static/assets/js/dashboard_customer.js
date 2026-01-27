@@ -306,7 +306,7 @@ $(function () {
     // Disabilita il pulsante durante il logout
     $(this).prop("disabled", true).text("Disconnessione...");
     
-    // Chiamata API di logout
+    // Chiamata API di logout - DA SPRING SECURIRTY
     $.ajax({
       url: "/api/customer/logout",
       type: "POST",

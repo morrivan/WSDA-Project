@@ -25,6 +25,8 @@ public class Distributor {
     @Column(name = "last_connection")
     private LocalDateTime lastConnection;
 
+    // cascade definisce quali operazioni si propagano automaticamente
+    // dall'entità padre alle entità figlie nelle relazioni JPA.
     @OneToMany(mappedBy = "distributor", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<DistributorSupply> supplies = new ArrayList<>();
 

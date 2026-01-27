@@ -424,7 +424,8 @@ $(function () {
           // Usa il tempo di erogazione dalla risposta del server
           const actualDispensingTime = verifyResponse.dispensingTime || dispensingTime;
           
-          // FASE 2: Mostra la barra di caricamento (simulazione erogazione fisica)
+          // FASE 2: Mostra la barra di caricamento (simulazione erogazione fisica), al termine
+          // della quale esegue la funzione callback messa come secondo parametro
           showDispensingProgress(actualDispensingTime, function () {
             // FASE 3: Al termine dell'erogazione fisica, completa l'acquisto nel database
             $.ajax({
