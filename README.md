@@ -2,7 +2,7 @@
 
 A web application that manages a network of university coffee vending machines: customers connect to a machine, top up their credit and buy drinks, technicians keep the machines supplied and repaired, and a manager supervises the whole fleet.
 
-Built for the course *Web System Design and Architecture* (2025/26), University of Palermo.
+Built for the course *Web System Design and Architecture* (a.y. 2025/26), University of Palermo, taught by Prof. M. La Cascia.
 
 It works together with a separate Jakarta EE service that tracks machine health:
 **[WSDA Monitoraggio](https://github.com/morrivan/WSDA-Monitoraggio)**.
@@ -99,7 +99,7 @@ The app is available at <http://localhost:8080>. Entry points:
 - Manager: `/manager/login.html`
 - Machine screen: `/distributor/dashboard.html`
 
-The demo database contains one manager (`manager@unipa.it`), two technicians (`tech01@unipa.it`, `tech02@unipa.it`) and a few customers (e.g. `mario.rossi@unipa.it`). New customers can register from the login page.
+The demo database contains one manager (`manager@unipa.it`), two technicians (`tech01@unipa.it`, `tech02@unipa.it`) and a few customers (e.g. `mario.rossi@unipa.it`, `luca.neri@unipa.it`). All demo accounts use the password `12345678`. New customers can register from the login page.
 
 ### Configuration reference
 
@@ -122,3 +122,7 @@ The demo database contains one manager (`manager@unipa.it`), two technicians (`t
 - Beverage dispensing time driving the progress bar
 - Automated tests for services and security rules
 - Containerise both services in a single `docker-compose.yml`
+
+## License
+
+Released under the [MIT License](LICENSE).
