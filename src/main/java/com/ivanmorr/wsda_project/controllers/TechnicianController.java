@@ -1,5 +1,6 @@
 package com.ivanmorr.wsda_project.controllers;
 
+import org.springframework.beans.factory.annotation.Value;
 import com.ivanmorr.wsda_project.models.Distributor;
 import com.ivanmorr.wsda_project.security.CustomUserDetails;
 import com.ivanmorr.wsda_project.services.DistributorService;
@@ -21,8 +22,9 @@ public class TechnicianController {
     private final DistributorService distributorService;
     private final RestTemplate restTemplate;
 
-    // URL del servizio JakartaEE (si potrebbe mettere nelle attributes)
-    private static final String MONITORING_SERVICE_URL = "http://localhost:8081/wsda_monitoraggio_war_exploded/api/monitoring";
+    // URL del servizio di monitoraggio JakartaEE (configurabile in application.properties)
+    @Value("${monitoring.service.url}")
+    private String monitoringServiceUrl;
 
     public TechnicianController(DistributorService distributorService) {
         this.distributorService = distributorService;
@@ -143,7 +145,7 @@ public class TechnicianController {
      */
     private void updateMonitoringStatus(String distributorId, String status) {
         try {
-            String url = MONITORING_SERVICE_URL + "/distributors/activate/" + distributorId + "?status=" + status;
+            String url = monitoringServiceUrl + "/distributors/activate/" + distributorId + "?status=" + status;
 
             restTemplate.postForObject(url, null, Map.class);
 

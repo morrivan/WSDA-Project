@@ -31,3 +31,16 @@ build/
 
 ### VS Code ###
 .vscode/
+
+### Segreti e configurazione locale ###
+.env
+.env.*
+!.env.example
+application-local.properties
+application-local.yml
+
+### macOS ###
+.DS_Store
+
+### Log ###
+*.log

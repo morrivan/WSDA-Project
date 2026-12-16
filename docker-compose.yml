@@ -1,0 +1,14 @@
+# MySQL per lo sviluppo locale. La password di root viene letta dal file .env (DB_PASSWORD).
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: wsda-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD:?imposta DB_PASSWORD nel file .env}
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+
+volumes:
+  mysql-data:

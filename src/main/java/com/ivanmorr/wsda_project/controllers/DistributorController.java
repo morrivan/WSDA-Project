@@ -1,5 +1,6 @@
 package com.ivanmorr.wsda_project.controllers;
 
+import org.springframework.beans.factory.annotation.Value;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
@@ -33,8 +34,9 @@ public class DistributorController {
     private final PurchaseService purchaseService;
     private final RestTemplate restTemplate; // per effettuare chiamate api all'interno di spring boot
 
-    // URL del servizio di monitoraggio JakartaEE
-    private static final String MONITORING_SERVICE_URL = "http://localhost:8081/wsda_monitoraggio_war_exploded/api/monitoring";
+    // URL del servizio di monitoraggio JakartaEE (configurabile in application.properties)
+    @Value("${monitoring.service.url}")
+    private String monitoringServiceUrl;
 
     public DistributorController(DistributorService distributorService,
             BeverageService beverageService,
@@ -534,7 +536,7 @@ public class DistributorController {
             Double latitude, Double longitude) {
         try {
             // Costruisci l'URL con i parametri query
-            StringBuilder urlBuilder = new StringBuilder(MONITORING_SERVICE_URL + "/distributors/register");
+            StringBuilder urlBuilder = new StringBuilder(monitoringServiceUrl + "/distributors/register");
             urlBuilder.append("?distributorId=").append(distributorId);
             urlBuilder.append("&location=").append(java.net.URLEncoder.encode(location, "UTF-8"));
 
@@ -561,7 +563,7 @@ public class DistributorController {
     // rimozione di un distributore nel servizio jakartaEE
     private void removeFromMonitoringService(String distributorId) {
         try {
-            String url = MONITORING_SERVICE_URL + "/distributors/remove/" + distributorId;
+            String url = monitoringServiceUrl + "/distributors/remove/" + distributorId;
 
             restTemplate.delete(url);
 
@@ -578,7 +580,7 @@ public class DistributorController {
      */
     private void notifyMonitoringServiceStatusChange(String distributorId, String status) {
         try {
-            String url = MONITORING_SERVICE_URL + "/distributors/activate/" + distributorId + "?status=" + status;
+            String url = monitoringServiceUrl + "/distributors/activate/" + distributorId + "?status=" + status;
             restTemplate.postForEntity(url, null, String.class);
         } catch (Exception e) {
             // Log dell'errore ma non blocca l'operazione principale
