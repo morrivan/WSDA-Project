@@ -5,7 +5,7 @@ A web application that manages a network of university coffee vending machines: 
 Built for the course *Web System Design and Architecture* (2025/26), University of Palermo.
 
 It works together with a separate Jakarta EE service that tracks machine health:
-**[WSDA Monitoraggio](https://github.com/Ivan0603/WSDA-Monitoraggio)**.
+**[WSDA Monitoraggio](https://github.com/morrivan/WSDA-Monitoraggio)**.
 
 ## Features
 
@@ -57,7 +57,7 @@ Java 21 · Spring Boot 3.5 (Web, Data JPA, Security, Validation, Thymeleaf) · M
 
 - JDK 21
 - MySQL 8 (a `docker-compose.yml` is provided)
-- Optional: [WSDA Monitoraggio](https://github.com/Ivan0603/WSDA-Monitoraggio) running, to enable status synchronisation. Without it, the app still works and logs the failed calls.
+- Optional: [WSDA Monitoraggio](https://github.com/morrivan/WSDA-Monitoraggio) running, to enable status synchronisation. Without it, the app still works and logs the failed calls.
 
 ### 1. Configure
 
